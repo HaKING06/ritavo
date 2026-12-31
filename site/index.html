@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ritavo — Auto clicker & mouse macro recorder for Windows</title>
+    <meta
+      name="description"
+      content="Record mouse movements, automate clicks and replay routines. Free open-source Windows app in a single portable EXE."
+    />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="canonical" href="https://ritavo.haking.tr/" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="#top" class="brand"
+          ><img src="icon.svg" width="36" alt="" />Ritavo</a
+        >
+        <nav>
+          <a href="#inside" data-t="features">Features</a
+          ><a href="#demo" data-t="demo">Try it</a><a href="#faq">FAQ</a>
+        </nav>
+        <div class="tools">
+          <a
+            class="git"
+            href="https://github.com/HaKING06/ritavo"
+            aria-label="GitHub"
+            ><svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z"
+              /></svg
+            >GitHub</a
+          ><select id="lang" aria-label="Language / Dil"></select
+          ><button id="theme" aria-label="Theme" title="Theme">◐</button>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="wrap hero">
+        <div class="intro">
+          <a
+            class="eyebrow"
+            href="https://github.com/HaKING06/ritavo/releases/tag/v1.3.0"
+            ><i></i>RITAVO 1.3.0 &nbsp; / &nbsp;
+            <span data-t="open">OPEN SOURCE</span> ↗</a
+          >
+          <h1>
+            <span data-t="title">Click once.</span><br /><em data-t="subtitle"
+              >Repeat at will.</em
+            >
+          </h1>
+          <p data-t="lead">
+            Automate clicks and replay mouse movements with a single shortcut.
+            One portable Windows app, free and open source.
+          </p>
+          <div class="actions">
+            <a
+              class="primary download"
+              href="https://github.com/HaKING06/ritavo/releases/download/v1.3.0/Ritavo.exe"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="currentColor"
+              >
+                <path
+                  d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"
+                /></svg
+              ><span data-t="dl">Download for Windows</span></a
+            >
+            <a class="more" href="#demo"><span data-t="demo">Try it</span> ↓</a>
+          </div>
+          <small data-t="meta"
+            >Windows 10 / 11 · x64 · 473 KB · No installation</small
+          >
+        </div>
+        <div class="stage" id="demo">
+          <div class="waves" aria-hidden="true"></div>
+          <div class="cluster">
+            <button class="key ivory" data-key="esc">
+              <b>esc</b><span data-t="stop">Stop</span>
+            </button>
+            <button class="key ivory" data-key="rec">
+              <b>F7</b><span data-t="rec">Record</span><i></i>
+            </button>
+            <button class="key black" data-key="logo" aria-label="Ritavo">
+              <img src="icon.svg" alt="" />
+            </button>
+            <button class="key ivory" data-key="play">
+              <b>F9</b><span data-t="play">Replay</span
+              ><svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M6 3v18l14-9z" />
+              </svg>
+            </button>
+          </div>
+          <div class="caption">
+            <span class="pulse"></span
+            ><span id="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap ribbon">
+        <div><strong>1 ms</strong><span data-t="min"></span></div>
+        <div><strong>256</strong><span data-t="points"></span></div>
+        <div><strong>0.25–4×</strong><span data-t="rate"></span></div>
+        <div><strong>MIT</strong><span data-t="license"></span></div>
+      </section>
+      <section id="inside" class="wrap inside">
+        <div class="copy">
+          <label data-t="inside"></label>
+          <h2 data-t="heading"></h2>
+          <div id="tabs"></div>
+        </div>
+        <div class="screen">
+          <img width="496" height="666" id="shot" src="en-0.png" alt="Ritavo" />
+        </div>
+      </section>
+      <section class="wrap faq" id="faq">
+        <div>
+          <label>FAQ</label>
+          <h2 data-t="faq"></h2>
+        </div>
+        <div id="questions"></div>
+      </section>
+      <section class="wrap end">
+        <img src="icon.svg" width="78" alt="" />
+        <h2 data-t="end"></h2>
+        <a
+          class="primary download"
+          href="https://github.com/HaKING06/ritavo/releases/download/v1.3.0/Ritavo.exe"
+          ><span data-t="dl"></span> ↓</a
+        ><a
+          href="https://github.com/HaKING06/ritavo/releases/tag/v1.3.0"
+          class="checksum"
+          data-t="hash"
+        ></a>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top" class="brand"
+        ><img src="icon.svg" width="28" alt="" />Ritavo</a
+      ><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE">MIT</a
+      ><a href="https://github.com/HaKING06/ritavo">GitHub ↗</a
+      ><a href="https://github.com/HaKING06/ritavo/issues" data-t="issues"></a>
+    </footer>
+  </body>
+</html>

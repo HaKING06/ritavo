@@ -1,0 +1,13 @@
+*.exe
+*.obj
+*.res
+*.vellune
+*.tmp
+*.png
+.vs/
+
+
+*.ritavo
+.wrangler/
+node_modules/
+!site/*.png
