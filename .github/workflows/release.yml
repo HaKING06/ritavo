@@ -1,0 +1,55 @@
+name: Build and attest Ritavo
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2022
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test and build x64
+        shell: pwsh
+        run: |
+          ./build.cmd test
+          if ($LASTEXITCODE) {throw 'Test build failed'}
+          $p = Start-Process ./Ritavo.exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode) {throw "Test failed $($p.ExitCode)"}
+          ./build.cmd
+          if ($LASTEXITCODE) {throw 'Release build failed'}
+          if ('v' + (Get-Item Ritavo.exe).VersionInfo.ProductVersion -ne $env:GITHUB_REF_NAME) {throw 'Version mismatch'}
+      - name: Sign build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: Ritavo.exe
+      - name: Publish verified release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify Ritavo.exe --repo $env:GITHUB_REPOSITORY --signer-workflow "$env:GITHUB_REPOSITORY/.github/workflows/release.yml"
+          if ($LASTEXITCODE) {throw 'Provenance verification failed'}
+          $sha = (Get-FileHash Ritavo.exe).Hash.ToLower()
+          "$sha  Ritavo.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+          $notes = @"
+          Windows x64 portable executable. Download Ritavo.exe. Includes a GitHub-signed provenance attestation. Windows Authenticode signing is not enabled.
+
+          Verify with GitHub CLI
+
+              gh attestation verify Ritavo.exe --repo HaKING06/ritavo
+
+          SHA-256
+
+              $sha
+          "@
+          gh release create $env:GITHUB_REF_NAME Ritavo.exe SHA256SUMS.txt --verify-tag --title "Ritavo $env:GITHUB_REF_NAME" --notes $notes
