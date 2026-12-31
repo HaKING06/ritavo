@@ -651,7 +651,7 @@ void draw(Graphics &g) {
     field(44, 385, num(p.delay) + L" " + T(61));
     row(441, 40);
     field(45, 441, p.limit ? num(p.limit) + L" " + T(61) : T(41));
-    txt(L"Ritavo    1.3.1", 24, 501, 448, 38, 13, muted, 1);
+    txt(L"Ritavo    1.4.0", 24, 501, 448, 38, 13, muted, 1);
   }
   if (tab == 2 && !mode) {
     btn(51, 24, 555, 217, 56, T(42) + L"  ·  " + T(26));
