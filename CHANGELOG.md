@@ -1,3 +1,7 @@
+# 1.4.0
+
+Bilingual project, security and privacy sections, local Manrope fonts and expanded navigation. Release checksum links now open in a separate tab.
+
 # 1.3.1
 
 Automated Cloudflare production builds on main. Scoped CSP support for Cloudflare scripts. Tagged Windows releases now include signed GitHub build provenance and SHA256SUMS.txt.

@@ -1,8 +1,8 @@
-# Ritavo 1.3.1
+# Ritavo 1.4.0
 
 A free, open-source Windows mouse auto clicker and macro recorder. One portable x64 executable built with C++20, Win32 and GDI+. No sign-in, network connection or installer required.
 
-[Website](https://ritavo.haking.tr) · [Download for Windows](https://github.com/HaKING06/ritavo/releases/download/v1.3.1/Ritavo.exe) · [Checksums and releases](https://github.com/HaKING06/ritavo/releases) · [MIT](LICENSE)
+[Website](https://ritavo.haking.tr) · [Download for Windows](https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe) · [Checksums and releases](https://github.com/HaKING06/ritavo/releases) · [MIT](LICENSE)
 
 ## First run
 

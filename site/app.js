@@ -1,6 +1,38 @@
 const locales = {
   en: {
     name: "English",
+    about: "About",
+    security: "Security",
+    aboutHead: "Built for the tasks you repeat.",
+    aboutBody:
+      "Ritavo is a free Windows utility by HaKING06. Set up a series of clicks, replay a drag across a canvas or repeat a routine while testing a desktop interface.",
+    aboutMore:
+      "The app runs offline in a single executable. Its C++ source is available under the MIT license. You can inspect it, build it yourself or contribute on GitHub.",
+    source: "Explore the source code ↗",
+    trust: "Check your download.",
+    advice:
+      "Open PowerShell in the download folder. Run the command and compare the entire result with the SHA-256 value on GitHub. If the values differ, do not run the file.",
+    policy: "Code signing policy",
+    sig: "GitHub Actions builds Ritavo and signs a record linking each release to its source. Windows Authenticode signing is not active. SmartScreen may show an unknown publisher warning.",
+    command: "PowerShell · Windows",
+    copy: "Copy command",
+    copied: "Copied ✓",
+    privacy: "Privacy policy",
+    privateApp:
+      "The app saves your preferences and last recording on your PC in %LOCALAPPDATA%\\Ritavo. Recording captures mouse coordinates, button events and timing. It does not record typing or upload profiles. Only replay profiles from people you trust.",
+    privateSite:
+      "This site saves your theme and language in this browser. Cloudflare handles hosting, security and traffic analytics. Downloads open GitHub. The demo runs only on this page.",
+    cf: "Cloudflare privacy policy ↗",
+    tag: "Open-source mouse automation for Windows. One download, no account required.",
+    product: "Product",
+    support: "Help",
+    project: "Project",
+    download: "Download",
+    faqLabel: "FAQ",
+    guide: "Getting started ↗",
+    releases: "Releases ↗",
+    mit: "MIT license ↗",
+    top: "Back to top ↑",
     features: "Features",
     demo: "Try it",
     open: "OPEN SOURCE",
@@ -48,7 +80,7 @@ const locales = {
       ],
       [
         "Is it free?",
-        "Yes. The premium desktop interface and all tools are free under the MIT license. No accounts, subscriptions or ads.",
+        "Yes. The desktop app and all tools are free under the MIT license. No accounts, subscriptions or ads.",
       ],
       [
         "Where are recordings stored?",
@@ -62,11 +94,43 @@ const locales = {
   },
   tr: {
     name: "Türkçe",
+    about: "Hakkında",
+    security: "Güvenlik",
+    aboutHead: "Tekrarlanan işler için tasarlandı.",
+    aboutBody:
+      "Ritavo, HaKING06 tarafından geliştirilen ücretsiz bir Windows uygulaması. Bir dizi tıklamayı sıraya koyabilir, çizim alanındaki sürükleme hareketini kaydedebilir veya bir masaüstü arayüzünü test ederken aynı adımları tekrarlayabilirsin.",
+    aboutMore:
+      "Tek dosyayla çevrimdışı çalışır. MIT lisanslı C++ kaynak kodunu inceleyebilir, uygulamayı kendin derleyebilir veya GitHub üzerinden katkıda bulunabilirsin.",
+    source: "Kaynak kodunu incele ↗",
+    trust: "İndirdiğin dosyayı doğrula.",
+    advice:
+      "İndirme klasöründe PowerShell’i aç. Komutu çalıştır ve çıkan değerin tamamını GitHub’daki SHA-256 değeriyle karşılaştır. Değerler farklıysa dosyayı çalıştırma.",
+    policy: "Kod imzalama politikası",
+    sig: "GitHub Actions, Ritavo’yu derler ve sürümü kaynak koduyla eşleştiren kaydı imzalar. Windows Authenticode imzası henüz yok. SmartScreen bilinmeyen yayıncı uyarısı gösterebilir.",
+    command: "PowerShell · Windows",
+    copy: "Komutu kopyala",
+    copied: "Kopyalandı ✓",
+    privacy: "Gizlilik politikası",
+    privateApp:
+      "Uygulama tercihlerini ve son kaydını bilgisayarında %LOCALAPPDATA%\\Ritavo klasörüne kaydeder. Kayıt sırasında fare koordinatları, fare düğmeleri ve zamanlama tutulur. Klavyede yazdıkların kaydedilmez, profiller internete gönderilmez. Yalnızca güvendiğin profilleri oynat.",
+    privateSite:
+      "Site dil ve tema tercihini tarayıcında saklar. Barındırma, güvenlik ve trafik analizi için Cloudflare kullanılır. Dosyalar GitHub’dan indirilir. Demo yalnızca bu sayfada çalışır.",
+    cf: "Cloudflare gizlilik politikası ↗",
+    tag: "Windows için açık kaynaklı fare otomasyonu. Tek dosyayla, hesap açmadan çalışır.",
+    product: "Ürün",
+    support: "Yardım",
+    project: "Proje",
+    download: "İndir",
+    faqLabel: "Sık sorulanlar",
+    guide: "İlk adımlar ↗",
+    releases: "Sürümler ↗",
+    mit: "MIT lisansı ↗",
+    top: "Başa dön ↑",
     features: "Özellikler",
     demo: "Dene",
     open: "AÇIK KAYNAK",
     title: "Bir kez tıkla.",
-    subtitle: "Dilediğince tekrarla.",
+    subtitle: "Ritavo tekrarlasın.",
     lead: "Tıklamaları otomatikleştir, fare hareketlerini tek tuşla tekrarla. Windows için ücretsiz, açık kaynaklı ve taşınabilir.",
     dl: "Windows için indir",
     meta: "Windows 10 / 11 · x64 · 473 KB · Kurulum gerektirmez",
@@ -109,7 +173,7 @@ const locales = {
       ],
       [
         "Ücretsiz mi?",
-        "Evet. Premium masaüstü arayüzü ve tüm araçlar MIT lisansıyla ücretsizdir. Hesap, abonelik veya reklam yok.",
+        "Evet. Masaüstü uygulaması ve tüm araçlar MIT lisansıyla ücretsizdir. Hesap, abonelik veya reklam yok.",
       ],
       [
         "Kayıtlar nerede saklanıyor?",
@@ -266,3 +330,15 @@ if (!reduced.matches && "IntersectionObserver" in window) {
   );
   all(".ribbon>div,.copy,.screen,.faq,.end").forEach((e) => io.observe(e));
 }
+
+$("#copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("#cmd").textContent);
+    $("#copy").textContent = t.copied;
+    setTimeout(() => ($("#copy").textContent = t.copy), 1800);
+  } catch {
+    const selection = getSelection();
+    selection.selectAllChildren($("#cmd"));
+    $("#copy").textContent = "Ctrl + C";
+  }
+};

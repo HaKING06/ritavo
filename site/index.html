@@ -21,7 +21,9 @@
         >
         <nav>
           <a href="#inside" data-t="features">Features</a
-          ><a href="#demo" data-t="demo">Try it</a><a href="#faq">FAQ</a>
+          ><a href="#demo" data-t="demo">Try it</a
+          ><a href="#about" data-t="about"></a
+          ><a href="#security" data-t="security"></a><a href="#faq">FAQ</a>
         </nav>
         <div class="tools">
           <a
@@ -48,8 +50,8 @@
         <div class="intro">
           <a
             class="eyebrow"
-            href="https://github.com/HaKING06/ritavo/releases/tag/v1.3.1"
-            ><i></i>RITAVO 1.3.1 &nbsp; / &nbsp;
+            href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
+            ><i></i>RITAVO 1.4.0 &nbsp; / &nbsp;
             <span data-t="open">OPEN SOURCE</span> ↗</a
           >
           <h1>
@@ -64,7 +66,7 @@
           <div class="actions">
             <a
               class="primary download"
-              href="https://github.com/HaKING06/ritavo/releases/download/v1.3.1/Ritavo.exe"
+              href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"
               ><svg
                 width="18"
                 height="18"
@@ -123,6 +125,44 @@
           <img width="496" height="666" id="shot" src="en-0.png" alt="Ritavo" />
         </div>
       </section>
+      <section class="wrap info" id="about">
+        <div>
+          <label data-t="about"></label>
+          <h2 data-t="aboutHead"></h2>
+        </div>
+        <div>
+          <p data-t="aboutBody"></p>
+          <p data-t="aboutMore"></p>
+          <a href="https://github.com/HaKING06/ritavo" data-t="source"></a>
+        </div>
+      </section>
+      <section class="wrap info" id="security">
+        <div>
+          <label data-t="security"></label>
+          <h2 data-t="trust"></h2>
+          <p data-t="advice"></p>
+        </div>
+        <div>
+          <h3 data-t="policy"></h3>
+          <p data-t="sig"></p>
+          <div class="verify">
+            <small data-t="command"></small
+            ><code id="cmd"
+              >Get-FileHash .&#92;Ritavo.exe -Algorithm SHA256</code
+            ><button id="copy" data-t="copy"></button><br />
+            <a
+              href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-t="hash"
+            ></a>
+          </div>
+          <h3 id="privacy" data-t="privacy"></h3>
+          <p data-t="privateApp"></p>
+          <p data-t="privateSite"></p>
+          <a href="https://www.cloudflare.com/privacypolicy/" data-t="cf"></a>
+        </div>
+      </section>
       <section class="wrap faq" id="faq">
         <div>
           <label>FAQ</label>
@@ -130,26 +170,68 @@
         </div>
         <div id="questions"></div>
       </section>
-      <section class="wrap end">
+      <section class="wrap end" id="download">
         <img src="icon.svg" width="78" alt="" />
         <h2 data-t="end"></h2>
         <a
           class="primary download"
-          href="https://github.com/HaKING06/ritavo/releases/download/v1.3.1/Ritavo.exe"
+          href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"
           ><span data-t="dl"></span> ↓</a
         ><a
-          href="https://github.com/HaKING06/ritavo/releases/tag/v1.3.1"
+          href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
           class="checksum"
+          target="_blank"
+          rel="noopener noreferrer"
           data-t="hash"
         ></a>
       </section>
     </main>
-    <footer class="wrap">
-      <a href="#top" class="brand"
-        ><img src="icon.svg" width="28" alt="" />Ritavo</a
-      ><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE">MIT</a
-      ><a href="https://github.com/HaKING06/ritavo">GitHub ↗</a
-      ><a href="https://github.com/HaKING06/ritavo/issues" data-t="issues"></a>
+    <footer class="base">
+      <div class="wrap links">
+        <div class="identity">
+          <a href="#top" class="brand"
+            ><img src="icon.svg" alt="" width="36" />Ritavo</a
+          >
+          <p data-t="tag"></p>
+          <small>Windows x64 · v1.4.0</small>
+        </div>
+        <div>
+          <h3 data-t="product"></h3>
+          <a href="#inside" data-t="features"></a
+          ><a href="#demo" data-t="demo"></a
+          ><a href="#download" data-t="download"></a
+          ><a href="#about" data-t="about"></a>
+        </div>
+        <div>
+          <h3 data-t="support"></h3>
+          <a href="#faq" data-t="faqLabel"></a
+          ><a
+            href="https://github.com/HaKING06/ritavo#first-run"
+            data-t="guide"
+          ></a
+          ><a
+            href="https://github.com/HaKING06/ritavo/releases"
+            data-t="releases"
+          ></a
+          ><a
+            href="https://github.com/HaKING06/ritavo/issues"
+            data-t="issues"
+          ></a>
+        </div>
+        <div>
+          <h3 data-t="project"></h3>
+          <a href="#security" data-t="security"></a
+          ><a href="#privacy" data-t="privacy"></a
+          ><a href="https://github.com/HaKING06/ritavo">GitHub ↗</a
+          ><a
+            href="https://github.com/HaKING06/ritavo/blob/main/LICENSE"
+            data-t="mit"
+          ></a>
+        </div>
+      </div>
+      <div class="wrap fine">
+        <span>© 2026 Ritavo · HaKING06</span><a href="#top" data-t="top"></a>
+      </div>
     </footer>
   </body>
 </html>
