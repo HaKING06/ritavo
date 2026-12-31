@@ -56,7 +56,7 @@ const locales = {
       ],
       [
         "Why might Windows show a warning?",
-        "This release is unsigned. Download it from the official GitHub release and compare its SHA-256 checksum before opening. Regular apps may not control elevated windows.",
+        "GitHub signs a separate build attestation. The EXE has no Windows publisher certificate. Check the SHA-256 and verification instructions on GitHub. Regular apps may not control elevated windows.",
       ],
     ],
   },
@@ -117,7 +117,7 @@ const locales = {
       ],
       [
         "Windows neden uyarı gösterebilir?",
-        "Bu sürüm dijital imzasızdır. Resmî GitHub sürümünden indir ve açmadan önce SHA-256 değerini karşılaştır. Yönetici yetkisiyle çalışan pencereler fare girdisini kabul etmeyebilir.",
+        "GitHub derleme kaydını ayrıca imzalar. EXE’de Windows yayıncı sertifikası yoktur. SHA-256 değerini ve doğrulama adımlarını GitHub’da bulabilirsin. Yönetici yetkisiyle çalışan pencereler fare girdisini kabul etmeyebilir.",
       ],
     ],
   },

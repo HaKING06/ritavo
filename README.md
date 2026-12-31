@@ -1,12 +1,12 @@
-# Ritavo 1.3.0
+# Ritavo 1.3.1
 
 A free, open-source Windows mouse auto clicker and macro recorder. One portable x64 executable built with C++20, Win32 and GDI+. No sign-in, network connection or installer required.
 
-[Website](https://ritavo.haking.tr) · [Download for Windows](https://github.com/HaKING06/ritavo/releases/download/v1.3.0/Ritavo.exe) · [Checksums and releases](https://github.com/HaKING06/ritavo/releases) · [MIT](LICENSE)
+[Website](https://ritavo.haking.tr) · [Download for Windows](https://github.com/HaKING06/ritavo/releases/download/v1.3.1/Ritavo.exe) · [Checksums and releases](https://github.com/HaKING06/ritavo/releases) · [MIT](LICENSE)
 
 ## First run
 
-1. Download Ritavo.exe and compare Get-FileHash Ritavo.exe with the release SHA-256. The binary is unsigned.
+1. Download Ritavo.exe and compare Get-FileHash Ritavo.exe with the release SHA-256. The binary has no Windows Authenticode signature. See the signed build provenance below.
 2. Select Clicker, set Repeat to 1, point at a harmless test target and press F9. Esc stops an active run. Zero repeats means continuous.
 3. Press F7 to start and finish a mouse recording. Play it with F9 in Macro. Minimize Ritavo if it covers the target. Keep the original monitor layout. Never replay untrusted files.
 4. Click the F9 label to rebind the shortcut. While running, Ritavo reserves it globally. Close the app to release it.
@@ -19,7 +19,20 @@ English is the fallback. Turkish is selected on first use when the Windows UI or
 
 ## Publishing
 
-Build and test as below. Publish the matching executable and checksum on GitHub Releases. Run ./publish.ps1 with an authenticated GitHub remote, Node.js and Cloudflare Workers CLI session. It pushes main and deploys only the committed site directory after checking the GitHub revision. The custom domain is configured separately. Use a separate Worker name and domain for forks.
+Each push to main triggers Cloudflare Workers Builds. Production runs the Worker with static assets from site/. The Worker uses a fresh per-response nonce for Cloudflare JavaScript Detections. Preview branches do not publish to production. The optional publish.ps1 only pushes commits.
+
+## Code signing policy
+
+Version tags trigger .github/workflows/release.yml on Windows runners. The workflow runs self-tests, rebuilds the release binary, checks its version, creates a GitHub build provenance attestation and verifies it before publishing. A maintainer must push a matching version tag. This does not embed an Authenticode signature or remove SmartScreen warnings. Never import an untrusted root certificate.
+
+Verify the downloaded executable using GitHub CLI:
+
+```sh
+gh attestation verify Ritavo.exe --repo HaKING06/ritavo --signer-workflow HaKING06/ritavo/.github/workflows/release.yml
+```
+
+## Türkçe
+
 Windows 10/11 x64 • C++20 • Win32 / GDI+ • Türkçe / English
 
 ## Başlangıç
