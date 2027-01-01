@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>404 — Page Not Found | Ritavo</title>
-    <meta name="description" content="The requested Ritavo page could not be found. Browse the English or Turkish homepage and guides." />
+    <meta name="description" content="The requested Ritavo page could not be found." />
+
     <meta name="ritavo-app-version" content="1.4.0" />
-    <meta name="ritavo-site-version" content="1.4.1" />
+    <meta name="ritavo-site-version" content="1.5.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 
 
@@ -19,29 +20,29 @@
     <meta property="og:locale" content="en_US" />
 
     <meta property="og:title" content="404 — Page Not Found | Ritavo" />
-    <meta property="og:description" content="The requested Ritavo page could not be found. Browse the English or Turkish homepage and guides." />
+    <meta property="og:description" content="The requested Ritavo page could not be found." />
     <meta property="og:url" content="https://ritavo.haking.tr" />
     <meta property="og:image" content="https://ritavo.haking.tr/og-en.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ritavo 1.4.0 open-source portable auto clicker and mouse macro recorder for Windows" />
+    <meta property="og:image:alt" content="Ritavo 1.4.0 free open-source Windows auto clicker and mouse macro recorder" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="404 — Page Not Found | Ritavo" />
-    <meta name="twitter:description" content="The requested Ritavo page could not be found. Browse the English or Turkish homepage and guides." />
+    <meta name="twitter:description" content="The requested Ritavo page could not be found." />
     <meta name="twitter:image" content="https://ritavo.haking.tr/og-en.png" />
     <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=1.4.1" />
-    <script defer src="/app.js?v=1.4.1"></script>
+    <link rel="stylesheet" href="/style.css?v=1.5.0" />
+    <script defer src="/app.js?v=1.5.0"></script>
 
   </head>
   <body id="top">
-    <header>
+    <header class="site-header">
       <div class="wrap bar">
-        <a href="/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <a href="/" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
         <div class="tools">
-          <a href="/">English</a>
-          <a href="/tr/" lang="tr">Türkçe</a>
-          <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
+          <a class="tool-link" href="/">English</a>
+          <a class="tool-link" href="/tr/" lang="tr">Türkçe</a>
+          <button type="button" id="theme" class="tool-btn" aria-label="Switch color theme" title="Switch color theme"><span class="theme-glyph" aria-hidden="true">◐</span></button>
         </div>
       </div>
     </header>
@@ -49,9 +50,9 @@
       <span class="kicker">404 · NOT FOUND</span>
       <h1>Page not found.</h1>
       <p>The address you entered does not exist on ritavo.haking.tr. Aradığınız sayfa bulunamadı.</p>
-      <div class="actions">
-        <a class="primary" href="/">Ritavo (English)</a>
-        <a class="more" href="/tr/" lang="tr">Ritavo (Türkçe) →</a>
+      <div class="hero-actions guide-actions">
+        <a class="btn-primary" href="/">Ritavo (English)</a>
+        <a class="btn-ghost" href="/tr/" lang="tr">Ritavo (Türkçe) →</a>
       </div>
     </main>
   </body>

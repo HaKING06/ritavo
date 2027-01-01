@@ -1,96 +1,148 @@
-# Ritavo 1.4.0
+<div align="center">
 
-A free, open-source Windows mouse auto clicker and macro recorder. One portable x64 executable built with C++20, Win32 and GDI+. No sign-in, network connection or installer required.
+<img src="site/icon.svg" alt="Ritavo logo" width="76" height="76" />
 
-[Website](https://ritavo.haking.tr) · [Download for Windows](https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe) · [Checksums and releases](https://github.com/HaKING06/ritavo/releases) · [MIT](LICENSE)
+# Ritavo — Free Open-Source Auto Clicker & Mouse Macro Recorder for Windows
 
-## First run
+**Automate clicks, cycle up to 256 fixed points, and record mouse movements in a single 473 KB portable Windows EXE.**  
+No installer · No account · No telemetry · Native C++20 / Win32 · Dark & Light themes · English & Türkçe
 
-1. Download Ritavo.exe and compare Get-FileHash Ritavo.exe with the release SHA-256. The binary has no Windows Authenticode signature. See the signed build provenance below.
-2. Select Clicker, set Repeat to 1, point at a harmless test target and press F9. Esc stops an active run. Zero repeats means continuous.
-3. Press F7 to start and finish a mouse recording. Play it with F9 in Macro. Minimize Ritavo if it covers the target. Keep the original monitor layout. Never replay untrusted files.
-4. Click the F9 label to rebind the shortcut. While running, Ritavo reserves it globally. Close the app to release it.
+<p>
+  <a href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe">
+    <img src="https://img.shields.io/badge/Download_v1.4.0-Windows_x64_(473_KB)-121211?style=for-the-badge&logo=windows&logoColor=f5f3ee" alt="Download Ritavo v1.4.0 for Windows x64" />
+  </a>
+  <a href="https://ritavo.haking.tr/">
+    <img src="https://img.shields.io/badge/Website-ritavo.haking.tr-2a2a28?style=for-the-badge" alt="Ritavo Website" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-4b4a44?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
 
-Settings and the last mouse profile are stored under %LOCALAPPDATA%\Ritavo. Export .ritavo profiles to carry them between machines. No keyboard content is recorded. Elevated apps may block input.
+<p>
+  <a href="https://ritavo.haking.tr/">English Site</a> ·
+  <a href="https://ritavo.haking.tr/tr/">Türkçe Site</a> ·
+  <a href="https://ritavo.haking.tr/guides/auto-clicker/">Auto Clicker Guide</a> ·
+  <a href="https://ritavo.haking.tr/guides/mouse-macro-recorder/">Macro Guide</a> ·
+  <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0">Checksums &amp; Releases</a>
+</p>
 
-## Languages and website
+<br />
 
-English is the fallback. Turkish is selected on first use when the Windows UI or browser language is Turkish. Manual choices persist and direct language URLs are never overridden.
+<img src="site/og-en.png" alt="Ritavo 1.4.0 Auto Clicker and Mouse Macro Recorder for Windows" width="100%" />
 
-- **Desktop app**: Add translations to `lang.h` including `languageIds` and `languages`.
-- **Website (site v1.4.1, app binary v1.4.0)**: Static bilingual HTML, `/robots.txt`, and `/sitemap.xml` are generated from shared templates and locale dictionaries under `src/i18n/` (`meta.mjs`, `en.mjs`, `tr.mjs`, `index.mjs`). To add a new language, add a dictionary file in `src/i18n/`, register its routes in `src/i18n/meta.mjs` and `worker.js`, add its three app screenshots (`<code>-0..2.png`), and rebuild:
+</div>
 
-```sh
-python scripts/optimize-assets.py   # optional: regenerate WebP screenshots & OG images
-node scripts/build-site.mjs         # builds EN/TR pages, guides, 404.html, robots.txt, sitemap.xml
-node scripts/verify-static.mjs      # validates HTML, canonicals, hreflang, JSON-LD, XML, and links
+---
+
+## Why Ritavo?
+
+Most Windows auto clickers either bundle adware installers, lock macro recording behind paywalls, or ship multi-hundred-megabyte runtimes. **Ritavo** is built directly in **C++20, Win32, and GDI+** as one auditable, offline **473 KB portable executable**—fast to launch, quiet on system resources, and transparent from source to release checksum.
+
+| Capability | Details (Verified in `main.cpp`) |
+| :--- | :--- |
+| **Auto Clicker** | `1 ms – 60,000 ms` click interval · **Left / Right / Middle** button · **Single / Double / Triple** click · Repeat `1–999,999` or `0` (continuous) |
+| **Multi-Point Clicking** | Follow cursor or capture up to **256 fixed screen coordinates** with `F8` · Off-screen monitor validation & self-click guard |
+| **Mouse Macro Recorder** | Record cursor motion (`≥8 ms` sampling), clicks, drags, and vertical/horizontal scrolling with `F7` · Up to **15 min / 150,000 events** · **Zero keystroke logging** |
+| **Playback & Timing** | `0.25×, 0.5×, 1×, 1.5×, 2×, 3×, 4×` speed · Loop delay (`0–60,000 ms`) · Start delay (`0–60 s`) · Time limit (`0–86,400 s`) |
+| **Portable Profiles** | Auto-saved locally in `%LOCALAPPDATA%\Ritavo` · Export/import portable `.ritavo` routines (plus legacy `.vellune` support) |
+| **Safe Controls** | Global rebindable `F9` start/stop (with optional `Ctrl`/`Alt`/`Shift`) · Instant `Esc` emergency stop that releases held mouse buttons |
+| **Zero Bloat** | **473 KB** static-CRT x64 binary · Works 100% offline · No installer, background service, startup entry, or ads |
+
+---
+
+## Interface Gallery
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="site/en-0.png" alt="Ritavo Auto Clicker — Dark Theme" width="100%" /><br />
+      <strong>Auto Clicker (Dark)</strong><br />
+      <sub>1 ms–60 s interval, target CPS &amp; 256 fixed points</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="site/en-1.png" alt="Ritavo Mouse Macro Recorder — Dark Theme" width="100%" /><br />
+      <strong>Mouse Macro Recorder (Dark)</strong><br />
+      <sub>F7 recording, waveform timeline &amp; 0.25–4× replay</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="site/en-2.png" alt="Ritavo Settings & Portable Profiles — Dark Theme" width="100%" /><br />
+      <strong>Settings &amp; Profiles (Dark)</strong><br />
+      <sub>Custom shortcuts, timers &amp; .ritavo export</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="site/en-0-light.png" alt="Ritavo Auto Clicker — Light Theme" width="100%" /><br />
+      <strong>Native Light Theme</strong><br />
+      <sub>Warm ivory surface &amp; high-contrast controls</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="site/tr-0.png" alt="Ritavo Otomatik Tıklayıcı — Türkçe Koyu Tema" width="100%" /><br />
+      <strong>Türkçe Arayüz (Koyu)</strong><br />
+      <sub>Otomatik dil algılama &amp; yerel ayarlar</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="site/tr-1-light.png" alt="Ritavo Fare Makro Kaydedici — Türkçe Açık Tema" width="100%" /><br />
+      <strong>Türkçe Makro (Açık)</strong><br />
+      <sub>F7 fare kaydı, F9 oynatma &amp; Esc durdurma</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Quick Start & Global Shortcuts
+
+| Shortcut | Action | Notes |
+| :---: | :--- | :--- |
+| **`F9`** | Start / Stop Clicker or Macro | Default global hotkey — click `F9` in the app to rebind (`Ctrl`/`Alt`/`Shift` supported) |
+| **`F7`** | Start / Finish Mouse Recording | Records mouse motion, clicks, drags &amp; scroll only — never keyboard typing |
+| **`F8`** | Capture Fixed Click Point | Press `+ Add point`, hover over target, press `F8` (up to 256 points) |
+| **`Esc`** | Emergency Stop | Immediately halts active runs, cancels point capture, and releases held mouse buttons |
+
+1. **Download** [`Ritavo.exe` (v1.4.0 · 473 KB)](https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe) — no installation required.
+2. **Test safely**: In **Clicker**, click **Repeat**, type `1`, press `Enter`, point at a harmless target, and press **`F9`**. (`0` = continuous).
+3. **Record a macro**: Press **`F7`** to start and finish recording mouse movements, then press **`F9`** in **Macro** to replay. Minimize Ritavo if it covers your target.
+
+> **Windows UIPI note:** Standard user processes cannot inject mouse input into elevated Administrator windows. Keep monitor layout and window positions consistent when replaying fixed coordinates or `.ritavo` profiles.
+
+---
+
+## Verify Your Download (SHA-256 & Provenance)
+
+Official releases are compiled on GitHub Actions Windows runners (`.github/workflows/release.yml`) with a **signed GitHub build provenance attestation** and `SHA256SUMS.txt`.
+
+> **SmartScreen transparency:** `Ritavo.exe` is **not** signed with a paid Windows Authenticode certificate, so Windows Defender SmartScreen may display an unknown publisher warning. Never disable SmartScreen or import untrusted root certificates—verify the hash and provenance below, or compile directly from source.
+
+**PowerShell SHA-256 check (`v1.4.0`):**
+
+```powershell
+Get-FileHash .\Ritavo.exe -Algorithm SHA256
+# Expected: 3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b
 ```
 
-## Live counter, Cloudflare D1, migrations and testing
-
-The website displays the owner-reported baseline (`692`) separately from new download requests counted via Cloudflare D1 (`binding: "DB"`, database `ritavo-stats`). The Worker enforces same-origin `Origin`/`Sec-Fetch-Site`/`Referer` checks, strict JSON schema and UUID v4 validation, bot filtering, and a 10-minute rotating hashed rate limit without storing raw IP addresses, fingerprints, or persistent visitor IDs. Short-lived event IDs (24 h TTL) and SQLite `AFTER INSERT` triggers provide atomic retry deduplication with zero lost updates.
-
-### Setup & migrations
-
-1. Ensure Cloudflare Wrangler is authenticated (`npx wrangler whoami`) and the D1 database in `wrangler.jsonc` (`ritavo-stats`) exists.
-2. Apply idempotent migrations to production **before** pushing Worker code that depends on new tables:
-
-```sh
-npx wrangler d1 migrations apply ritavo-stats --remote
-```
-
-3. Apply migrations locally for development and testing:
-
-```sh
-npx wrangler d1 migrations apply ritavo-stats --local
-npx wrangler dev --local --ip 127.0.0.1 --port 8788
-```
-
-### Local verification
-
-- Run `node scripts/verify-static.mjs` to validate all generated HTML pages, JSON-LD blocks, `robots.txt`, and `sitemap.xml`.
-- With `wrangler dev --local` running, verify read-only `GET /api/stats`, `POST /api/download` deduplication/concurrency/rate-limiting, `301` canonical redirects (`/index.html` → `/`, `/tr` → `/tr/`), real `404` responses, and responsive layouts at `390px` and `768px` in both English and Turkish across light and dark themes. Never send synthetic test clicks to the production counter.
-
-## Publishing and rollback
-
-Each push to `main` triggers **Cloudflare Workers Builds** automatically using `wrangler.jsonc` (Worker + static assets from `site/` + D1 binding `DB`). Do **not** run a second manual `wrangler deploy` after pushing to `main`, and do **not** push a `v*` tag for website-only patches (tags trigger `.github/workflows/release.yml`). The Worker issues a fresh per-response CSP nonce for HTML documents and JSON-LD blocks so Cloudflare JavaScript Detections work safely. Preview branches do not publish to production.
-
-### Rollback
-
-- **Code / content rollback**: Run `git revert <commit-sha>` on `main` and `git push origin main` (or promote the previous Worker version in Cloudflare Dashboard → Workers & Pages → `ritavo` → Deployments).
-- **Database safety**: Because `migrations/0001_init_download_counter.sql` uses `CREATE TABLE IF NOT EXISTS` and `INSERT OR IGNORE`, redeploys and rollbacks never reset `request_count` or `tracking_started_at`. If the D1 binding is temporarily unavailable, `GET /api/stats` returns `503`, download links continue pointing directly to GitHub Releases, and the UI gracefully falls back to the last verified count or the fixed `692` baseline.
-
-### Search Console & Bing Webmaster
-
-If automated API access is not connected, submit `https://ritavo.haking.tr/sitemap.xml` manually in Google Search Console (Sitemaps) and Bing Webmaster Tools (Sitemaps), and use URL Inspection on `/` and `/tr/` to verify canonical and `hreflang` indexing.
-
-## Code signing policy
-
-Version tags trigger .github/workflows/release.yml on Windows runners. The workflow runs self-tests, rebuilds the release binary, checks its version, creates a GitHub build provenance attestation and verifies it before publishing. A maintainer must push a matching version tag. This does not embed an Authenticode signature or remove SmartScreen warnings. Never import an untrusted root certificate.
-
-Verify the downloaded executable using GitHub CLI:
+**GitHub CLI build provenance verification:**
 
 ```sh
 gh attestation verify Ritavo.exe --repo HaKING06/ritavo --signer-workflow HaKING06/ritavo/.github/workflows/release.yml
 ```
 
-## Türkçe
+---
 
-Windows 10/11 x64 • C++20 • Win32 / GDI+ • Türkçe / English
+## Türkçe Özet — Windows Otomatik Tıklayıcı ve Fare Makro Kaydedici
 
-## Başlangıç
-Ritavo.exe tek başına çalışır. Sayıya tıklayıp yeni değeri yazın ve Enter'a basın. İlk denemede Tekrar alanını 1 yapın. 0 sürekli çalıştırır. Tekrar sayısı iki sekmede ortaktır. F9 seçili Tıklayıcı veya Makro sekmesini çalıştırır. Esc durdurur. Küçültme düğmesi bildirim alanına gönderir. Simgeye tıklayarak geri açın.
+**Ritavo**, Windows 10 ve 11 (x64) için C++20 / Win32 ile geliştirilmiş, **473 KB** boyutunda, kurulumsuz, ücretsiz ve MIT lisanslı açık kaynaklı bir **otomatik tıklayıcı (auto clicker)** ve **fare makro kaydedicidir**.
 
-- Tıklayıcı aralığı 1–60000 ms. CPS bir hedeftir. Gerçek hız Windows ve hedef uygulamaya bağlıdır. İmleç uygulama üstündeyken takibi duraklatır.
-- Nokta ekle düğmesine basın ve hedefte F8 kullanın. En çok 256 nokta sırayla işlenir. Tekrar sayısı nokta başına bir artar. Çöp kutusu son noktayı veya tümünü kaldırır.
-- F7 ile fare kaydını başlatın ve bitirin. Klavye kaydedilmez. İlk hareket öncesi bekleme kırpılır. Kayıt en fazla 15 dakika veya 150.000 olay sürer. Oynatma hızı 0,25–4×. Ekran koordinatları sabittir. Pencereleri aynı konuma getirin. Ritavo hedefi örtüyorsa küçültün. Yönetici olarak çalışan hedefler girişi engelleyebilir.
-- Ayarlar bölümünde gecikme 0–60 saniye, çalışma sınırı 0–86400 saniyedir. 0 sınırı kaldırır. F7 ve F8 ayrılmıştır. Bir tuş doluysa diğer uygulamadan serbest bırakın ve yeniden açın.
-- Normal kapanışta tercihler ve son kayıt %LOCALAPPDATA%\Ritavo içine yazılır. Başka PC'ye aktarmak için Ayarlar üzerinden .ritavo profilini kaydedin. Profil fare koordinatları ve zamanlamaları içerir. Yalnızca güvendiğiniz profilleri oynatın. İnternet, servis veya başlangıç kaydı gerekmez.
+- **Otomatik tıklayıcı**: `1–60.000 ms` tıklama aralığı, Sol/Sağ/Orta tuş, Tek/Çift/Üçlü tıklama, imleci izleme veya **`F8`** ile 256 sabit noktaya kadar sırayla tıklama.
+- **Fare makro kaydedici**: **`F7`** ile fare hareketi, tıklama, sürükleme ve kaydırma kaydı (klavye asla kaydedilmez; en fazla 15 dk / 150.000 olay), **`F9`** ile `0,25×–4×` oynatma, **`Esc`** ile güvenli acil durdurma.
+- **Çevrimdışı ve taşınabilir**: Tercihler ve son kayıt yalnızca `%LOCALAPPDATA%\Ritavo` içinde tutulur; ayarlarını `.ritavo` profili olarak dışa aktarabilirsin.
+- **Türkçe rehberler**: [Otomatik Tıklayıcı Rehberi](https://ritavo.haking.tr/tr/rehber/otomatik-tiklayici/) · [Fare Makro Rehberi](https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/) · [Güvenlik ve SHA-256](https://ritavo.haking.tr/tr/rehber/guvenlik-ve-dogrulama/)
 
-## Build and release
-Use Visual Studio 2022 Desktop development with C++ and Windows SDK. Run build.cmd for a static CRT x64 release. logo.ico is included. Regenerating it with logo.py optionally requires Python and Pillow.
-Run build.cmd test in a disposable source copy. Run Ritavo.exe --self-test and --window-test separately and wait for exit 0. The former writes numbered PNGs and test profiles in the working directory. The latter registers shortcuts, installs then releases the mouse hook and simulates shortcut messages. Both simulate outgoing mouse input. Close other Ritavo instances first. Rebuild with build.cmd before distribution. Check app.rc and the Settings version, sign with your own certificate and verify on target systems before public release.
-To add a language, append its native name to languages and languageIds in lang.h and append one translation per row in words, preserving order. Rebuild and inspect all tabs. Keep Windows headers before dependent headers.
+---
 
-## 1.2.0 migration
-The first run copies preferences and the last profile from Vellune if available. Open legacy .vellune files via Settings. New files use .ritavo. Close Vellune before launching Ritavo to release keyboard shortcuts.
+## Building from Source & Maintainer Docs
+
+- **Windows Desktop Binary**: Open a Visual Studio 2022 x64 Developer Command Prompt and run `build.cmd` (or `build.cmd test` in a disposable copy for `--self-test` / `--window-test`).
+- **Website, Cloudflare D1 Counter, Migrations & Rollback**: See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **License**: Released under the [MIT License](LICENSE).

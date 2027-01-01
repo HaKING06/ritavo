@@ -10,7 +10,7 @@ export const SITE = {
   changelogUrl: "https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md",
   cloudflarePrivacyUrl: "https://www.cloudflare.com/privacypolicy/",
   appVersion: "1.4.0",
-  siteVersion: "1.4.1",
+  siteVersion: "1.5.0",
   releaseDate: "2026-12-31",
   siteLastMod: "2027-01-01",
   downloadUrl: "https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe",
@@ -19,10 +19,11 @@ export const SITE = {
   sha256Hash: "3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b",
   exeSizeBytes: 483840,
   exeSizeKb: 473,
-  baselineUsers: 692,
+  referenceBase: 703,
+  reportedUsers: 692,
+  pastGithubDownloads: 11,
   defaultLocale: "en",
-  // Verified 2027-01-01 against Microsoft Store Display Catalog (US & TR): unlisted / empty.
-  // Keep disabled until Store listing 9P36M89NZ1WT is publicly live and downloadable.
+  // Verified against Microsoft Store Display Catalog (US & TR): unlisted / empty.
   storeId: "9P36M89NZ1WT",
   storePublic: false,
   powershellHashCmd: "Get-FileHash .\\Ritavo.exe -Algorithm SHA256",

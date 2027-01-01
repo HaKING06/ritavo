@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ritavo — Windows için Ücretsiz Açık Kaynak Otomatik Tıklayıcı ve Fare Makro Kaydedici</title>
-    <meta name="description" content="Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini tek 473 KB taşınabilir EXE ile kaydet. Ücretsiz, çevrimdışı ve MIT açık kaynak." />
+    <title>Otomatik Tıklayıcı ve Fare Makro Kaydedici (Windows) — Ritavo (Ücretsiz, Açık Kaynak)</title>
+    <meta name="description" content="Windows için 473 KB tek taşınabilir EXE ile ücretsiz açık kaynak otomatik tıklayıcı ve fare makro kaydedici. 1 ms–60 sn tıklama aralığı, 256 sabit nokta (F8), F7 kayıt, F9 oynatma ve Esc durdurma." />
+    <meta name="keywords" content="otomatik tıklayıcı, oto tıklayıcı, fare makro kaydedici, Windows otomatik tıklayıcı, kurulumsuz oto tıklayıcı, açık kaynak makro kaydedici, Ritavo" />
     <meta name="ritavo-app-version" content="1.4.0" />
-    <meta name="ritavo-site-version" content="1.4.1" />
-    <meta name="robots" content="index, follow" />
+    <meta name="ritavo-site-version" content="1.5.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://ritavo.haking.tr/tr/" />
     <link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/" />
@@ -20,260 +21,393 @@
     <meta property="og:site_name" content="Ritavo" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content="Ritavo — Windows için Ücretsiz Açık Kaynak Otomatik Tıklayıcı ve Fare Makro Kaydedici" />
-    <meta property="og:description" content="Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini tek 473 KB taşınabilir EXE ile kaydet. Ücretsiz, çevrimdışı ve MIT açık kaynak." />
+    <meta property="og:title" content="Otomatik Tıklayıcı ve Fare Makro Kaydedici (Windows) — Ritavo (Ücretsiz, Açık Kaynak)" />
+    <meta property="og:description" content="Windows için 473 KB tek taşınabilir EXE ile ücretsiz açık kaynak otomatik tıklayıcı ve fare makro kaydedici. 1 ms–60 sn tıklama aralığı, 256 sabit nokta (F8), F7 kayıt, F9 oynatma ve Esc durdurma." />
     <meta property="og:url" content="https://ritavo.haking.tr/tr/" />
     <meta property="og:image" content="https://ritavo.haking.tr/og-tr.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ritavo 1.4.0 Windows için açık kaynaklı taşınabilir otomatik tıklayıcı ve fare makro kaydedici" />
+    <meta property="og:image:alt" content="Ritavo 1.4.0 Windows için ücretsiz açık kaynaklı otomatik tıklayıcı ve fare makro kaydedici" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ritavo — Windows için Ücretsiz Açık Kaynak Otomatik Tıklayıcı ve Fare Makro Kaydedici" />
-    <meta name="twitter:description" content="Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini tek 473 KB taşınabilir EXE ile kaydet. Ücretsiz, çevrimdışı ve MIT açık kaynak." />
+    <meta name="twitter:title" content="Otomatik Tıklayıcı ve Fare Makro Kaydedici (Windows) — Ritavo (Ücretsiz, Açık Kaynak)" />
+    <meta name="twitter:description" content="Windows için 473 KB tek taşınabilir EXE ile ücretsiz açık kaynak otomatik tıklayıcı ve fare makro kaydedici. 1 ms–60 sn tıklama aralığı, 256 sabit nokta (F8), F7 kayıt, F9 oynatma ve Esc durdurma." />
     <meta name="twitter:image" content="https://ritavo.haking.tr/og-tr.png" />
     <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=1.4.1" />
-    <script defer src="/app.js?v=1.4.1"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://ritavo.haking.tr/tr/#website","url":"https://ritavo.haking.tr/tr/","name":"Ritavo","inLanguage":"tr","description":"Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini tek 473 KB taşınabilir EXE ile kaydet. Ücretsiz, çevrimdışı ve MIT açık kaynak.","publisher":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ritavo.haking.tr/tr/#software","name":"Ritavo","description":"Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini tek 473 KB taşınabilir EXE ile kaydet. Ücretsiz, çevrimdışı ve MIT açık kaynak.","url":"https://ritavo.haking.tr/tr/","inLanguage":["en","tr"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","softwareVersion":"1.4.0","datePublished":"2026-12-31","dateModified":"2027-01-01","fileSize":"473KB","downloadUrl":"https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe","releaseNotes":"https://github.com/HaKING06/ritavo/releases/tag/v1.4.0","license":"https://github.com/HaKING06/ritavo/blob/main/LICENSE","isAccessibleForFree":true,"image":"https://ritavo.haking.tr/tr-0.png","screenshot":["https://ritavo.haking.tr/tr-0.png","https://ritavo.haking.tr/tr-1.png","https://ritavo.haking.tr/tr-2.png"],"featureList":["Kurulum gerektirmeyen 473 KB taşınabilir Windows x64 çalıştırılabilir dosya","1 ms–60.000 ms tıklama aralığı; Sol, Sağ, Orta tuş ve Tek, Çift, Üçlü tıklama","İmleci izleme veya F8 ile yakalanan 256 sabit ekran noktasına sırayla tıklama","Klavye kaydetmeden hareket, tıklama, sürükleme ve kaydırma yakalayan F7 fare makro kaydedici","0,25×–4× oynatma hızı, döngü arası, başlangıç gecikmesi ve çalışma sınırı","Özelleştirilebilir F9 genel başlat/durdur kısayolu ve Esc acil durdurma","Taşınabilir .ritavo profil kaydı ve %LOCALAPPDATA%\\Ritavo yerel saklama"],"author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <link rel="stylesheet" href="/style.css?v=1.5.0" />
+    <script defer src="/app.js?v=1.5.0"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://ritavo.haking.tr/tr/#website","url":"https://ritavo.haking.tr/tr/","name":"Ritavo","alternateName":"Ritavo Otomatik Tıklayıcı ve Fare Makro Kaydedici","inLanguage":"tr","description":"Windows için 473 KB tek taşınabilir EXE ile ücretsiz açık kaynak otomatik tıklayıcı ve fare makro kaydedici. 1 ms–60 sn tıklama aralığı, 256 sabit nokta (F8), F7 kayıt, F9 oynatma ve Esc durdurma.","publisher":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ritavo.haking.tr/tr/#software","name":"Ritavo","alternateName":["Ritavo Otomatik Tıklayıcı","Ritavo Fare Makro Kaydedici"],"description":"Windows için 473 KB tek taşınabilir EXE ile ücretsiz açık kaynak otomatik tıklayıcı ve fare makro kaydedici. 1 ms–60 sn tıklama aralığı, 256 sabit nokta (F8), F7 kayıt, F9 oynatma ve Esc durdurma.","keywords":"otomatik tıklayıcı, oto tıklayıcı, fare makro kaydedici, Windows otomatik tıklayıcı, kurulumsuz oto tıklayıcı, açık kaynak makro kaydedici, Ritavo","url":"https://ritavo.haking.tr/tr/","inLanguage":["en","tr"],"applicationCategory":"UtilitiesApplication","applicationSubCategory":"Desktop Mouse Automation","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"Windows 10 or Windows 11 (64-bit x64)","processorRequirements":"x64","softwareVersion":"1.4.0","datePublished":"2026-12-31","dateModified":"2027-01-01","fileSize":"473KB","downloadUrl":"https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe","releaseNotes":"https://github.com/HaKING06/ritavo/releases/tag/v1.4.0","license":"https://github.com/HaKING06/ritavo/blob/main/LICENSE","isAccessibleForFree":true,"image":"https://ritavo.haking.tr/tr-0.png","screenshot":["https://ritavo.haking.tr/tr-0.png","https://ritavo.haking.tr/tr-1.png","https://ritavo.haking.tr/tr-2.png"],"featureList":["Kurulum gerektirmeyen 473 KB taşınabilir Windows 10/11 x64 çalıştırılabilir dosya","1 ms–60.000 ms tıklama aralığı; Sol, Sağ, Orta tuş ve Tek, Çift, Üçlü tıklama","İmleci izleme veya F8 ile yakalanan 256 sabit noktaya sırayla tıklama","Klavye kaydetmeden hareket, tıklama, sürükleme ve kaydırma yakalayan F7 fare makro kaydedici","0,25×–4× oynatma hızı, döngü arası, başlangıç gecikmesi ve çalışma sınırı","Özelleştirilebilir genel F9 başlat/durdur kısayolu ve tuş bırakan Esc acil durdurma","Taşınabilir .ritavo profil aç/kaydet ve %LOCALAPPDATA%\\Ritavo çevrimdışı depolama"],"author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kurulum yapmadan ilk kez nasıl başlarım?","acceptedAnswer":{"@type":"Answer","text":"Ritavo.exe dosyasını GitHub Releases üzerinden indir, SHA-256 özetini doğrula ve doğrudan aç. Güvenli ilk deneme için Tıklayıcı sekmesinde Tekrar değerini 1 yap, zararsız bir alana gel ve F9’a bas. İstediğin anda Esc ile durdurabilirsin."}},{"@type":"Question","name":"Ritavo gerçekten ücretsiz ve açık kaynak mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Windows uygulaması ve tüm C++20 kaynak kodu MIT lisansı altında ücretsizdir; masaüstü uygulamasında reklam, hesap veya telemetri yoktur."}},{"@type":"Question","name":"703 etkileşim sayısı nasıl hesaplanıyor?","acceptedAnswer":{"@type":"Answer","text":"Tek birleşik etkileşim toplamını gösterir: 692 bildirilen kullanıcı + 11 geçmiş GitHub indirmesi (sabit anlık görüntü) + geçişten sonraki yeni geçerli indirme istekleri. Benzersiz kullanıcı, aktif kullanıcı veya tamamlanmış indirme sayısı olarak sunulmaz."}},{"@type":"Question","name":"Windows SmartScreen neden bilinmeyen yayıncı uyarısı gösterebilir?","acceptedAnswer":{"@type":"Answer","text":"Ritavo.exe ücretli bir Windows Authenticode sertifikası içermez. GitHub Actions ayrı bir imzalı derleme kanıtı ve SHA256SUMS.txt yayımlar. SmartScreen’i kapatmak yerine SHA-256 özetini doğrula veya uygulamayı kaynak koddan kendin derle."}},{"@type":"Question","name":"Yönetici yetkili pencerelerde tıklama neden çalışmayabilir?","acceptedAnswer":{"@type":"Answer","text":"Windows Kullanıcı Arayüzü Ayrıcalık Yalıtımı (UIPI), normal yetkili uygulamaların yönetici yetkili pencerelere fare girdisi göndermesini engeller. Ayrıca Ritavo hedefi örtüyorsa çalıştırmadan önce küçült."}}]}</script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Ana içeriğe geç</a>
-    <header>
+    <header class="site-header">
       <div class="wrap bar">
-        <a href="/tr/" class="brand" aria-label="Ritavo ana sayfa"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
-        <nav class="primary-nav" aria-label="Ana gezinme"><a href="#inside">Özellikler</a><a href="#guides">Rehberler</a><a href="#about">Hakkında</a><a href="#security">Güvenlik</a><a href="#faq">SSS</a></nav>
+        <a href="/tr/" class="brand" aria-label="Ritavo ana sayfa"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
+        <nav class="primary-nav" aria-label="Ana gezinme"><a href="#workflow">Nasıl çalışır</a><a href="#guides">Rehberler</a><a href="#about">Mimari</a><a href="#security">Güvenlik</a><a href="#faq">SSS</a></nav>
         <div class="tools">
-          <a class="git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
-          <details class="lang-menu" data-menu>
-            <summary aria-label="Dil"><span>Türkçe</span><span class="chev" aria-hidden="true">▾</span></summary>
+          <a class="tool-link git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
+          <details class="menu-dd lang-menu" data-menu>
+            <summary aria-label="Dil"><span>TR</span><span class="chev" aria-hidden="true">▾</span></summary>
             <ul class="menu-panel" aria-label="Dil"><li><a href="/" hreflang="en" lang="en" data-lang-choice="en">English</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang-choice="tr" aria-current="page">Türkçe</a></li></ul>
           </details>
-          <button type="button" id="theme" aria-label="Temayı değiştir" title="Temayı değiştir">◐</button>
-          <details class="nav-menu" data-menu>
-            <summary aria-label="Menü"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
-            <ul class="menu-panel" aria-label="Menü"><li><a href="#inside">Özellikler</a></li><li><a href="#guides">Rehberler</a></li><li><a href="#about">Hakkında</a></li><li><a href="#security">Güvenlik</a></li><li><a href="#faq">SSS</a></li></ul>
+          <button type="button" id="theme" class="tool-btn" aria-label="Renk temasını değiştir" title="Renk temasını değiştir"><span class="theme-glyph" aria-hidden="true">◐</span></button>
+          <details class="menu-dd nav-menu" data-menu>
+            <summary aria-label="Menü"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+            <ul class="menu-panel" aria-label="Menü"><li><a href="#workflow">Nasıl çalışır</a></li><li><a href="#guides">Rehberler</a></li><li><a href="#about">Mimari</a></li><li><a href="#security">Güvenlik</a></li><li><a href="#faq">SSS</a></li></ul>
           </details>
         </div>
       </div>
     </header>
     <main id="main">
-      <section class="wrap hero">
-        <div class="intro">
-          <a class="eyebrow" href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer"><i></i>RITAVO 1.4.0 &nbsp; / &nbsp; <span>AÇIK KAYNAK</span> ↗</a>
-          <h1><span>Bir kez tıkla.</span><br /><em>Ritavo tekrarlasın.</em></h1>
-          <p>Tıklamaları otomatikleştir, fare hareketlerini tek kısayolla tekrarla. Windows için 473 KB taşınabilir, ücretsiz ve MIT lisanslı açık kaynak uygulama.</p>
-          <div class="actions">
-            <a class="primary download" data-download-source="hero" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Windows için indir</span></a>
-            <a class="more" href="#demo"><span>Dene</span> ↓</a>
-          </div>
-          <div
-            class="stat-bar"
+      <section class="hero-band">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <a class="release-pill" href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer"><span class="pill-dot" aria-hidden="true"></span><span>v1.4.0 · Windows x64 · MIT Açık Kaynak</span><span aria-hidden="true">↗</span></a>
+            <h1><span>Otomatik tıklayıcı ve fare makro.</span><br /><em>Hassas ve kurulumsuz.</em></h1>
+            <p class="hero-lead">Tıklamaları otomatikleştir, 256 sabit noktaya kadar sırayla tıkla ve fare hareketlerini 473 KB tek taşınabilir Windows uygulamasıyla tekrarla.</p>
+            <div class="hero-actions">
+              <a class="btn-primary download" data-download-source="hero" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Windows için indir</span></a>
+              <a class="btn-ghost" href="#demo"><span>Etkileşimli demo</span><span aria-hidden="true">↓</span></a>
+            </div>
+            <div
+            class="counter-wrap"
             data-counter-root
-            data-baseline="692"
-            data-baseline-unit="kullanıcı"
-            data-req-singular="yeni indirme isteği"
-            data-req-plural="yeni indirme isteği"
-            data-note-prefix="692, proje sahibinin bildirdiği başlangıç verisidir. Yeni indirme istekleri"
-            data-note-suffix="tarihinden itibaren sayılır; tekrarlanan tıklamaları içerebilir ve dosyanın tamamlandığını göstermez. Ham IP adresi, tarayıcı parmak izi veya kalıcı ziyaretçi kimliği saklanmaz."
-            data-fallback-note="692, proje sahibinin bildirdiği başlangıç verisidir. Canlı istek sayısı şu anda alınamıyor."
-            data-default-date="2027-01-01"
+            data-reference-base="703"
+            data-unit="etkileşim"
           >
-            <div class="stat-row">
-              <span class="stat-text" data-counter-text aria-live="polite" aria-atomic="true"><span class="stat-num" data-counter-baseline>692</span> kullanıcı<span class="stat-extra" data-counter-extra> · <span class="stat-num" data-counter-requests>0</span> <span data-counter-label>yeni indirme isteği</span></span></span>
-              <details class="stat-info" data-menu>
-                <summary class="stat-info-btn" aria-label="Sayaç hakkında bilgi" title="Sayaç hakkında bilgi">i</summary>
-                <div class="stat-popover" role="note">
-                  <p data-counter-note>692, proje sahibinin bildirdiği başlangıç verisidir. Yeni indirme istekleri 2027-01-01 tarihinden itibaren sayılır; tekrarlanan tıklamaları içerebilir ve dosyanın tamamlandığını göstermez. Ham IP adresi, tarayıcı parmak izi veya kalıcı ziyaretçi kimliği saklanmaz.</p>
+            <div class="counter-pill">
+              <svg class="counter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21" /></svg>
+              <span class="counter-value" aria-live="polite" aria-atomic="true">
+                <span class="sr-only">Birleşik etkileşim toplamı: </span>
+                <span class="counter-num" data-counter-total>703</span>
+                <span class="counter-unit">etkileşim</span>
+              </span>
+              <details class="counter-info" data-menu data-hover-tip>
+                <summary class="counter-info-btn" aria-label="703 nasıl hesaplanır?" title="703 nasıl hesaplanır?"><span class="info-glyph" aria-hidden="true">i</span></summary>
+                <div class="counter-tooltip" role="tooltip">
+                  <p>692 bildirilen kullanıcı + 11 geçmiş GitHub indirmesi + yeni indirme istekleri.</p>
                 </div>
               </details>
             </div>
           </div>
-          <small class="hero-meta">Windows 10 / 11 · x64 · 473 KB · Taşınabilir EXE · Kurulum gerektirmez</small>
-        </div>
-        <div
-          class="stage"
-          id="demo"
-          data-demo-idle="Yukarıdaki tuşları dene"
-          data-demo-playing="Simüle edilen tıklama"
-          data-demo-recording="Kayıt demosu · F9 ile oynat"
-          data-demo-stopped="Durdu · F9 ile tekrar oynat"
-        >
-          <div class="waves" aria-hidden="true"></div>
-          <div class="cluster">
-            <button type="button" class="key ivory" data-key="esc"><b>esc</b><span>Durdur</span></button>
-            <button type="button" class="key ivory" data-key="rec"><b>F7</b><span>Kaydet</span><i></i></button>
-            <button type="button" class="key black" data-key="logo" aria-label="Ritavo"><img src="/icon.svg" width="84" height="84" alt="" /></button>
-            <button type="button" class="key ivory" data-key="play"><b>F9</b><span>Oynat</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3v18l14-9z" /></svg></button>
+            <p class="hero-meta">v1.4.0 · 473 KB taşınabilir EXE · Windows 10 / 11 · Kurulumsuz</p>
           </div>
-          <div class="caption"><span class="pulse" aria-hidden="true"></span><span id="status" aria-live="polite">Yukarıdaki tuşları dene</span></div>
-        </div>
-      </section>
 
-      <section class="wrap ribbon" aria-label="Teknik özellikler">
-        <div><strong>1 ms</strong><span>En kısa aralık</span></div>
-        <div><strong>256</strong><span>Sabit tıklama noktası</span></div>
-        <div><strong>0,25–4×</strong><span>Oynatma hızı</span></div>
-        <div><strong>MIT</strong><span>Açık kaynak lisansı</span></div>
-      </section>
-
-      <section id="inside" class="wrap inside">
-        <div class="copy">
-          <span class="kicker">RITAVO’YU KEŞFET</span>
-          <h2>Tekrarlanan işler sende kalmasın.</h2>
-          <div id="tabs">
-            <div class="tab-item">
-              <button
-                type="button"
-                class="tab-btn"
-                data-tab-index="0"
-                data-index="01"
-                data-img-base="tr-0"
-                data-img-alt="Ritavo Tıklayıcı sekmesi: 100 ms tıklama aralığı, Sol tek tıklama, Tekrar alanı, İmleci izle, Nokta ekle ve F9 Başlat düğmesi"
-                aria-pressed="true"
-                aria-expanded="true"
-              >Otomatik tıklayıcı</button>
-              <p class="tab-panel" data-tab-panel="0">1 ms ile 60.000 ms (60 saniye) arasında aralık belirle; Sol, Sağ veya Orta tuşta Tek, Çift ya da Üçlü tıklama seç. İmleci takip et veya F8 ile yakaladığın 256 sabit noktaya kadar sırayla tıkla. Gerçek hız Windows ve hedef uygulamaya bağlıdır.</p>
+          <div class="hero-stage" aria-label="Ritavo 1.4.0 Tıklayıcı arayüzü">
+            <div class="stage-ambient" aria-hidden="true"></div>
+            <svg class="hero-rings" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+                <path d="M236 135A72 72 0 0 1 236 225" />
+                <path d="M198 250A72 72 0 0 1 162 250" />
+                <path d="M124 225A72 72 0 0 1 124 135" />
+                <path d="M162 110A72 72 0 0 1 198 110" />
+              </g>
+              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.2">
+                <path d="M268 109A114 114 0 0 1 268 251" />
+                <path d="M224 285A114 114 0 0 1 136 285" />
+                <path d="M92 251A114 114 0 0 1 92 109" />
+                <path d="M136 75A114 114 0 0 1 224 75" />
+              </g>
+              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.05">
+                <path d="M300 83A156 156 0 0 1 300 277" />
+                <path d="M255 317A156 156 0 0 1 105 317" />
+                <path d="M60 277A156 156 0 0 1 60 83" />
+                <path d="M105 43A156 156 0 0 1 255 43" />
+              </g>
+            </svg>
+            <div class="app-chassis">
+              <picture id="hero-shot-picture" data-theme-picture data-shot-base="tr-0" data-asset-ver="1.5.0"><source id="hero-shot-webp" type="image/webp" srcset="/tr-0-light.webp?v=1.5.0" /><img id="hero-shot" src="/tr-0-light.png?v=1.5.0" width="496" height="666" fetchpriority="high" decoding="async" alt="Ritavo 1.4.0 Windows otomatik tıklayıcı penceresi: 100 ms aralık, 10 CPS hedefi, Sol tek tıklama, Tekrar, İmleci izle, Nokta ekle ve F9 Başlat" /></picture>
             </div>
-            <div class="tab-item">
-              <button
-                type="button"
-                class="tab-btn"
-                data-tab-index="1"
-                data-index="02"
-                data-img-base="tr-1"
-                data-img-alt="Ritavo Makro sekmesi: fare kayıt süresi, Kayıt başlat düğmesi, 1x oynatma hızı, döngü arası ve F9 Oynat düğmesi"
-                aria-pressed="false"
-                aria-expanded="false"
-              >Fare makro kaydedici</button>
-              <p class="tab-panel" data-tab-panel="1">F7 ile imleç hareketini, tıklamaları, sürüklemeleri ve dikey/yatay kaydırmaları kaydetmeye başla (en fazla 15 dakika veya 150.000 olay). F7 ile bitir, F9 ile 0,25×–4× hızda oynat, Esc ile anında durdur. Klavye girdileri asla kaydedilmez.</p>
-            </div>
-            <div class="tab-item">
-              <button
-                type="button"
-                class="tab-btn"
-                data-tab-index="2"
-                data-index="03"
-                data-img-base="tr-2"
-                data-img-alt="Ritavo Ayarlar sekmesi: Dil, Koyu ve Açık görünüm, F9 başlat/durdur kısayolu, F7 kayıt kısayolu, gecikme, süre sınırı ve profil aç/kaydet"
-                aria-pressed="false"
-                aria-expanded="false"
-              >Profiller ve kısayollar</button>
-              <p class="tab-panel" data-tab-panel="2">Türkçe ve İngilizce dil ya da Koyu ve Açık tema arasında geç; 0–60 sn başlangıç gecikmesi veya 0–86.400 sn çalışma sınırı ekle. F9 etiketine tıklayarak (isteğe bağlı Ctrl, Alt veya Shift ile) yeni kısayol ata ve ayarlarını .ritavo profili olarak taşı.</p>
+            <div class="hero-kbd-strip" aria-hidden="true">
+              <div class="kbd-chip"><kbd>F7</kbd><span>Fare kaydet</span></div><div class="kbd-chip"><kbd>F9</kbd><span>Başlat / oynat</span></div><div class="kbd-chip"><kbd>Esc</kbd><span>Anında durdur</span></div>
             </div>
           </div>
         </div>
-        <div class="screen">
-          <picture id="shot-picture"><source id="shot-webp" type="image/webp" srcset="/tr-0.webp?v=1.4.1" /><img id="shot" src="/tr-0.png?v=1.4.1" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Tıklayıcı sekmesi: 100 ms tıklama aralığı, Sol tek tıklama, Tekrar alanı, İmleci izle, Nokta ekle ve F9 Başlat düğmesi" /></picture>
+      </section>
+
+      <section class="ledger-band" aria-label="Teknik özellikler">
+        <div class="wrap ledger-grid">
+          <div class="ledger-cell"><strong>1 ms</strong><span>En kısa aralık</span></div><div class="ledger-cell"><strong>256</strong><span>Sabit tıklama noktası</span></div><div class="ledger-cell"><strong>0,25–4×</strong><span>Oynatma hızı</span></div><div class="ledger-cell"><strong>473 KB</strong><span>Tek taşınabilir EXE</span></div><div class="ledger-cell"><strong>MIT</strong><span>Denetlenebilir C++20</span></div>
         </div>
       </section>
 
-      <section id="guides" class="wrap guides-band">
-        <div class="band-head">
-          <span class="kicker">REHBERLER</span>
-          <h2>Kaynak kodla doğrulanmış net kullanım rehberleri.</h2>
-          <p>Aşağıdaki tüm kısayollar, sayısal aralıklar ve sınırlar Ritavo 1.4.0’ın C++ kaynak kodundan doğrulandı; kurulum adımı veya gizli ayar gerektirmez.</p>
-        </div>
-        <div class="guide-grid">
-          <article class="guide-card">
-            <span class="card-tag">OTOMATİK TIKLAYICI</span>
-            <h3><a href="/tr/rehber/otomatik-tiklayici/">Kurulumsuz başlangıç, tıklama aralığı ve 256 sabit nokta</a></h3>
-            <p>Ritavo.exe’yi kurulumsuz çalıştır, Tekrar = 1 ile güvenle dene, 1–60.000 ms aralığını ayarla ve F8 ile çoklu sabit nokta listesi oluştur.</p>
-            <a class="card-more" href="/tr/rehber/otomatik-tiklayici/">Rehberi oku →</a>
-          </article>
-          <article class="guide-card">
-            <span class="card-tag">FARE MAKRO KAYDEDİCİ</span>
-            <h3><a href="/tr/rehber/fare-makro-kaydedici/">F7 ile kaydet, F9 ile oynat, Esc ile durdur</a></h3>
-            <p>Klavye kaydetmeden fare hareketi, sürükleme ve kaydırma kaydet; 0,25–4× oynatma hızı, döngü arası ve taşınabilir .ritavo profillerini kullan.</p>
-            <a class="card-more" href="/tr/rehber/fare-makro-kaydedici/">Rehberi oku →</a>
-          </article>
-          <article class="guide-card">
-            <span class="card-tag">GÜVENLİK VE DOĞRULAMA</span>
-            <h3><a href="/tr/rehber/guvenlik-ve-dogrulama/">SHA-256 doğrulama, GitHub kanıtı ve SmartScreen açıklaması</a></h3>
-            <p>Ritavo.exe dosyasını PowerShell veya GitHub CLI ile doğrula, imzasız taşınabilir EXE’lerde SmartScreen uyarısının nedenini ve gizlilik ilkelerini incele.</p>
-            <a class="card-more" href="/tr/rehber/guvenlik-ve-dogrulama/">Rehberi oku →</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="wrap info" id="about">
-        <div>
-          <span class="kicker">HAKKINDA</span>
-          <h2>Tekrarlanan işler için tasarlandı.</h2>
-        </div>
-        <div>
-          <p>Ritavo, HaKING06 tarafından C++20, Win32 ve GDI+ ile geliştirilen ücretsiz bir Windows aracıdır. Zamanlanmış tıklama dizileri kurabilir, çizim alanındaki sürüklemeyi kaydedebilir veya masaüstü arayüzü testlerinde aynı adımları betik yazmadan tekrarlayabilirsin.</p>
-          <p>Uygulama 473 KB boyutunda tek bir taşınabilir x64 dosyası olarak çevrimdışı çalışır; kurulum, arka plan servisi veya hesap istemez. MIT lisanslı kaynak kodunu inceleyebilir, Visual Studio ile kendin derleyebilir veya GitHub üzerinden destek/sorun kaydı açabilirsin.</p>
-          <div class="inline-links">
-            <a href="https://github.com/HaKING06/ritavo" target="_blank" rel="noopener noreferrer">Kaynak kodunu incele ↗</a>
-            <a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm geçmişi ↗</a>
-            <a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT lisansı ↗</a>
-            <a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Destek ve sorun bildir ↗</a>
+      <section id="workflow" class="workflow-band">
+        <span id="inside" class="anchor-alias" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">NASIL ÇALIŞIR</span>
+            <h2>Üç hareket. Tek sakin ritim.</h2>
+            <p>Adımlar arasında kaydırarak ilerle veya aşağıdaki sınırlı önizleme alanında kendin dene; gerçek sistem girdisi veya indirme üretilmez.</p>
           </div>
-        </div>
-      </section>
 
-      <section class="wrap info" id="security">
-        <div>
-          <span class="kicker">GÜVENLİK</span>
-          <h2>Çalıştırmadan önce doğrula.</h2>
-          <p>İndirme klasöründe PowerShell’i aç, SHA-256 özetini hesapla ve çıkan değerin tüm karakterlerini GitHub v1.4.0 sürüm kaydıyla karşılaştır. Değerler uyuşmuyorsa dosyayı sil ve çalıştırma.</p>
-          <a href="/tr/rehber/guvenlik-ve-dogrulama/">Rehberi oku →</a>
-        </div>
-        <div>
-          <h3>Kod imzalama ve SmartScreen politikası</h3>
-          <p>GitHub Actions, Ritavo.exe dosyasını açık kaynak kodundan derler; imzalı GitHub derleme kanıtı (provenance attestation) ve SHA256SUMS.txt yayımlar. Taşınabilir EXE’de Windows Authenticode yayıncı sertifikası YOKTUR; bu nedenle Windows Defender SmartScreen bilinmeyen yayıncı uyarısı gösterebilir. SmartScreen veya antivirüs korumalarını asla kapatma, güvenilmeyen kök sertifika yükleme; bunun yerine SHA-256 ve derleme kanıtını doğrula ya da kaynak koddan kendin derle.</p>
-          <div class="verify">
-            <small>PowerShell · Windows</small>
-            <code id="cmd-sha">Get-FileHash .\Ritavo.exe -Algorithm SHA256</code>
-            <div class="verify-actions">
-              <button type="button" class="copy-btn" data-copy-target="cmd-sha" data-copy-label="Komutu kopyala" data-copied-label="Kopyalandı ✓">Komutu kopyala</button>
-              <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">Sürüm notları ve SHA-256 ↗</a>
-              <a href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt ↗</a>
+          <div class="workflow-layout">
+            <div class="story-column">
+              <article class="story-step is-active" data-step="0" data-img-base="tr-0" data-img-alt="Ritavo Tıklayıcı ekranı: 100 ms tıklama aralığı, Sol tuş, Tek tıklama, Tekrar ve Nokta ekle kontrolleri">
+              <div class="step-meta">
+                <span class="step-num">01</span>
+                <span class="step-key">1–60.000 ms · F8</span>
+              </div>
+              <h3><button type="button" class="step-trigger" data-step-btn="0" aria-pressed="true">Tıklama aralığını seç ve sabit noktaları kilitle</button></h3>
+              <p>1 ms ile 60.000 ms (60 sn) arasında aralık belirle; Sol, Sağ veya Orta tuşta Tek, Çift ya da Üçlü tıklama seç. İmleci izle veya F8 ile yakaladığın 256 sabit koordinata sırayla tıkla. Tekrar = 1 güvenli deneme, 0 sürekli çalışmadır.</p>
+            </article>
+            <article class="story-step" data-step="1" data-img-base="tr-1" data-img-alt="Ritavo Makro ekranı: kayıt süresi, dalga zaman çizelgesi, Kayıt başlat düğmesi, 1x hız ve 500 ms döngü arası">
+              <div class="step-meta">
+                <span class="step-num">02</span>
+                <span class="step-key">F7 Kayıt · Klavye yok</span>
+              </div>
+              <h3><button type="button" class="step-trigger" data-step-btn="1" aria-pressed="false">F7 ile fare yolunu kaydet—klavyeyi asla kaydetme</button></h3>
+              <p>Herhangi bir pencereden F7’ye basarak imleç hareketini (≥8 ms örnekleme), tıklamaları, sürüklemeleri ve dikey/yatay kaydırmaları en fazla 15 dakika veya 150.000 olaya kadar yakala. Klavye tuşları kaydedilmez, ilk hareket öncesi boş bekleme kırpılır.</p>
+            </article>
+            <article class="story-step" data-step="2" data-img-base="tr-2" data-img-alt="Ritavo Ayarlar ekranı: Türkçe/İngilizce dil, Koyu/Açık görünüm, F9 başlat/durdur kısayolu, gecikme, süre sınırı ve Profil Aç/Kaydet">
+              <div class="step-meta">
+                <span class="step-num">03</span>
+                <span class="step-key">F9 Oynat · Esc Durdur</span>
+              </div>
+              <h3><button type="button" class="step-trigger" data-step-btn="2" aria-pressed="false">F9 ile 0,25–4× oynat, Esc ile güvenle durdur</button></h3>
+              <p>F9 ile kaydını 0,25×–4× hızda, döngü arası, başlangıç gecikmesi (0–60 sn) ve çalışma sınırı (0–86.400 sn) ile oynat. İstediğin anda Esc ile durdur; basılı fare tuşları otomatik bırakılır. Ayarlar’dan F9 kısayolunu değiştir veya .ritavo profilini dışa aktar.</p>
+            </article>
             </div>
-            <p class="hash-readout"><span>SHA-256 (v1.4.0):</span> <code>3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b</code></p>
+
+            <div class="sticky-stage" id="demo"
+              data-sandbox
+              data-state-ready="Hazır · Bir adım seç veya Oynat’a bas"
+              data-state-clicking="Sabit nokta tıklama ritmi simüle ediliyor"
+              data-state-recording="Örnek fare yolu izleniyor (F7)"
+              data-state-replaying="Kayıtlı yol oynatılıyor (F9)"
+              data-state-stopped="Güvenle durdu (Esc) · Tuşlar bırakıldı"
+            >
+              <div class="stage-chrome">
+                <div class="stage-tabs" role="group" aria-label="NASIL ÇALIŞIR">
+                  <button type="button" class="stage-tab is-active" data-step-btn="0" aria-pressed="true"><span class="stage-tab-num">01</span><span>Tıklayıcı</span></button><button type="button" class="stage-tab" data-step-btn="1" aria-pressed="false"><span class="stage-tab-num">02</span><span>Makro</span></button><button type="button" class="stage-tab" data-step-btn="2" aria-pressed="false"><span class="stage-tab-num">03</span><span>Oynat &amp; Durdur</span></button>
+                </div>
+                <span class="stage-badge">SINIRLI ÖNİZLEME · SİSTEM GİRDİSİ YOK</span>
+              </div>
+
+              <div class="stage-split">
+                <div class="stage-screen">
+                  <picture id="stage-shot-picture" data-theme-picture data-shot-base="tr-0" data-asset-ver="1.5.0"><source id="stage-shot-webp" type="image/webp" srcset="/tr-0-light.webp?v=1.5.0" /><img id="stage-shot" src="/tr-0-light.png?v=1.5.0" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Tıklayıcı ekranı: 100 ms tıklama aralığı, Sol tuş, Tek tıklama, Tekrar ve Nokta ekle kontrolleri" /></picture>
+                </div>
+
+                <div class="sandbox-pane">
+                  <div class="sandbox-canvas" data-sandbox-canvas>
+                    <svg class="sandbox-svg" viewBox="0 0 320 210" fill="none" aria-label="Demo izleme işaretçisi">
+                      <defs>
+                        <pattern id="sb-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <circle cx="1" cy="1" r="0.9" fill="currentColor" opacity="0.16" />
+                        </pattern>
+                      </defs>
+                      <rect width="320" height="210" fill="url(#sb-grid)" />
+                      <!-- Recorded path polyline -->
+                      <path class="sb-path-bg" d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.24" />
+                      <path class="sb-path-active" data-sb-path d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      <!-- Three fixed click targets -->
+                      <g class="sb-target" data-sb-pt="0" transform="translate(46,156)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="12" y="-10" class="sb-lbl">P1</text>
+                      </g>
+                      <g class="sb-target" data-sb-pt="1" transform="translate(162,72)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="12" y="-10" class="sb-lbl">P2</text>
+                      </g>
+                      <g class="sb-target" data-sb-pt="2" transform="translate(272,108)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="-28" y="-10" class="sb-lbl">P3</text>
+                      </g>
+                      <!-- Contained geometric ripple marker (distinct from OS cursor) -->
+                      <g class="sb-marker" data-sb-marker transform="translate(46,156)">
+                        <circle class="sb-pulse" r="16" stroke="currentColor" stroke-width="1.4" />
+                        <circle r="6" stroke="currentColor" stroke-width="1.8" fill="var(--bg)" />
+                        <circle r="2.2" fill="currentColor" />
+                      </g>
+                    </svg>
+
+                    <div class="sb-timeline">
+                      <div class="sb-track"><span class="sb-fill" data-sb-progress></span></div>
+                      <div class="sb-readout">
+                        <span class="sb-status" data-sb-status aria-live="polite">Hazır · Bir adım seç veya Oynat’a bas</span>
+                        <span class="sb-metric" data-sb-metric>0 · 0.0 s</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-controls">
+                    <button type="button" class="sb-btn is-accent" data-sb-action="play"><kbd>F9</kbd><span>Oynat</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="record"><kbd>F7</kbd><span>Kaydet</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="stop"><kbd>Esc</kbd><span>Durdur</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="reset"><span>Sıfırla</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <h3 id="privacy">Gizlilik politikası</h3>
-          <p>Masaüstü uygulaması: Ritavo tamamen çevrimdışı çalışır; tercihleri (prefs.txt) ve son kaydı (last.ritavo) yalnızca bilgisayarında %LOCALAPPDATA%\Ritavo klasöründe tutar. Kayıtlar fare koordinatları, tuş olayları, kaydırma ve zamanlama içerir; klavye girdisi kaydedilmez ve internete gönderilmez. Yalnızca güvendiğin .ritavo profillerini oynat.</p>
-          <p>Web sitesi: Dil ve tema tercihin tarayıcının localStorage alanında kalır. Barındırma, güvenlik ve toplu trafik analizi için Cloudflare kullanılır. Canlı indirme sayacı Cloudflare D1 üzerinde yalnızca toplu sayaç değerini, atomik tekilleştirme için 24 saatte temizlenen rastgele olay kimliklerini ve 10 dakikalık dönen karma hız sınırı kovalarını tutar; ham IP adresi, tarayıcı parmak izi veya kalıcı ziyaretçi kimliği kaydedilmez. İndirmeler doğrudan GitHub Releases’e bağlanır.</p>
-          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare gizlilik politikası ↗</a>
         </div>
       </section>
 
-      <section class="wrap faq" id="faq">
-        <div>
-          <span class="kicker">SSS</span>
-          <h2>Merak edilenler</h2>
-        </div>
-        <div id="questions">
-          <details><summary>Kurulum yapmadan ilk kez nasıl başlarım?</summary><p>Ritavo.exe dosyasını GitHub Releases üzerinden indir, SHA-256 değerini doğrula ve doğrudan çalıştır; kurulum veya başlangıç servisi yoktur. Güvenli bir ilk deneme için Tıklayıcı sekmesinde Tekrar değerini 1 yap, zararsız bir alana gel ve F9’a bas. İstediğin anda Esc ile durdurabilirsin.</p></details>
-          <details><summary>Ritavo gerçekten ücretsiz ve açık kaynak mı?</summary><p>Evet. Windows uygulaması ve tüm C++20 kaynak kodu MIT lisansı altında ücretsizdir; hesap, reklam, telemetri veya ücretli paket bulunmaz.</p></details>
-          <details><summary>Sabit tıklama noktaları ve F7 fare kaydı nasıl çalışır?</summary><p>Tıklayıcı sekmesinde + Nokta ekle düğmesine basıp hedefin üzerinde F8’e basarak 256’ya kadar sabit koordinat ekleyebilirsin. Makro sekmesinde F7 fare hareketi, tıklama, sürükleme ve kaydırma kaydını başlatır ve bitirir; F9 oynatır. Klavye tuşları kaydedilmez.</p></details>
-          <details><summary>Windows SmartScreen neden uyarı gösterebilir?</summary><p>Taşınabilir Ritavo.exe ücretli bir Windows Authenticode sertifikasıyla imzalanmamıştır. GitHub Actions ayrı bir imzalı derleme kanıtı ve SHA256SUMS.txt yayımlar. Windows güvenlik ayarlarını kapatmak yerine SHA-256 özetini doğrula veya uygulamayı kaynak koddan kendin derle.</p></details>
-          <details><summary>Yönetici olarak çalışan pencerelerde tıklama neden çalışmayabilir?</summary><p>Windows Kullanıcı Arayüzü Ayrıcalık Yalıtımı (UIPI), normal yetkili uygulamaların yönetici yetkisiyle çalışan pencerelere fare girdisi göndermesini engeller. Ayrıca Ritavo hedef pencereyi örtüyorsa çalıştırmadan önce küçült.</p></details>
+      <section id="guides" class="guides-band">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">REHBERLER</span>
+            <h2>Kaynak kodla doğrulanmış adım adım rehberler.</h2>
+            <p>Aşağıdaki her kısayol, sayısal sınır ve Windows güvenlik ayrıntısı doğrudan main.cpp ve lang.h dosyasından doğrulanmıştır.</p>
+          </div>
+          <div class="guide-ledger">
+            <a class="guide-row" href="/tr/rehber/otomatik-tiklayici/">
+            <span class="guide-num">01</span>
+            <div class="guide-row-main">
+              <span class="guide-row-tag">Otomatik Tıklayıcı</span>
+              <h3>Kurulumsuz başlangıç, 1–60.000 ms aralığı ve 256 sabit nokta</h3>
+              <p>Kurulumsuz çalıştır, Tekrar = 1 ile güvenle dene, tıklama türlerini ayarla ve F8 ile çoklu sabit nokta dizisi kur.</p>
+            </div>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="guide-row" href="/tr/rehber/fare-makro-kaydedici/">
+            <span class="guide-num">02</span>
+            <div class="guide-row-main">
+              <span class="guide-row-tag">Makro Kaydedici</span>
+              <h3>F7 ile fare kaydı, F9 ile 0,25–4× oynatma ve Esc durdurma</h3>
+              <p>Klavye kaydetmeden hareket, sürükleme ve kaydırma yakala; döngü arasını ayarla ve taşınabilir .ritavo profilleri taşı.</p>
+            </div>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="guide-row" href="/tr/rehber/guvenlik-ve-dogrulama/">
+            <span class="guide-num">03</span>
+            <div class="guide-row-main">
+              <span class="guide-row-tag">Güvenlik ve SHA-256</span>
+              <h3>SHA-256 doğrulama, GitHub kanıtı ve şeffaf SmartScreen rehberi</h3>
+              <p>Ritavo.exe dosyasını PowerShell veya GitHub CLI ile bayt bayt doğrula, imzasız EXE uyarısını ve gizlilik sınırlarını incele.</p>
+            </div>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          </div>
         </div>
       </section>
 
-      <section class="wrap end" id="download">
-        <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
-        <h2>Kısayolunu seç.</h2>
-        <a class="primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span>Windows için indir</span> ↓</a>
-        <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum" target="_blank" rel="noopener noreferrer">Sürüm notları ve SHA-256 ↗</a>
+      <section id="about" class="about-band">
+        <div class="wrap about-grid">
+          <div class="about-prose">
+            <span class="kicker">MİMARİ</span>
+            <h2>Doğal Win32 hızı. Sıfır ekstra yük.</h2>
+            <p>HaKING06 tarafından doğrudan C++20, Win32 ve GDI+ ile yazılan Ritavo; Electron paketleri, arka plan güncelleyicileri, hesap zorunluluğu ve telemetri barındırmaz. 473 KB dosyayı istediğin klasöre bırakıp çevrimdışı çalıştır.</p>
+            <p>Kaynak kodun tamamı MIT lisansı altında açıktır. Her satırı inceleyebilir, Visual Studio ve build.cmd ile kendin derleyebilir veya GitHub’da sorun bildirebilirsin.</p>
+            <div class="link-row">
+              <a href="https://github.com/HaKING06/ritavo" target="_blank" rel="noopener noreferrer">GitHub kaynak kodu ↗</a>
+              <a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm geçmişi ↗</a>
+              <a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT lisansı ↗</a>
+              <a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Destek ve sorun bildir ↗</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            <div class="spec-row"><dt>İkili dosya</dt><dd>Ritavo.exe · 473 KB · Windows 10/11 x64</dd></div><div class="spec-row"><dt>Altyapı</dt><dd>C++20, Win32, GDI+, statik CRT (kurulumsuz)</dd></div><div class="spec-row"><dt>Yerel depolama</dt><dd>%LOCALAPPDATA%\Ritavo (prefs.txt, last.ritavo)</dd></div><div class="spec-row"><dt>Profiller</dt><dd>Taşınabilir .ritavo aç/kaydet (+ eski .vellune)</dd></div><div class="spec-row"><dt>Sınırlar</dt><dd>1–60.000 ms · 256 nokta · 15 dk / 150 bin olay</dd></div><div class="spec-row"><dt>Lisans</dt><dd>MIT Açık Kaynak · Çevrimdışı · Sıfır ağ çağrısı</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="security" class="security-band">
+        <div class="wrap">
+          <div class="vault">
+            <div class="vault-intro">
+              <span class="kicker">GÜVENLİK VE GİZLİLİK</span>
+              <h2>Şeffaf derleme ve doğrulama.</h2>
+              <p>PowerShell’de Get-FileHash çalıştır ve çıkan tüm karakterleri GitHub v1.4.0 sürüm özetiyle karşılaştır. SHA-256 uyuşmuyorsa dosyayı çalıştırma.</p>
+              <a class="vault-guide-link" href="/tr/rehber/guvenlik-ve-dogrulama/">Rehberi oku →</a>
+            </div>
+
+            <div class="vault-content">
+              <div class="vault-block">
+                <h3>Kod imzalama ve SmartScreen gerçeği</h3>
+                <p>GitHub Actions, Ritavo.exe dosyasını açık kaynak kodundan derleyip imzalı GitHub derleme kanıtı (provenance attestation) ve SHA256SUMS.txt yayımlar. Taşınabilir EXE’de Windows Authenticode yayıncı sertifikası YOKTUR; Windows Defender SmartScreen bilinmeyen yayıncı uyarısı gösterebilir. SmartScreen veya antivirüs korumalarını asla kapatma, güvenilmeyen kök sertifika yükleme; SHA-256 ve derleme kanıtını doğrula ya da kaynak koddan kendin derle.</p>
+                <div class="terminal-box">
+                  <div class="terminal-head">
+                    <span>PowerShell · SHA-256 doğrulama</span>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-sha" data-copy-label="Komutu kopyala" data-copied-label="Kopyalandı ✓">Komutu kopyala</button>
+                  </div>
+                  <code id="cmd-sha">Get-FileHash .\Ritavo.exe -Algorithm SHA256</code>
+                  <div class="hash-line"><span>SHA-256 (v1.4.0)</span><code>3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b</code></div>
+                  <div class="verify-actions">
+                    <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">Sürüm notları ve SHA-256 ↗</a>
+                    <a href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vault-block" id="privacy">
+                <h3>Gizlilik ve veri sınırları</h3>
+                <p>Masaüstü uygulaması: Ritavo tamamen çevrimdışı çalışır. Tercihler ve son kayıt bilgisayarında %LOCALAPPDATA%\Ritavo içinde saklanır. Kayıtlar fare koordinatları, tuş olayları, kaydırma ve zamanlama içerir; klavye girdisi kaydedilmez ve dışarı gönderilmez. Yalnızca güvendiğin .ritavo dosyalarını oynat.</p>
+                <p>Web sitesi: Dil ve tema tercihin tarayıcının localStorage alanında kalır. Barındırma, güvenlik ve toplu trafik analizi için Cloudflare kullanılır. Birleşik etkileşim sayacı (692 bildirilen kullanıcı + 11 geçmiş GitHub indirmesi + yeni indirme istekleri) Cloudflare D1 üzerinde yalnızca toplu sayacı, atomik tekilleştirme için kısa ömürlü rastgele olay kimliklerini ve 10 dakikalık dönen karma hız sınırı kovalarını tutar; ham IP, tarayıcı parmak izi veya kalıcı ziyaretçi kimliği saklanmaz. İndirme düğmeleri doğrudan GitHub Releases’e bağlanır.</p>
+                <a class="vault-link" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare gizlilik politikası ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-band">
+        <div class="wrap faq-grid">
+          <div class="faq-head">
+            <span class="kicker">SSS</span>
+            <h2>Çalıştırmadan önce merak edilenler.</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item"><summary><span>Kurulum yapmadan ilk kez nasıl başlarım?</span><span class="faq-plus" aria-hidden="true"></span></summary><p>Ritavo.exe dosyasını GitHub Releases üzerinden indir, SHA-256 özetini doğrula ve doğrudan aç. Güvenli ilk deneme için Tıklayıcı sekmesinde Tekrar değerini 1 yap, zararsız bir alana gel ve F9’a bas. İstediğin anda Esc ile durdurabilirsin.</p></details>
+          <details class="faq-item"><summary><span>Ritavo gerçekten ücretsiz ve açık kaynak mı?</span><span class="faq-plus" aria-hidden="true"></span></summary><p>Evet. Windows uygulaması ve tüm C++20 kaynak kodu MIT lisansı altında ücretsizdir; masaüstü uygulamasında reklam, hesap veya telemetri yoktur.</p></details>
+          <details class="faq-item"><summary><span>703 etkileşim sayısı nasıl hesaplanıyor?</span><span class="faq-plus" aria-hidden="true"></span></summary><p>Tek birleşik etkileşim toplamını gösterir: 692 bildirilen kullanıcı + 11 geçmiş GitHub indirmesi (sabit anlık görüntü) + geçişten sonraki yeni geçerli indirme istekleri. Benzersiz kullanıcı, aktif kullanıcı veya tamamlanmış indirme sayısı olarak sunulmaz.</p></details>
+          <details class="faq-item"><summary><span>Windows SmartScreen neden bilinmeyen yayıncı uyarısı gösterebilir?</span><span class="faq-plus" aria-hidden="true"></span></summary><p>Ritavo.exe ücretli bir Windows Authenticode sertifikası içermez. GitHub Actions ayrı bir imzalı derleme kanıtı ve SHA256SUMS.txt yayımlar. SmartScreen’i kapatmak yerine SHA-256 özetini doğrula veya uygulamayı kaynak koddan kendin derle.</p></details>
+          <details class="faq-item"><summary><span>Yönetici yetkili pencerelerde tıklama neden çalışmayabilir?</span><span class="faq-plus" aria-hidden="true"></span></summary><p>Windows Kullanıcı Arayüzü Ayrıcalık Yalıtımı (UIPI), normal yetkili uygulamaların yönetici yetkili pencerelere fare girdisi göndermesini engeller. Ayrıca Ritavo hedefi örtüyorsa çalıştırmadan önce küçült.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="cta-band">
+        <div class="wrap">
+          <div class="cta-monument">
+            <svg class="cta-rings" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+                <path d="M236 135A72 72 0 0 1 236 225" />
+                <path d="M198 250A72 72 0 0 1 162 250" />
+                <path d="M124 225A72 72 0 0 1 124 135" />
+                <path d="M162 110A72 72 0 0 1 198 110" />
+              </g>
+              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.2">
+                <path d="M268 109A114 114 0 0 1 268 251" />
+                <path d="M224 285A114 114 0 0 1 136 285" />
+                <path d="M92 251A114 114 0 0 1 92 109" />
+                <path d="M136 75A114 114 0 0 1 224 75" />
+              </g>
+              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.05">
+                <path d="M300 83A156 156 0 0 1 300 277" />
+                <path d="M255 317A156 156 0 0 1 105 317" />
+                <path d="M60 277A156 156 0 0 1 60 83" />
+                <path d="M105 43A156 156 0 0 1 255 43" />
+              </g>
+            </svg>
+            <img class="cta-logo" src="/icon.svg" width="68" height="68" loading="lazy" decoding="async" alt="" />
+            <h2>Tekrarlayan işlerde hazır.</h2>
+            <p>473 KB tek taşınabilir Windows uygulaması. MIT lisanslı.</p>
+            <div class="cta-actions">
+              <a class="btn-primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Windows için indir</span></a>
+              <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum-link" target="_blank" rel="noopener noreferrer">Sürüm notları ve SHA-256 ↗</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-    <footer class="base">
-      <div class="wrap links">
-        <div class="identity">
-          <a href="/tr/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
-          <p>Windows için açık kaynaklı fare otomasyonu. Tek taşınabilir dosya, hesap gerekmez.</p>
-          <small>Windows x64 · Uygulama v1.4.0 · Site v1.4.1</small>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-identity">
+          <a href="/tr/" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
+          <p>Windows için açık kaynaklı otomatik tıklayıcı ve fare makro kaydedici. 473 KB tek dosya, hesap yok.</p>
+          <small class="footer-meta">Windows x64 · Uygulama v1.4.0 · Site v1.5.0</small>
         </div>
-        <div><h3>Ürün</h3><a href="/tr/#inside">Özellikler</a><a href="/tr/#demo">Dene</a><a href="/tr/#download">İndir</a><a href="/tr/#about">Hakkında</a></div><div><h3>Rehberler</h3><a href="/tr/rehber/otomatik-tiklayici/">Otomatik Tıklayıcı</a><a href="/tr/rehber/fare-makro-kaydedici/">Fare Makro Kaydedici</a><a href="/tr/rehber/guvenlik-ve-dogrulama/">Güvenlik ve SHA-256</a><a href="/tr/#faq">SSS</a></div><div><h3>Proje</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Sürümler ve SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm geçmişi ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Destek ve sorun bildir ↗</a><a href="/tr/#privacy">Gizlilik politikası</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT lisansı ↗</a></div>
+        <div class="footer-col"><h3>Ürün</h3><a href="/tr/#workflow">Nasıl çalışır</a><a href="/tr/#demo">Demo</a><a href="/tr/#download">İndir</a><a href="/tr/#about">Mimari</a></div><div class="footer-col"><h3>Rehberler</h3><a href="/tr/rehber/otomatik-tiklayici/">Otomatik Tıklayıcı</a><a href="/tr/rehber/fare-makro-kaydedici/">Fare Makro</a><a href="/tr/rehber/guvenlik-ve-dogrulama/">Güvenlik ve SHA-256</a><a href="/tr/#faq">SSS</a></div><div class="footer-col"><h3>Proje</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Sürümler ve SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm geçmişi ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Destek ve sorun ↗</a><a href="/tr/#privacy">Gizlilik</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT lisansı ↗</a></div>
       </div>
-      <div class="wrap fine">
+      <div class="wrap footer-fine">
         <span>© 2026–2027 Ritavo · HaKING06</span>
-        <a href="#top">Başa dön ↑</a>
+        <a href="#top">Yukarı ↑</a>
       </div>
     </footer>
   </body>

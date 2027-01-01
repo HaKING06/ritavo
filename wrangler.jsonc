@@ -16,7 +16,9 @@
       "!/sitemap.xml",
       "!/*.woff2",
       "!/*.png",
-      "!/*.webp"
+      "!/*.webp",
+      "!/*.xml",
+      "!/*.txt"
     ]
   },
   "d1_databases": [

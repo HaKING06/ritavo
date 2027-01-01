@@ -29,6 +29,20 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
   const html = fs.readFileSync(filePath, "utf8");
 
   assert(html.includes(`<html lang="${lang}"`), `${routePath}: wrong <html lang>`);
+  assert(
+    html.includes(`<meta name="ritavo-site-version" content="${SITE.siteVersion}"`),
+    `${routePath}: missing site version ${SITE.siteVersion}`
+  );
+  assert(
+    html.includes(`<meta name="ritavo-app-version" content="${SITE.appVersion}"`),
+    `${routePath}: missing app version ${SITE.appVersion}`
+  );
+
+  // Ensure legacy counter strings are completely removed everywhere.
+  assert(!html.includes("692 users ·"), `${routePath}: legacy EN 692 counter string still present`);
+  assert(!html.includes("692 kullanıcı ·"), `${routePath}: legacy TR 692 counter string still present`);
+  assert(!html.includes("0 new download requests"), `${routePath}: legacy EN 0 new string still present`);
+  assert(!html.includes("0 yeni indirme isteği"), `${routePath}: legacy TR 0 yeni string still present`);
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   assert(titleMatch && titleMatch[1].trim().length > 10, `${routePath}: missing/short <title>`);
@@ -53,7 +67,6 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
     `${routePath}: missing self-canonical ${expectedCanonical}`
   );
 
-  // Reciprocal hreflang checks
   for (const altLang of ["en", "tr"]) {
     const altUrl = `${SITE.origin}${ROUTES[routeKey][altLang]}`;
     assert(
@@ -67,12 +80,10 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
     `${routePath}: missing hreflang="x-default" -> ${xDefUrl}`
   );
 
-  // Open Graph & icon
   assert(html.includes('property="og:title"'), `${routePath}: missing og:title`);
   assert(html.includes('property="og:image"'), `${routePath}: missing og:image`);
   assert(html.includes('<link rel="icon" href="/icon.svg"'), `${routePath}: missing icon.svg`);
 
-  // JSON-LD validation
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert(ldMatches.length >= 2, `${routePath}: expected >=2 JSON-LD blocks, found ${ldMatches.length}`);
   const types = new Set();
@@ -89,7 +100,16 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
   if (routeKey === "home") {
     assert(types.has("WebSite"), `${routePath}: missing WebSite JSON-LD`);
     assert(types.has("SoftwareApplication"), `${routePath}: missing SoftwareApplication JSON-LD`);
-    // Verify at least 2 SHA-256 release links open safely in new tab
+    assert(types.has("FAQPage"), `${routePath}: missing FAQPage JSON-LD`);
+    // Verify single counter root with exact initial 703
+    const counterRoots = html.match(/data-counter-root/g) || [];
+    assert(counterRoots.length === 1, `${routePath}: expected exactly 1 counter on home page, found ${counterRoots.length}`);
+    assert(html.includes(`data-counter-total>${SITE.referenceBase}<`), `${routePath}: counter must start at ${SITE.referenceBase}`);
+    assert(!html.includes("703+"), `${routePath}: must not render 703+`);
+    // Verify preserved anchor IDs
+    for (const anchor of ['id="inside"', 'id="demo"', 'id="guides"', 'id="about"', 'id="security"', 'id="privacy"', 'id="faq"', 'id="download"']) {
+      assert(html.includes(anchor), `${routePath}: missing required anchor ${anchor}`);
+    }
     const shaLinks = [
       ...html.matchAll(
         /<a\b[^>]*href="https:\/\/github\.com\/HaKING06\/ritavo\/releases\/tag\/v1\.4\.0"[^>]*>/g
@@ -107,11 +127,9 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
     assert(types.has("TechArticle"), `${routePath}: missing TechArticle JSON-LD`);
   }
 
-  // Verify direct GitHub download href & no unlisted Store button
   assert(html.includes(`href="${SITE.downloadUrl}"`), `${routePath}: missing verified download URL`);
   assert(!html.includes("apps.microsoft.com"), `${routePath}: unlisted Microsoft Store link must not be active`);
 
-  // Verify all <img> tags have width and height
   const imgs = [...html.matchAll(/<img\b[^>]*>/g)];
   for (const img of imgs) {
     assert(img[0].includes("width="), `${routePath}: <img> missing width: ${img[0]}`);
@@ -120,20 +138,18 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
   }
 }
 
-// Verify 404.html
 const html404 = fs.readFileSync(path.join(SITE_DIR, "404.html"), "utf8");
 assert(html404.includes('content="noindex, nofollow"'), "404.html missing noindex, nofollow");
 
-// Verify robots.txt
 const robots = fs.readFileSync(path.join(SITE_DIR, "robots.txt"), "utf8");
 assert(robots.includes("Allow: /"), "robots.txt missing Allow: /");
 assert(robots.includes("Disallow: /api/"), "robots.txt missing Disallow: /api/");
 assert(robots.includes(`Sitemap: ${SITE.origin}/sitemap.xml`), "robots.txt missing Sitemap URL");
 
-// Verify sitemap.xml
 const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert(locs.length === canonicalRoutes.length, `sitemap.xml expected ${canonicalRoutes.length} locs, got ${locs.length}`);
+assert(sitemap.includes("<image:image>"), "sitemap.xml missing image sitemap entries");
 for (const loc of locs) {
   assert(!loc.includes("/api/"), `sitemap.xml must not include /api/: ${loc}`);
   assert(!loc.includes("#"), `sitemap.xml must not include hash: ${loc}`);
@@ -147,4 +163,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Static verification PASSED (${canonicalRoutes.length} canonical HTML pages + 404 + robots.txt + sitemap.xml).`);
+console.log(`Static verification PASSED (site v${SITE.siteVersion}, ${canonicalRoutes.length} canonical pages + 404 + robots.txt + image sitemap.xml).`);

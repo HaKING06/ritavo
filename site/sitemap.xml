@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ritavo.haking.tr/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/" />
+    <image:image><image:loc>https://ritavo.haking.tr/og-en.png</image:loc><image:title>Ritavo 1.4.0 free open-source Windows auto clicker and mouse macro recorder</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-0.png</image:loc><image:title>Ritavo Clicker screen showing 100 ms click interval, Left button, Single click, Repeat, and Add point controls</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-1.png</image:loc><image:title>Ritavo Macro screen showing recording duration, waveform timeline, Record button, 1x speed, and 500 ms loop delay</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-2.png</image:loc><image:title>Ritavo Settings screen showing English/Turkish language, Dark/Light appearance, F9 start/stop shortcut, start delay, time limit, and Profile Open/Save</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/tr/</loc>
@@ -13,6 +17,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/" />
+    <image:image><image:loc>https://ritavo.haking.tr/og-tr.png</image:loc><image:title>Ritavo 1.4.0 Windows için ücretsiz açık kaynaklı otomatik tıklayıcı ve fare makro kaydedici</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-0.png</image:loc><image:title>Ritavo Tıklayıcı ekranı: 100 ms tıklama aralığı, Sol tuş, Tek tıklama, Tekrar ve Nokta ekle kontrolleri</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-1.png</image:loc><image:title>Ritavo Makro ekranı: kayıt süresi, dalga zaman çizelgesi, Kayıt başlat düğmesi, 1x hız ve 500 ms döngü arası</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-2.png</image:loc><image:title>Ritavo Ayarlar ekranı: Türkçe/İngilizce dil, Koyu/Açık görünüm, F9 başlat/durdur kısayolu, gecikme, süre sınırı ve Profil Aç/Kaydet</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/guides/auto-clicker/</loc>
@@ -20,6 +28,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/auto-clicker/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/otomatik-tiklayici/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/auto-clicker/" />
+    <image:image><image:loc>https://ritavo.haking.tr/en-0.png</image:loc><image:title>Ritavo 1.4.0 Clicker tab showing 100 ms interval, Left single click, Repeat count, Follow cursor, Add point, and F9 Start</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/tr/rehber/otomatik-tiklayici/</loc>
@@ -27,6 +36,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/auto-clicker/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/otomatik-tiklayici/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/auto-clicker/" />
+    <image:image><image:loc>https://ritavo.haking.tr/tr-0.png</image:loc><image:title>Ritavo 1.4.0 Tıklayıcı sekmesi: 100 ms aralık, Sol tek tıklama, Tekrar, İmleci izle, Nokta ekle ve F9 Başlat</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/guides/mouse-macro-recorder/</loc>
@@ -34,6 +44,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
+    <image:image><image:loc>https://ritavo.haking.tr/en-1.png</image:loc><image:title>Ritavo 1.4.0 Macro tab showing duration, waveform preview, Record button, 1x speed, repeat setting, 500 ms loop delay, and F9 Play</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/</loc>
@@ -41,6 +52,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
+    <image:image><image:loc>https://ritavo.haking.tr/tr-1.png</image:loc><image:title>Ritavo 1.4.0 Makro sekmesi: kayıt süresi, dalga önizlemesi, Kayıt başlat, 1x hız, Tekrar, 500 ms döngü arası ve F9 Oynat</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/guides/security-and-verification/</loc>
@@ -48,6 +60,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/security-and-verification/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/guvenlik-ve-dogrulama/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <image:image><image:loc>https://ritavo.haking.tr/en-2.png</image:loc><image:title>Ritavo 1.4.0 Settings screen showing version 1.4.0 and local profile management</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/tr/rehber/guvenlik-ve-dogrulama/</loc>
@@ -55,5 +68,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/security-and-verification/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/guvenlik-ve-dogrulama/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <image:image><image:loc>https://ritavo.haking.tr/tr-2.png</image:loc><image:title>Ritavo 1.4.0 Ayarlar ekranı: 1.4.0 sürüm bilgisi ve yerel profil kontrolleri</image:title></image:image>
   </url>
 </urlset>

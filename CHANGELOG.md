@@ -1,3 +1,12 @@
+# 1.5.0 (Website)
+
+Website redesign and counter upgrade (Windows desktop binary remains **v1.4.0**, SHA-256 unchanged).
+
+- Redesigned the full site around Ritavo’s concentric ripple geometry and native Light/Dark product photography (adaptive real Dark & Light Ritavo 1.4.0 app screenshots in both English and Turkish).
+- Added a scroll-linked 3-chapter workflow and contained interactive sandbox demo (interval cadence, `F7` mouse path trace, `F9` replay, `Esc` stop & reset) with viewport pause, `prefers-reduced-motion`, and JS-off fallbacks.
+- Replaced the two-part `692` counter with a single combined interaction total starting at `703` (`692 reported users + 11 past GitHub downloads + new download requests`), backed by backward-compatible idempotent D1 migration `0002_counter_v2_baseline_703.sql`, throttled D1 cleanup, versioned `sessionStorage` cache, monotonic updates, and production `RATE_LIMIT_SALT` secret support.
+- Resolved touch-target gaps (all interactive controls and links ≥44×44 px), strengthened semantic SEO metadata, added `FAQPage` JSON-LD and `<image:image>` sitemap entries, and refreshed the public GitHub `README.md` showcase (moving ops docs to `docs/DEPLOYMENT.md`).
+
 # 1.4.1 (Website)
 
 Website-only patch release (Windows desktop binary remains **v1.4.0**, SHA-256 unchanged).

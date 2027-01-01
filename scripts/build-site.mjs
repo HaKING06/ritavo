@@ -45,22 +45,53 @@ function resolveExternal(key) {
   return map[key] || SITE.repoUrl;
 }
 
-function renderPicture(imgBase, alt, { eager = false, idPrefix = "" } = {}) {
+// Adaptive real app screenshot: defaults to Light-mode native capture in HTML
+// (light theme is default before JS/dark toggle), and app.js seamlessly swaps
+// data-shot-base between `${base}-light` and `${base}` whenever Dark theme is active.
+function renderAppPicture(imgBase, alt, { eager = false, idPrefix = "", defaultDark = false } = {}) {
+  const initialBase = defaultDark ? imgBase : `${imgBase}-light`;
   const picId = idPrefix ? ` id="${idPrefix}-picture"` : "";
   const srcId = idPrefix ? ` id="${idPrefix}-webp"` : "";
   const imgId = idPrefix ? ` id="${idPrefix}"` : "";
-  const loadingAttr = eager
+  const loadAttr = eager
     ? ' fetchpriority="high" decoding="async"'
     : ' loading="lazy" decoding="async"';
-  return `<picture${picId}><source${srcId} type="image/webp" srcset="/${esc(imgBase)}.webp?v=${ASSET_VER}" /><img${imgId} src="/${esc(imgBase)}.png?v=${ASSET_VER}" width="496" height="666"${loadingAttr} alt="${esc(alt)}" /></picture>`;
+  return `<picture${picId} data-theme-picture data-shot-base="${esc(imgBase)}" data-asset-ver="${ASSET_VER}"><source${srcId} type="image/webp" srcset="/${esc(initialBase)}.webp?v=${ASSET_VER}" /><img${imgId} src="/${esc(initialBase)}.png?v=${ASSET_VER}" width="496" height="666"${loadAttr} alt="${esc(alt)}" /></picture>`;
 }
 
 function renderWinIcon() {
-  return `<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg>`;
+  return `<svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg>`;
 }
 
 function renderGitHubIcon() {
-  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg>`;
+  return `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg>`;
+}
+
+function renderActivityIcon() {
+  return `<svg class="counter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21" /></svg>`;
+}
+
+function renderRippleMotif(cls = "ripple-rings") {
+  return `<svg class="${cls}" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+                <path d="M236 135A72 72 0 0 1 236 225" />
+                <path d="M198 250A72 72 0 0 1 162 250" />
+                <path d="M124 225A72 72 0 0 1 124 135" />
+                <path d="M162 110A72 72 0 0 1 198 110" />
+              </g>
+              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.2">
+                <path d="M268 109A114 114 0 0 1 268 251" />
+                <path d="M224 285A114 114 0 0 1 136 285" />
+                <path d="M92 251A114 114 0 0 1 92 109" />
+                <path d="M136 75A114 114 0 0 1 224 75" />
+              </g>
+              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.05">
+                <path d="M300 83A156 156 0 0 1 300 277" />
+                <path d="M255 317A156 156 0 0 1 105 317" />
+                <path d="M60 277A156 156 0 0 1 60 83" />
+                <path d="M105 43A156 156 0 0 1 255 43" />
+              </g>
+            </svg>`;
 }
 
 function renderHreflangTags(routeKey) {
@@ -92,7 +123,7 @@ function renderHeader(loc, routeKey) {
   const isHome = routeKey === "home";
   const prefix = isHome ? "" : homeHref;
   const navLinks = [
-    { href: `${prefix}#inside`, label: loc.nav.features },
+    { href: `${prefix}#workflow`, label: loc.nav.workflow },
     { href: `${prefix}#guides`, label: loc.nav.guides },
     { href: `${prefix}#about`, label: loc.nav.about },
     { href: `${prefix}#security`, label: loc.nav.security },
@@ -102,7 +133,6 @@ function renderHeader(loc, routeKey) {
   const desktopNav = navLinks
     .map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`)
     .join("");
-
   const mobileNavItems = navLinks
     .map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`)
     .join("");
@@ -114,19 +144,19 @@ function renderHeader(loc, routeKey) {
   }).join("");
 
   return `<a class="skip-link" href="#main">${esc(loc.skipToContent)}</a>
-    <header>
+    <header class="site-header">
       <div class="wrap bar">
-        <a href="${esc(homeHref)}" class="brand" aria-label="${esc(loc.homeLinkLabel)}"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <a href="${esc(homeHref)}" class="brand" aria-label="${esc(loc.homeLinkLabel)}"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
         <nav class="primary-nav" aria-label="${esc(loc.primaryNavLabel)}">${desktopNav}</nav>
         <div class="tools">
-          <a class="git" href="${esc(SITE.repoUrl)}" aria-label="GitHub" rel="noopener">${renderGitHubIcon()}<span>GitHub</span></a>
-          <details class="lang-menu" data-menu>
-            <summary aria-label="${esc(loc.langMenuLabel)}"><span>${esc(loc.name)}</span><span class="chev" aria-hidden="true">▾</span></summary>
+          <a class="tool-link git" href="${esc(SITE.repoUrl)}" aria-label="GitHub" rel="noopener">${renderGitHubIcon()}<span>GitHub</span></a>
+          <details class="menu-dd lang-menu" data-menu>
+            <summary aria-label="${esc(loc.langMenuLabel)}"><span>${esc(loc.shortName)}</span><span class="chev" aria-hidden="true">▾</span></summary>
             <ul class="menu-panel" aria-label="${esc(loc.langMenuLabel)}">${langItems}</ul>
           </details>
-          <button type="button" id="theme" aria-label="${esc(loc.themeLabel)}" title="${esc(loc.themeLabel)}">◐</button>
-          <details class="nav-menu" data-menu>
-            <summary aria-label="${esc(loc.navMenuLabel)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+          <button type="button" id="theme" class="tool-btn" aria-label="${esc(loc.themeLabel)}" title="${esc(loc.themeLabel)}"><span class="theme-glyph" aria-hidden="true">◐</span></button>
+          <details class="menu-dd nav-menu" data-menu>
+            <summary aria-label="${esc(loc.navMenuLabel)}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
             <ul class="menu-panel" aria-label="${esc(loc.navMenuLabel)}">${mobileNavItems}</ul>
           </details>
         </div>
@@ -149,63 +179,66 @@ function renderFooter(loc) {
           return `<a href="${esc(item.href)}">${esc(item.label)}</a>`;
         })
         .join("");
-      return `<div><h3>${esc(col.heading)}</h3>${linksHtml}</div>`;
+      return `<div class="footer-col"><h3>${esc(col.heading)}</h3>${linksHtml}</div>`;
     })
     .join("");
 
-  return `<footer class="base">
-      <div class="wrap links">
-        <div class="identity">
-          <a href="${esc(homeHref)}" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+  return `<footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-identity">
+          <a href="${esc(homeHref)}" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
           <p>${esc(loc.footer.tag)}</p>
-          <small>${esc(loc.footer.meta)}</small>
+          <small class="footer-meta">${esc(loc.footer.meta)}</small>
         </div>
         ${colsHtml}
       </div>
-      <div class="wrap fine">
+      <div class="wrap footer-fine">
         <span>${esc(loc.footer.copyright)}</span>
         <a href="#top">${esc(loc.footer.backToTop)}</a>
       </div>
     </footer>`;
 }
 
+// Single-number 703 counter directly beneath primary Download CTA.
+// Tooltip opens via hover/focus, tap/click, and keyboard (Enter/Space/Esc) on a 44x44 target.
 function renderCounter(loc) {
   const c = loc.counter;
-  const initialNote = `${c.notePrefix} ${c.defaultDate} ${c.noteSuffix}`;
   return `<div
-            class="stat-bar"
+            class="counter-wrap"
             data-counter-root
-            data-baseline="${SITE.baselineUsers}"
-            data-baseline-unit="${esc(c.baselineUnit)}"
-            data-req-singular="${esc(c.requestSingular)}"
-            data-req-plural="${esc(c.requestPlural)}"
-            data-note-prefix="${esc(c.notePrefix)}"
-            data-note-suffix="${esc(c.noteSuffix)}"
-            data-fallback-note="${esc(c.fallbackNote)}"
-            data-default-date="${esc(c.defaultDate)}"
+            data-reference-base="${SITE.referenceBase}"
+            data-unit="${esc(c.unit)}"
           >
-            <div class="stat-row">
-              <span class="stat-text" data-counter-text aria-live="polite" aria-atomic="true"><span class="stat-num" data-counter-baseline>${SITE.baselineUsers}</span> ${esc(c.baselineUnit)}<span class="stat-extra" data-counter-extra> · <span class="stat-num" data-counter-requests>0</span> <span data-counter-label>${esc(c.requestPlural)}</span></span></span>
-              <details class="stat-info" data-menu>
-                <summary class="stat-info-btn" aria-label="${esc(c.infoLabel)}" title="${esc(c.infoLabel)}">i</summary>
-                <div class="stat-popover" role="note">
-                  <p data-counter-note>${esc(initialNote)}</p>
+            <div class="counter-pill">
+              ${renderActivityIcon()}
+              <span class="counter-value" aria-live="polite" aria-atomic="true">
+                <span class="sr-only">${esc(c.ariaPrefix)} </span>
+                <span class="counter-num" data-counter-total>${SITE.referenceBase}</span>
+                <span class="counter-unit">${esc(c.unit)}</span>
+              </span>
+              <details class="counter-info" data-menu data-hover-tip>
+                <summary class="counter-info-btn" aria-label="${esc(c.infoLabel)}" title="${esc(c.infoLabel)}"><span class="info-glyph" aria-hidden="true">i</span></summary>
+                <div class="counter-tooltip" role="tooltip">
+                  <p>${esc(c.tooltip)}</p>
                 </div>
               </details>
             </div>
           </div>`;
 }
 
-function renderHead({ loc, routeKey, title, description, jsonLdList, noindex = false }) {
+function renderHead({ loc, routeKey, title, description, keywords, jsonLdList, noindex = false }) {
   const canonical = routeKey ? absUrl(ROUTES[routeKey][loc.code]) : null;
   const hreflangs = routeKey ? renderHreflangTags(routeKey) : "";
   const ogUrl = canonical || SITE.origin;
   const ogImageUrl = absUrl(loc.ogImage);
   const robotsMeta = noindex
     ? `    <meta name="robots" content="noindex, nofollow" />`
-    : `    <meta name="robots" content="index, follow" />`;
+    : `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`;
   const canonicalTag = canonical
     ? `    <link rel="canonical" href="${esc(canonical)}" />`
+    : "";
+  const keywordsMeta = keywords
+    ? `    <meta name="keywords" content="${esc(keywords)}" />`
     : "";
   const ogAlternate = routeKey
     ? LOCALE_LIST.filter((o) => o.code !== loc.code)
@@ -229,12 +262,13 @@ function renderHead({ loc, routeKey, title, description, jsonLdList, noindex = f
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
+${keywordsMeta}
     <meta name="ritavo-app-version" content="${esc(SITE.appVersion)}" />
     <meta name="ritavo-site-version" content="${esc(SITE.siteVersion)}" />
 ${robotsMeta}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 ${canonicalTag}
 ${hreflangs}
@@ -269,6 +303,10 @@ function buildHomePage(loc) {
     "@id": `${canonical}#website`,
     url: canonical,
     name: SITE.brand,
+    alternateName:
+      loc.code === "tr"
+        ? "Ritavo Otomatik Tıklayıcı ve Fare Makro Kaydedici"
+        : "Ritavo Auto Clicker & Mouse Macro Recorder",
     inLanguage: loc.code,
     description: h.description,
     publisher: {
@@ -282,11 +320,18 @@ function buildHomePage(loc) {
     "@type": "SoftwareApplication",
     "@id": `${canonical}#software`,
     name: SITE.brand,
+    alternateName:
+      loc.code === "tr"
+        ? ["Ritavo Otomatik Tıklayıcı", "Ritavo Fare Makro Kaydedici"]
+        : ["Ritavo Auto Clicker", "Ritavo Mouse Macro Recorder"],
     description: h.description,
+    keywords: h.keywords,
     url: canonical,
     inLanguage: ["en", "tr"],
     applicationCategory: "UtilitiesApplication",
+    applicationSubCategory: "Desktop Mouse Automation",
     operatingSystem: "Windows 10, Windows 11",
+    softwareRequirements: "Windows 10 or Windows 11 (64-bit x64)",
     processorRequirements: "x64",
     softwareVersion: SITE.appVersion,
     datePublished: SITE.releaseDate,
@@ -296,8 +341,8 @@ function buildHomePage(loc) {
     releaseNotes: SITE.releaseTagUrl,
     license: SITE.licenseUrl,
     isAccessibleForFree: true,
-    image: absUrl(`/${h.tabs[0].imgBase}.png`),
-    screenshot: h.tabs.map((tab) => absUrl(`/${tab.imgBase}.png`)),
+    image: absUrl(`/${h.heroImgBase}.png`),
+    screenshot: h.chapters.map((ch) => absUrl(`/${ch.imgBase}.png`)),
     featureList: h.softwareFeatures,
     author: {
       "@type": "Person",
@@ -310,179 +355,311 @@ function buildHomePage(loc) {
       priceCurrency: "USD",
     },
   };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: h.qa.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
 
-  const tabsHtml = h.tabs
+  const heroPillsHtml = h.heroPills
     .map(
-      (tab, i) => `<div class="tab-item">
-              <button
-                type="button"
-                class="tab-btn"
-                data-tab-index="${i}"
-                data-index="0${i + 1}"
-                data-img-base="${esc(tab.imgBase)}"
-                data-img-alt="${esc(tab.imgAlt)}"
-                aria-pressed="${i === 0 ? "true" : "false"}"
-                aria-expanded="${i === 0 ? "true" : "false"}"
-              >${esc(tab.title)}</button>
-              <p class="tab-panel" data-tab-panel="${i}">${esc(tab.body)}</p>
-            </div>`
+      (p) => `<div class="kbd-chip"><kbd>${esc(p.key)}</kbd><span>${esc(p.label)}</span></div>`
+    )
+    .join("");
+
+  const ledgerHtml = h.ledger
+    .map(
+      (item) => `<div class="ledger-cell"><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`
+    )
+    .join("");
+
+  const chaptersHtml = h.chapters
+    .map(
+      (ch, i) => `<article class="story-step${i === 0 ? " is-active" : ""}" data-step="${i}" data-img-base="${esc(ch.imgBase)}" data-img-alt="${esc(ch.imgAlt)}">
+              <div class="step-meta">
+                <span class="step-num">${esc(ch.num)}</span>
+                <span class="step-key">${esc(ch.keyHint)}</span>
+              </div>
+              <h3><button type="button" class="step-trigger" data-step-btn="${i}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(ch.title)}</button></h3>
+              <p>${esc(ch.body)}</p>
+            </article>`
     )
     .join("\n            ");
 
-  const guideCardsHtml = h.guideCards
+  const stepTabsHtml = h.chapters
     .map(
-      (card) => `<article class="guide-card">
-            <span class="card-tag">${esc(card.tag)}</span>
-            <h3><a href="${esc(ROUTES[card.routeKey][loc.code])}">${esc(card.title)}</a></h3>
-            <p>${esc(card.summary)}</p>
-            <a class="card-more" href="${esc(ROUTES[card.routeKey][loc.code])}">${esc(loc.common.readGuide)}</a>
-          </article>`
+      (ch, i) => `<button type="button" class="stage-tab${i === 0 ? " is-active" : ""}" data-step-btn="${i}" aria-pressed="${i === 0 ? "true" : "false"}"><span class="stage-tab-num">${esc(ch.num)}</span><span>${esc(ch.tabLabel)}</span></button>`
+    )
+    .join("");
+
+  const guideRowsHtml = h.guideRows
+    .map(
+      (row) => `<a class="guide-row" href="${esc(ROUTES[row.routeKey][loc.code])}">
+            <span class="guide-num">${esc(row.num)}</span>
+            <div class="guide-row-main">
+              <span class="guide-row-tag">${esc(row.tag)}</span>
+              <h3>${esc(row.title)}</h3>
+              <p>${esc(row.summary)}</p>
+            </div>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>`
     )
     .join("\n          ");
+
+  const specsTableHtml = h.specsTable
+    .map(
+      (row) => `<div class="spec-row"><dt>${esc(row.k)}</dt><dd>${esc(row.v)}</dd></div>`
+    )
+    .join("");
 
   const faqHtml = h.qa
     .map(
-      (item) =>
-        `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`
+      (item) => `<details class="faq-item"><summary><span>${esc(item.q)}</span><span class="faq-plus" aria-hidden="true"></span></summary><p>${esc(item.a)}</p></details>`
     )
     .join("\n          ");
-
-  const ribbonHtml = h.ribbon
-    .map(
-      (item) => `<div><strong>${esc(item.value)}</strong><span>${esc(item.label)}</span></div>`
-    )
-    .join("\n        ");
 
   const head = renderHead({
     loc,
     routeKey: "home",
     title: h.title,
     description: h.description,
-    jsonLdList: [websiteSchema, softwareSchema],
+    keywords: h.keywords,
+    jsonLdList: [websiteSchema, softwareSchema, faqSchema],
   });
 
   return `${head}
   <body id="top">
     ${renderHeader(loc, "home")}
     <main id="main">
-      <section class="wrap hero">
-        <div class="intro">
-          <a class="eyebrow" href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer"><i></i>RITAVO ${esc(SITE.appVersion)} &nbsp; / &nbsp; <span>${esc(loc.common.openSource)}</span> ↗</a>
-          <h1><span>${esc(h.h1Main)}</span><br /><em>${esc(h.h1Sub)}</em></h1>
-          <p>${esc(h.lead)}</p>
-          <div class="actions">
-            <a class="primary download" data-download-source="hero" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
-            <a class="more" href="#demo"><span>${esc(loc.common.tryDemo)}</span> ↓</a>
-          </div>
-          ${renderCounter(loc)}
-          <small class="hero-meta">${esc(loc.common.metaLine)}</small>
-        </div>
-        <div
-          class="stage"
-          id="demo"
-          data-demo-idle="${esc(h.demoIdle)}"
-          data-demo-playing="${esc(h.demoPlaying)}"
-          data-demo-recording="${esc(h.demoRecording)}"
-          data-demo-stopped="${esc(h.demoStopped)}"
-        >
-          <div class="waves" aria-hidden="true"></div>
-          <div class="cluster">
-            <button type="button" class="key ivory" data-key="esc"><b>esc</b><span>${esc(h.demoStop)}</span></button>
-            <button type="button" class="key ivory" data-key="rec"><b>F7</b><span>${esc(h.demoRec)}</span><i></i></button>
-            <button type="button" class="key black" data-key="logo" aria-label="Ritavo"><img src="/icon.svg" width="84" height="84" alt="" /></button>
-            <button type="button" class="key ivory" data-key="play"><b>F9</b><span>${esc(h.demoPlay)}</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3v18l14-9z" /></svg></button>
-          </div>
-          <div class="caption"><span class="pulse" aria-hidden="true"></span><span id="status" aria-live="polite">${esc(h.demoIdle)}</span></div>
-        </div>
-      </section>
-
-      <section class="wrap ribbon" aria-label="${esc(loc.specsLabel)}">
-        ${ribbonHtml}
-      </section>
-
-      <section id="inside" class="wrap inside">
-        <div class="copy">
-          <span class="kicker">${esc(h.insideLabel)}</span>
-          <h2>${esc(h.insideHeading)}</h2>
-          <div id="tabs">
-            ${tabsHtml}
-          </div>
-        </div>
-        <div class="screen">
-          ${renderPicture(h.tabs[0].imgBase, h.tabs[0].imgAlt, { eager: false, idPrefix: "shot" })}
-        </div>
-      </section>
-
-      <section id="guides" class="wrap guides-band">
-        <div class="band-head">
-          <span class="kicker">${esc(h.guidesLabel)}</span>
-          <h2>${esc(h.guidesHeading)}</h2>
-          <p>${esc(h.guidesIntro)}</p>
-        </div>
-        <div class="guide-grid">
-          ${guideCardsHtml}
-        </div>
-      </section>
-
-      <section class="wrap info" id="about">
-        <div>
-          <span class="kicker">${esc(h.aboutLabel)}</span>
-          <h2>${esc(h.aboutHeading)}</h2>
-        </div>
-        <div>
-          <p>${esc(h.aboutBody)}</p>
-          <p>${esc(h.aboutMore)}</p>
-          <div class="inline-links">
-            <a href="${esc(SITE.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.source)}</a>
-            <a href="${esc(SITE.changelogUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.changelog)}</a>
-            <a href="${esc(SITE.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.license)}</a>
-            <a href="${esc(SITE.issuesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.issues)}</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap info" id="security">
-        <div>
-          <span class="kicker">${esc(h.securityLabel)}</span>
-          <h2>${esc(h.securityHeading)}</h2>
-          <p>${esc(h.securityAdvice)}</p>
-          <a href="${esc(ROUTES.security[loc.code])}">${esc(loc.common.readGuide)}</a>
-        </div>
-        <div>
-          <h3>${esc(h.signingHeading)}</h3>
-          <p>${esc(h.signingBody)}</p>
-          <div class="verify">
-            <small>${esc(loc.common.powershellLabel)}</small>
-            <code id="cmd-sha">${esc(SITE.powershellHashCmd)}</code>
-            <div class="verify-actions">
-              <button type="button" class="copy-btn" data-copy-target="cmd-sha" data-copy-label="${esc(loc.common.copyCommand)}" data-copied-label="${esc(loc.common.copied)}">${esc(loc.common.copyCommand)}</button>
-              <a href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
-              <a href="${esc(SITE.sha256SumsUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.shaSumsLink)}</a>
+      <section class="hero-band">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <a class="release-pill" href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer"><span class="pill-dot" aria-hidden="true"></span><span>${esc(loc.common.eyebrow)}</span><span aria-hidden="true">↗</span></a>
+            <h1><span>${esc(h.h1Main)}</span><br /><em>${esc(h.h1Sub)}</em></h1>
+            <p class="hero-lead">${esc(h.lead)}</p>
+            <div class="hero-actions">
+              <a class="btn-primary download" data-download-source="hero" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-ghost" href="#demo"><span>${esc(loc.common.tryDemo)}</span><span aria-hidden="true">↓</span></a>
             </div>
-            <p class="hash-readout"><span>SHA-256 (v${esc(SITE.appVersion)}):</span> <code>${esc(SITE.sha256Hash)}</code></p>
+            ${renderCounter(loc)}
+            <p class="hero-meta">${esc(loc.common.metaLine)}</p>
           </div>
-          <h3 id="privacy">${esc(h.privacyHeading)}</h3>
-          <p>${esc(h.privacyApp)}</p>
-          <p>${esc(h.privacySite)}</p>
-          <a href="${esc(SITE.cloudflarePrivacyUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.cfLink)}</a>
+
+          <div class="hero-stage" aria-label="${esc(h.heroStageLabel)}">
+            <div class="stage-ambient" aria-hidden="true"></div>
+            ${renderRippleMotif("hero-rings")}
+            <div class="app-chassis">
+              ${renderAppPicture(h.heroImgBase, h.heroImgAlt, { eager: true, idPrefix: "hero-shot" })}
+            </div>
+            <div class="hero-kbd-strip" aria-hidden="true">
+              ${heroPillsHtml}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="wrap faq" id="faq">
-        <div>
-          <span class="kicker">${esc(h.faqLabel)}</span>
-          <h2>${esc(h.faqHeading)}</h2>
-        </div>
-        <div id="questions">
-          ${faqHtml}
+      <section class="ledger-band" aria-label="${esc(loc.specsLabel)}">
+        <div class="wrap ledger-grid">
+          ${ledgerHtml}
         </div>
       </section>
 
-      <section class="wrap end" id="download">
-        <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
-        <h2>${esc(h.endHeading)}</h2>
-        <a class="primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}"><span>${esc(loc.common.downloadWindows)}</span> ↓</a>
-        <a href="${esc(SITE.releaseTagUrl)}" class="checksum" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
+      <section id="workflow" class="workflow-band">
+        <span id="inside" class="anchor-alias" aria-hidden="true"></span>
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">${esc(h.workflowLabel)}</span>
+            <h2>${esc(h.workflowHeading)}</h2>
+            <p>${esc(h.workflowLead)}</p>
+          </div>
+
+          <div class="workflow-layout">
+            <div class="story-column">
+              ${chaptersHtml}
+            </div>
+
+            <div class="sticky-stage" id="demo"
+              data-sandbox
+              data-state-ready="${esc(h.sandbox.stateReady)}"
+              data-state-clicking="${esc(h.sandbox.stateClicking)}"
+              data-state-recording="${esc(h.sandbox.stateRecording)}"
+              data-state-replaying="${esc(h.sandbox.stateReplaying)}"
+              data-state-stopped="${esc(h.sandbox.stateStopped)}"
+            >
+              <div class="stage-chrome">
+                <div class="stage-tabs" role="group" aria-label="${esc(h.workflowLabel)}">
+                  ${stepTabsHtml}
+                </div>
+                <span class="stage-badge">${esc(h.sandbox.badge)}</span>
+              </div>
+
+              <div class="stage-split">
+                <div class="stage-screen">
+                  ${renderAppPicture(h.chapters[0].imgBase, h.chapters[0].imgAlt, { eager: false, idPrefix: "stage-shot" })}
+                </div>
+
+                <div class="sandbox-pane">
+                  <div class="sandbox-canvas" data-sandbox-canvas>
+                    <svg class="sandbox-svg" viewBox="0 0 320 210" fill="none" aria-label="${esc(h.sandbox.reticleLabel)}">
+                      <defs>
+                        <pattern id="sb-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <circle cx="1" cy="1" r="0.9" fill="currentColor" opacity="0.16" />
+                        </pattern>
+                      </defs>
+                      <rect width="320" height="210" fill="url(#sb-grid)" />
+                      <!-- Recorded path polyline -->
+                      <path class="sb-path-bg" d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.24" />
+                      <path class="sb-path-active" data-sb-path d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      <!-- Three fixed click targets -->
+                      <g class="sb-target" data-sb-pt="0" transform="translate(46,156)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="12" y="-10" class="sb-lbl">P1</text>
+                      </g>
+                      <g class="sb-target" data-sb-pt="1" transform="translate(162,72)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="12" y="-10" class="sb-lbl">P2</text>
+                      </g>
+                      <g class="sb-target" data-sb-pt="2" transform="translate(272,108)">
+                        <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
+                        <circle class="sb-dot" r="4" fill="currentColor" />
+                        <text x="-28" y="-10" class="sb-lbl">P3</text>
+                      </g>
+                      <!-- Contained geometric ripple marker (distinct from OS cursor) -->
+                      <g class="sb-marker" data-sb-marker transform="translate(46,156)">
+                        <circle class="sb-pulse" r="16" stroke="currentColor" stroke-width="1.4" />
+                        <circle r="6" stroke="currentColor" stroke-width="1.8" fill="var(--bg)" />
+                        <circle r="2.2" fill="currentColor" />
+                      </g>
+                    </svg>
+
+                    <div class="sb-timeline">
+                      <div class="sb-track"><span class="sb-fill" data-sb-progress></span></div>
+                      <div class="sb-readout">
+                        <span class="sb-status" data-sb-status aria-live="polite">${esc(h.sandbox.stateReady)}</span>
+                        <span class="sb-metric" data-sb-metric>0 · 0.0 s</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-controls">
+                    <button type="button" class="sb-btn is-accent" data-sb-action="play"><kbd>F9</kbd><span>${esc(h.sandbox.playBtn)}</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="record"><kbd>F7</kbd><span>${esc(h.sandbox.recBtn)}</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="stop"><kbd>Esc</kbd><span>${esc(h.sandbox.stopBtn)}</span></button>
+                    <button type="button" class="sb-btn" data-sb-action="reset"><span>${esc(h.sandbox.resetBtn)}</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guides" class="guides-band">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">${esc(h.guidesLabel)}</span>
+            <h2>${esc(h.guidesHeading)}</h2>
+            <p>${esc(h.guidesIntro)}</p>
+          </div>
+          <div class="guide-ledger">
+            ${guideRowsHtml}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-band">
+        <div class="wrap about-grid">
+          <div class="about-prose">
+            <span class="kicker">${esc(h.aboutLabel)}</span>
+            <h2>${esc(h.aboutHeading)}</h2>
+            <p>${esc(h.aboutBody)}</p>
+            <p>${esc(h.aboutMore)}</p>
+            <div class="link-row">
+              <a href="${esc(SITE.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.source)}</a>
+              <a href="${esc(SITE.changelogUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.changelog)}</a>
+              <a href="${esc(SITE.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.license)}</a>
+              <a href="${esc(SITE.issuesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.issues)}</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            ${specsTableHtml}
+          </dl>
+        </div>
+      </section>
+
+      <section id="security" class="security-band">
+        <div class="wrap">
+          <div class="vault">
+            <div class="vault-intro">
+              <span class="kicker">${esc(h.securityLabel)}</span>
+              <h2>${esc(h.securityHeading)}</h2>
+              <p>${esc(h.securityAdvice)}</p>
+              <a class="vault-guide-link" href="${esc(ROUTES.security[loc.code])}">${esc(loc.common.readGuide)} →</a>
+            </div>
+
+            <div class="vault-content">
+              <div class="vault-block">
+                <h3>${esc(h.signingHeading)}</h3>
+                <p>${esc(h.signingBody)}</p>
+                <div class="terminal-box">
+                  <div class="terminal-head">
+                    <span>${esc(loc.common.powershellLabel)}</span>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-sha" data-copy-label="${esc(loc.common.copyCommand)}" data-copied-label="${esc(loc.common.copied)}">${esc(loc.common.copyCommand)}</button>
+                  </div>
+                  <code id="cmd-sha">${esc(SITE.powershellHashCmd)}</code>
+                  <div class="hash-line"><span>SHA-256 (v${esc(SITE.appVersion)})</span><code>${esc(SITE.sha256Hash)}</code></div>
+                  <div class="verify-actions">
+                    <a href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
+                    <a href="${esc(SITE.sha256SumsUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.shaSumsLink)}</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vault-block" id="privacy">
+                <h3>${esc(h.privacyHeading)}</h3>
+                <p>${esc(h.privacyApp)}</p>
+                <p>${esc(h.privacySite)}</p>
+                <a class="vault-link" href="${esc(SITE.cloudflarePrivacyUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.cfLink)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-band">
+        <div class="wrap faq-grid">
+          <div class="faq-head">
+            <span class="kicker">${esc(h.faqLabel)}</span>
+            <h2>${esc(h.faqHeading)}</h2>
+          </div>
+          <div class="faq-list">
+            ${faqHtml}
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="cta-band">
+        <div class="wrap">
+          <div class="cta-monument">
+            ${renderRippleMotif("cta-rings")}
+            <img class="cta-logo" src="/icon.svg" width="68" height="68" loading="lazy" decoding="async" alt="" />
+            <h2>${esc(h.endHeading)}</h2>
+            <p>${esc(h.endSub)}</p>
+            <div class="cta-actions">
+              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a href="${esc(SITE.releaseTagUrl)}" class="checksum-link" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     ${renderFooter(loc)}
@@ -500,18 +677,8 @@ function buildGuidePage(loc, routeKey) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: SITE.brand,
-        item: homeCanonical,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: guide.crumb,
-        item: canonical,
-      },
+      { "@type": "ListItem", position: 1, name: SITE.brand, item: homeCanonical },
+      { "@type": "ListItem", position: 2, name: guide.crumb, item: canonical },
     ],
   };
 
@@ -520,16 +687,13 @@ function buildGuidePage(loc, routeKey) {
     "@type": "TechArticle",
     headline: guide.h1,
     description: guide.description,
+    keywords: guide.keywords,
     inLanguage: loc.code,
     datePublished: SITE.siteLastMod,
     dateModified: SITE.siteLastMod,
     mainEntityOfPage: canonical,
     image: absUrl(`/${guide.heroImgBase}.png`),
-    author: {
-      "@type": "Person",
-      name: SITE.author,
-      url: SITE.authorUrl,
-    },
+    author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },
     about: {
       "@type": "SoftwareApplication",
       name: SITE.brand,
@@ -543,24 +707,27 @@ function buildGuidePage(loc, routeKey) {
     .map((sec, idx) => {
       const paras = sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
       const hashBox = sec.hashBox
-        ? `<div class="verify">
-            <small>SHA-256 · Ritavo.exe v${esc(SITE.appVersion)} (${SITE.exeSizeKb} KB)</small>
-            <code class="hash-code">${esc(SITE.sha256Hash)}</code>
-            <small class="verify-gap">${esc(loc.common.powershellLabel)}</small>
-            <code id="cmd-guide-sha">${esc(SITE.powershellHashCmd)}</code>
-            <div class="verify-actions">
+        ? `<div class="terminal-box guide-terminal">
+            <div class="terminal-head">
+              <span>${esc(loc.common.powershellLabel)}</span>
               <button type="button" class="copy-btn" data-copy-target="cmd-guide-sha" data-copy-label="${esc(loc.common.copyCommand)}" data-copied-label="${esc(loc.common.copied)}">${esc(loc.common.copyCommand)}</button>
+            </div>
+            <code id="cmd-guide-sha">${esc(SITE.powershellHashCmd)}</code>
+            <div class="hash-line"><span>SHA-256 (v${esc(SITE.appVersion)} · ${SITE.exeSizeKb} KB)</span><code>${esc(SITE.sha256Hash)}</code></div>
+            <div class="verify-actions">
               <a href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
               <a href="${esc(SITE.sha256SumsUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.shaSumsLink)}</a>
             </div>
           </div>`
         : "";
       const attBox = sec.attestationBox
-        ? `<div class="verify">
-            <small>${esc(loc.common.ghVerifyLabel)}</small>
+        ? `<div class="terminal-box guide-terminal">
+            <div class="terminal-head">
+              <span>${esc(loc.common.ghVerifyLabel)}</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-guide-gh" data-copy-label="${esc(loc.common.copyCommand)}" data-copied-label="${esc(loc.common.copied)}">${esc(loc.common.copyCommand)}</button>
+            </div>
             <code id="cmd-guide-gh">${esc(SITE.ghAttestationCmd)}</code>
             <div class="verify-actions">
-              <button type="button" class="copy-btn" data-copy-target="cmd-guide-gh" data-copy-label="${esc(loc.common.copyCommand)}" data-copied-label="${esc(loc.common.copied)}">${esc(loc.common.copyCommand)}</button>
               <a href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
             </div>
           </div>`
@@ -570,7 +737,7 @@ function buildGuidePage(loc, routeKey) {
           ? `<ul class="guide-list">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
           : "";
       const figure = sec.imgBase
-        ? `<figure class="guide-figure"><div class="screen compact">${renderPicture(sec.imgBase, sec.imgAlt, { eager: false })}</div><figcaption>${esc(sec.imgAlt)}</figcaption></figure>`
+        ? `<figure class="guide-figure"><div class="app-chassis compact">${renderAppPicture(sec.imgBase, sec.imgAlt, { eager: false })}</div><figcaption>${esc(sec.imgAlt)}</figcaption></figure>`
         : "";
       return `<section class="guide-section" id="step-${idx + 1}">
             <h2>${esc(sec.heading)}</h2>
@@ -586,13 +753,16 @@ function buildGuidePage(loc, routeKey) {
   const relatedKeys = ["autoClicker", "mouseMacro", "security"].filter((k) => k !== routeKey);
   const relatedHtml = relatedKeys
     .map((k) => {
-      const card = loc.home.guideCards.find((c) => c.routeKey === k);
-      return `<article class="guide-card">
-            <span class="card-tag">${esc(card.tag)}</span>
-            <h3><a href="${esc(ROUTES[k][loc.code])}">${esc(card.title)}</a></h3>
-            <p>${esc(card.summary)}</p>
-            <a class="card-more" href="${esc(ROUTES[k][loc.code])}">${esc(loc.common.readGuide)}</a>
-          </article>`;
+      const row = loc.home.guideRows.find((r) => r.routeKey === k);
+      return `<a class="guide-row" href="${esc(ROUTES[k][loc.code])}">
+            <span class="guide-num">${esc(row.num)}</span>
+            <div class="guide-row-main">
+              <span class="guide-row-tag">${esc(row.tag)}</span>
+              <h3>${esc(row.title)}</h3>
+              <p>${esc(row.summary)}</p>
+            </div>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>`;
     })
     .join("\n          ");
 
@@ -601,6 +771,7 @@ function buildGuidePage(loc, routeKey) {
     routeKey,
     title: guide.title,
     description: guide.description,
+    keywords: guide.keywords,
     jsonLdList: [breadcrumbSchema, articleSchema],
   });
 
@@ -620,15 +791,17 @@ function buildGuidePage(loc, routeKey) {
           <div class="guide-hero-copy">
             <span class="kicker">${esc(guide.eyebrow)}</span>
             <h1>${esc(guide.h1)}</h1>
-            <p>${esc(guide.lead)}</p>
-            <div class="actions">
-              <a class="primary download" data-download-source="guide" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
-              <a class="more" href="${esc(ROUTES.home[loc.code])}">← ${esc(loc.common.backToHome)}</a>
+            <p class="hero-lead">${esc(guide.lead)}</p>
+            <div class="hero-actions guide-actions">
+              <a class="btn-primary download" data-download-source="guide" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-ghost" href="${esc(ROUTES.home[loc.code])}">← ${esc(loc.common.backToHome)}</a>
             </div>
-            <small class="hero-meta">${esc(loc.common.metaLine)}</small>
+            <p class="hero-meta">${esc(loc.common.metaLine)}</p>
           </div>
-          <div class="screen compact">
-            ${renderPicture(guide.heroImgBase, guide.heroImgAlt, { eager: true })}
+          <div class="guide-stage">
+            <div class="app-chassis compact">
+              ${renderAppPicture(guide.heroImgBase, guide.heroImgAlt, { eager: true })}
+            </div>
           </div>
         </header>
 
@@ -638,16 +811,22 @@ function buildGuidePage(loc, routeKey) {
 
         <section class="guide-related">
           <h2>${esc(loc.common.relatedGuides)}</h2>
-          <div class="guide-grid two-col">
+          <div class="guide-ledger">
             ${relatedHtml}
           </div>
         </section>
 
-        <section class="end" id="download">
-          <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
-          <h2>${esc(loc.home.endHeading)}</h2>
-          <a class="primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}"><span>${esc(loc.common.downloadWindows)}</span> ↓</a>
-          <a href="${esc(SITE.releaseTagUrl)}" class="checksum" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
+        <section class="cta-band compact-cta" id="download">
+          <div class="cta-monument">
+            ${renderRippleMotif("cta-rings")}
+            <img class="cta-logo" src="/icon.svg" width="64" height="64" loading="lazy" decoding="async" alt="" />
+            <h2>${esc(loc.home.endHeading)}</h2>
+            <p>${esc(loc.home.endSub)}</p>
+            <div class="cta-actions">
+              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a href="${esc(SITE.releaseTagUrl)}" class="checksum-link" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
+            </div>
+          </div>
         </section>
       </div>
     </main>
@@ -663,20 +842,21 @@ function buildNotFoundPage() {
     loc,
     routeKey: null,
     title: "404 — Page Not Found | Ritavo",
-    description: "The requested Ritavo page could not be found. Browse the English or Turkish homepage and guides.",
+    description: "The requested Ritavo page could not be found.",
+    keywords: "",
     jsonLdList: [],
     noindex: true,
   });
 
   return `${head}
   <body id="top">
-    <header>
+    <header class="site-header">
       <div class="wrap bar">
-        <a href="/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <a href="/" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
         <div class="tools">
-          <a href="/">English</a>
-          <a href="/tr/" lang="tr">Türkçe</a>
-          <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
+          <a class="tool-link" href="/">English</a>
+          <a class="tool-link" href="/tr/" lang="tr">Türkçe</a>
+          <button type="button" id="theme" class="tool-btn" aria-label="Switch color theme" title="Switch color theme"><span class="theme-glyph" aria-hidden="true">◐</span></button>
         </div>
       </div>
     </header>
@@ -684,9 +864,9 @@ function buildNotFoundPage() {
       <span class="kicker">404 · NOT FOUND</span>
       <h1>Page not found.</h1>
       <p>The address you entered does not exist on ritavo.haking.tr. Aradığınız sayfa bulunamadı.</p>
-      <div class="actions">
-        <a class="primary" href="/">Ritavo (English)</a>
-        <a class="more" href="/tr/" lang="tr">Ritavo (Türkçe) →</a>
+      <div class="hero-actions guide-actions">
+        <a class="btn-primary" href="/">Ritavo (English)</a>
+        <a class="btn-ghost" href="/tr/" lang="tr">Ritavo (Türkçe) →</a>
       </div>
     </main>
   </body>
@@ -719,12 +899,34 @@ function buildSitemapXml() {
     );
 
     for (const loc of LOCALE_LIST) {
+      const imgList =
+        key === "home"
+          ? [
+              { loc: absUrl(loc.ogImage), title: loc.ogImageAlt },
+              ...loc.home.chapters.map((ch) => ({
+                loc: absUrl(`/${ch.imgBase}.png`),
+                title: ch.imgAlt,
+              })),
+            ]
+          : [
+              {
+                loc: absUrl(`/${loc.guides[key].heroImgBase}.png`),
+                title: loc.guides[key].heroImgAlt,
+              },
+            ];
+
+      const imageTags = imgList.map(
+        (im) =>
+          `    <image:image><image:loc>${esc(im.loc)}</image:loc><image:title>${esc(im.title)}</image:title></image:image>`
+      );
+
       urlEntries.push(
         [
           "  <url>",
           `    <loc>${absUrl(ROUTES[key][loc.code])}</loc>`,
           `    <lastmod>${SITE.siteLastMod}</lastmod>`,
           ...alternates,
+          ...imageTags,
           "  </url>",
         ].join("\n")
       );
@@ -733,7 +935,7 @@ function buildSitemapXml() {
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...urlEntries,
     "</urlset>",
     "",
