@@ -15,11 +15,54 @@ Settings and the last mouse profile are stored under %LOCALAPPDATA%\Ritavo. Expo
 
 ## Languages and website
 
-English is the fallback. Turkish is selected on first use when the Windows UI or browser language is Turkish. Manual choices persist. Add translations to lang.h including languageIds and languages, and append a locale to site/app.js with its three preview images. Serve site/ locally with python -m http.server 8173 --directory site.
+English is the fallback. Turkish is selected on first use when the Windows UI or browser language is Turkish. Manual choices persist and direct language URLs are never overridden.
 
-## Publishing
+- **Desktop app**: Add translations to `lang.h` including `languageIds` and `languages`.
+- **Website (site v1.4.1, app binary v1.4.0)**: Static bilingual HTML, `/robots.txt`, and `/sitemap.xml` are generated from shared templates and locale dictionaries under `src/i18n/` (`meta.mjs`, `en.mjs`, `tr.mjs`, `index.mjs`). To add a new language, add a dictionary file in `src/i18n/`, register its routes in `src/i18n/meta.mjs` and `worker.js`, add its three app screenshots (`<code>-0..2.png`), and rebuild:
 
-Each push to main triggers Cloudflare Workers Builds. Production runs the Worker with static assets from site/. The Worker uses a fresh per-response nonce for Cloudflare JavaScript Detections. Preview branches do not publish to production. The optional publish.ps1 only pushes commits.
+```sh
+python scripts/optimize-assets.py   # optional: regenerate WebP screenshots & OG images
+node scripts/build-site.mjs         # builds EN/TR pages, guides, 404.html, robots.txt, sitemap.xml
+node scripts/verify-static.mjs      # validates HTML, canonicals, hreflang, JSON-LD, XML, and links
+```
+
+## Live counter, Cloudflare D1, migrations and testing
+
+The website displays the owner-reported baseline (`692`) separately from new download requests counted via Cloudflare D1 (`binding: "DB"`, database `ritavo-stats`). The Worker enforces same-origin `Origin`/`Sec-Fetch-Site`/`Referer` checks, strict JSON schema and UUID v4 validation, bot filtering, and a 10-minute rotating hashed rate limit without storing raw IP addresses, fingerprints, or persistent visitor IDs. Short-lived event IDs (24 h TTL) and SQLite `AFTER INSERT` triggers provide atomic retry deduplication with zero lost updates.
+
+### Setup & migrations
+
+1. Ensure Cloudflare Wrangler is authenticated (`npx wrangler whoami`) and the D1 database in `wrangler.jsonc` (`ritavo-stats`) exists.
+2. Apply idempotent migrations to production **before** pushing Worker code that depends on new tables:
+
+```sh
+npx wrangler d1 migrations apply ritavo-stats --remote
+```
+
+3. Apply migrations locally for development and testing:
+
+```sh
+npx wrangler d1 migrations apply ritavo-stats --local
+npx wrangler dev --local --ip 127.0.0.1 --port 8788
+```
+
+### Local verification
+
+- Run `node scripts/verify-static.mjs` to validate all generated HTML pages, JSON-LD blocks, `robots.txt`, and `sitemap.xml`.
+- With `wrangler dev --local` running, verify read-only `GET /api/stats`, `POST /api/download` deduplication/concurrency/rate-limiting, `301` canonical redirects (`/index.html` → `/`, `/tr` → `/tr/`), real `404` responses, and responsive layouts at `390px` and `768px` in both English and Turkish across light and dark themes. Never send synthetic test clicks to the production counter.
+
+## Publishing and rollback
+
+Each push to `main` triggers **Cloudflare Workers Builds** automatically using `wrangler.jsonc` (Worker + static assets from `site/` + D1 binding `DB`). Do **not** run a second manual `wrangler deploy` after pushing to `main`, and do **not** push a `v*` tag for website-only patches (tags trigger `.github/workflows/release.yml`). The Worker issues a fresh per-response CSP nonce for HTML documents and JSON-LD blocks so Cloudflare JavaScript Detections work safely. Preview branches do not publish to production.
+
+### Rollback
+
+- **Code / content rollback**: Run `git revert <commit-sha>` on `main` and `git push origin main` (or promote the previous Worker version in Cloudflare Dashboard → Workers & Pages → `ritavo` → Deployments).
+- **Database safety**: Because `migrations/0001_init_download_counter.sql` uses `CREATE TABLE IF NOT EXISTS` and `INSERT OR IGNORE`, redeploys and rollbacks never reset `request_count` or `tracking_started_at`. If the D1 binding is temporarily unavailable, `GET /api/stats` returns `503`, download links continue pointing directly to GitHub Releases, and the UI gracefully falls back to the last verified count or the fixed `692` baseline.
+
+### Search Console & Bing Webmaster
+
+If automated API access is not connected, submit `https://ritavo.haking.tr/sitemap.xml` manually in Google Search Console (Sitemaps) and Bing Webmaster Tools (Sitemaps), and use URL Inspection on `/` and `/tr/` to verify canonical and `hreflang` indexing.
 
 ## Code signing policy
 

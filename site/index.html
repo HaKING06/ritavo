@@ -1,236 +1,278 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-route-key="home" data-home-tr="/tr/">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ritavo — Auto clicker & mouse macro recorder for Windows</title>
-    <meta
-      name="description"
-      content="Record mouse movements, automate clicks and replay routines. Free open-source Windows app in a single portable EXE."
-    />
-    <link rel="icon" href="/icon.svg" />
+    <title>Ritavo — Free Open-Source Auto Clicker &amp; Mouse Macro Recorder for Windows</title>
+    <meta name="description" content="Automate clicks, cycle up to 256 fixed points, and record mouse movements in one 473 KB portable Windows EXE. Free, offline, and MIT open source." />
+    <meta name="ritavo-app-version" content="1.4.0" />
+    <meta name="ritavo-site-version" content="1.4.1" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://ritavo.haking.tr/" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/" />
+    <link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/" />
+    <link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ritavo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:title" content="Ritavo — Free Open-Source Auto Clicker &amp; Mouse Macro Recorder for Windows" />
+    <meta property="og:description" content="Automate clicks, cycle up to 256 fixed points, and record mouse movements in one 473 KB portable Windows EXE. Free, offline, and MIT open source." />
+    <meta property="og:url" content="https://ritavo.haking.tr/" />
+    <meta property="og:image" content="https://ritavo.haking.tr/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ritavo 1.4.0 open-source portable auto clicker and mouse macro recorder for Windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ritavo — Free Open-Source Auto Clicker &amp; Mouse Macro Recorder for Windows" />
+    <meta name="twitter:description" content="Automate clicks, cycle up to 256 fixed points, and record mouse movements in one 473 KB portable Windows EXE. Free, offline, and MIT open source." />
+    <meta name="twitter:image" content="https://ritavo.haking.tr/og-en.png" />
+    <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=1.4.1" />
+    <script defer src="/app.js?v=1.4.1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://ritavo.haking.tr/#website","url":"https://ritavo.haking.tr/","name":"Ritavo","inLanguage":"en","description":"Automate clicks, cycle up to 256 fixed points, and record mouse movements in one 473 KB portable Windows EXE. Free, offline, and MIT open source.","publisher":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ritavo.haking.tr/#software","name":"Ritavo","description":"Automate clicks, cycle up to 256 fixed points, and record mouse movements in one 473 KB portable Windows EXE. Free, offline, and MIT open source.","url":"https://ritavo.haking.tr/","inLanguage":["en","tr"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","softwareVersion":"1.4.0","datePublished":"2026-12-31","dateModified":"2027-01-01","fileSize":"473KB","downloadUrl":"https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe","releaseNotes":"https://github.com/HaKING06/ritavo/releases/tag/v1.4.0","license":"https://github.com/HaKING06/ritavo/blob/main/LICENSE","isAccessibleForFree":true,"image":"https://ritavo.haking.tr/en-0.png","screenshot":["https://ritavo.haking.tr/en-0.png","https://ritavo.haking.tr/en-1.png","https://ritavo.haking.tr/en-2.png"],"featureList":["Portable 473 KB Windows x64 executable with no installer","1 ms to 60,000 ms click interval with Left, Right, Middle and Single, Double, Triple modes","Follow cursor or cycle up to 256 fixed screen coordinates captured with F8","Mouse macro recorder (F7) capturing movement, clicks, drags, and scrolling without keystrokes","0.25x to 4x playback speed, loop delay, start delay, and time limits","Global F9 start/stop shortcut (rebindable) and Esc emergency stop","Portable .ritavo profile export and local storage in %LOCALAPPDATA%\\Ritavo"],"author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   </head>
-  <body>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header>
       <div class="wrap bar">
-        <a href="#top" class="brand"
-          ><img src="icon.svg" width="36" alt="" />Ritavo</a
-        >
-        <nav>
-          <a href="#inside" data-t="features">Features</a
-          ><a href="#demo" data-t="demo">Try it</a
-          ><a href="#about" data-t="about"></a
-          ><a href="#security" data-t="security"></a><a href="#faq">FAQ</a>
-        </nav>
+        <a href="/" class="brand" aria-label="Ritavo home"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <nav class="primary-nav" aria-label="Primary navigation"><a href="#inside">Features</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#security">Security</a><a href="#faq">FAQ</a></nav>
         <div class="tools">
-          <a
-            class="git"
-            href="https://github.com/HaKING06/ritavo"
-            aria-label="GitHub"
-            ><svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z"
-              /></svg
-            >GitHub</a
-          ><select id="lang" aria-label="Language / Dil"></select
-          ><button id="theme" aria-label="Theme" title="Theme">◐</button>
+          <a class="git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
+          <details class="lang-menu" data-menu>
+            <summary aria-label="Language"><span>English</span><span class="chev" aria-hidden="true">▾</span></summary>
+            <ul class="menu-panel" aria-label="Language"><li><a href="/" hreflang="en" lang="en" data-lang-choice="en" aria-current="page">English</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang-choice="tr">Türkçe</a></li></ul>
+          </details>
+          <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
+          <details class="nav-menu" data-menu>
+            <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+            <ul class="menu-panel" aria-label="Menu"><li><a href="#inside">Features</a></li><li><a href="#guides">Guides</a></li><li><a href="#about">About</a></li><li><a href="#security">Security</a></li><li><a href="#faq">FAQ</a></li></ul>
+          </details>
         </div>
       </div>
     </header>
-    <main id="top">
+    <main id="main">
       <section class="wrap hero">
         <div class="intro">
-          <a
-            class="eyebrow"
-            href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
-            ><i></i>RITAVO 1.4.0 &nbsp; / &nbsp;
-            <span data-t="open">OPEN SOURCE</span> ↗</a
-          >
-          <h1>
-            <span data-t="title">Click once.</span><br /><em data-t="subtitle"
-              >Repeat at will.</em
-            >
-          </h1>
-          <p data-t="lead">
-            Automate clicks and replay mouse movements with a single shortcut.
-            One portable Windows app, free and open source.
-          </p>
+          <a class="eyebrow" href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer"><i></i>RITAVO 1.4.0 &nbsp; / &nbsp; <span>OPEN SOURCE</span> ↗</a>
+          <h1><span>Click once.</span><br /><em>Repeat at will.</em></h1>
+          <p>Automate clicks and replay mouse movements with a single shortcut. One 473 KB portable Windows app, free and open source under the MIT license.</p>
           <div class="actions">
-            <a
-              class="primary download"
-              href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"
-              ><svg
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="currentColor"
-              >
-                <path
-                  d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"
-                /></svg
-              ><span data-t="dl">Download for Windows</span></a
-            >
-            <a class="more" href="#demo"><span data-t="demo">Try it</span> ↓</a>
+            <a class="primary download" data-download-source="hero" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
+            <a class="more" href="#demo"><span>Try it</span> ↓</a>
           </div>
-          <small data-t="meta"
-            >Windows 10 / 11 · x64 · 473 KB · No installation</small
+          <div
+            class="stat-bar"
+            data-counter-root
+            data-baseline="692"
+            data-baseline-unit="users"
+            data-req-singular="new download request"
+            data-req-plural="new download requests"
+            data-note-prefix="692 is the baseline figure reported by the project owner. New download requests are counted from"
+            data-note-suffix="onward. This counter may include repeat clicks and does not confirm a completed file download. No raw IP addresses, browser fingerprints, or persistent visitor IDs are stored."
+            data-fallback-note="692 is the baseline figure reported by the project owner. Live request counts are temporarily unavailable."
+            data-default-date="2027-01-01"
           >
+            <div class="stat-row">
+              <span class="stat-text" data-counter-text aria-live="polite" aria-atomic="true"><span class="stat-num" data-counter-baseline>692</span> users<span class="stat-extra" data-counter-extra> · <span class="stat-num" data-counter-requests>0</span> <span data-counter-label>new download requests</span></span></span>
+              <details class="stat-info" data-menu>
+                <summary class="stat-info-btn" aria-label="About this counter" title="About this counter">i</summary>
+                <div class="stat-popover" role="note">
+                  <p data-counter-note>692 is the baseline figure reported by the project owner. New download requests are counted from 2027-01-01 onward. This counter may include repeat clicks and does not confirm a completed file download. No raw IP addresses, browser fingerprints, or persistent visitor IDs are stored.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <small class="hero-meta">Windows 10 / 11 · x64 · 473 KB · Portable EXE · No installation</small>
         </div>
-        <div class="stage" id="demo">
+        <div
+          class="stage"
+          id="demo"
+          data-demo-idle="Try the keys above"
+          data-demo-playing="Simulated clicks"
+          data-demo-recording="Recording demo · F9 to play"
+          data-demo-stopped="Stopped · F9 to replay"
+        >
           <div class="waves" aria-hidden="true"></div>
           <div class="cluster">
-            <button class="key ivory" data-key="esc">
-              <b>esc</b><span data-t="stop">Stop</span>
-            </button>
-            <button class="key ivory" data-key="rec">
-              <b>F7</b><span data-t="rec">Record</span><i></i>
-            </button>
-            <button class="key black" data-key="logo" aria-label="Ritavo">
-              <img src="icon.svg" alt="" />
-            </button>
-            <button class="key ivory" data-key="play">
-              <b>F9</b><span data-t="play">Replay</span
-              ><svg viewBox="0 0 24 24" width="24" height="24">
-                <path d="M6 3v18l14-9z" />
-              </svg>
-            </button>
+            <button type="button" class="key ivory" data-key="esc"><b>esc</b><span>Stop</span></button>
+            <button type="button" class="key ivory" data-key="rec"><b>F7</b><span>Record</span><i></i></button>
+            <button type="button" class="key black" data-key="logo" aria-label="Ritavo"><img src="/icon.svg" width="84" height="84" alt="" /></button>
+            <button type="button" class="key ivory" data-key="play"><b>F9</b><span>Replay</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3v18l14-9z" /></svg></button>
           </div>
-          <div class="caption">
-            <span class="pulse"></span
-            ><span id="status" aria-live="polite"></span>
-          </div>
+          <div class="caption"><span class="pulse" aria-hidden="true"></span><span id="status" aria-live="polite">Try the keys above</span></div>
         </div>
       </section>
-      <section class="wrap ribbon">
-        <div><strong>1 ms</strong><span data-t="min"></span></div>
-        <div><strong>256</strong><span data-t="points"></span></div>
-        <div><strong>0.25–4×</strong><span data-t="rate"></span></div>
-        <div><strong>MIT</strong><span data-t="license"></span></div>
+
+      <section class="wrap ribbon" aria-label="Specifications">
+        <div><strong>1 ms</strong><span>Minimum interval</span></div>
+        <div><strong>256</strong><span>Fixed click points</span></div>
+        <div><strong>0.25–4×</strong><span>Playback speed</span></div>
+        <div><strong>MIT</strong><span>Open-source license</span></div>
       </section>
+
       <section id="inside" class="wrap inside">
         <div class="copy">
-          <label data-t="inside"></label>
-          <h2 data-t="heading"></h2>
-          <div id="tabs"></div>
+          <span class="kicker">INSIDE RITAVO</span>
+          <h2>Your routine, on repeat.</h2>
+          <div id="tabs">
+            <div class="tab-item">
+              <button
+                type="button"
+                class="tab-btn"
+                data-tab-index="0"
+                data-index="01"
+                data-img-base="en-0"
+                data-img-alt="Ritavo Clicker tab showing 100 ms interval, Left single click, Repeat count, Follow cursor, Add point, and F9 Start button"
+                aria-pressed="true"
+                aria-expanded="true"
+              >Auto clicker</button>
+              <p class="tab-panel" data-tab-panel="0">Set an interval from 1 ms to 60,000 ms (60 seconds), choose Left, Right, or Middle click in Single, Double, or Triple mode, and either follow your cursor or cycle through up to 256 fixed screen points captured with F8. Actual rate depends on Windows and the target app.</p>
+            </div>
+            <div class="tab-item">
+              <button
+                type="button"
+                class="tab-btn"
+                data-tab-index="1"
+                data-index="02"
+                data-img-base="en-1"
+                data-img-alt="Ritavo Macro tab showing mouse recording timer, Record button, 1x playback speed, loop delay, and F9 Play button"
+                aria-pressed="false"
+                aria-expanded="false"
+              >Mouse macro recorder</button>
+              <p class="tab-panel" data-tab-panel="1">Press F7 to start and stop capturing cursor movement, clicks, drags, and vertical or horizontal scrolling (up to 15 minutes or 150,000 events). Press F9 to replay at 0.25× to 4× speed, or Esc to stop immediately. Keyboard typing is never recorded.</p>
+            </div>
+            <div class="tab-item">
+              <button
+                type="button"
+                class="tab-btn"
+                data-tab-index="2"
+                data-index="03"
+                data-img-base="en-2"
+                data-img-alt="Ritavo Settings tab showing language selector, dark and light themes, F9 start/stop hotkey, F7 record shortcut, start delay, time limit, and profile open/save"
+                aria-pressed="false"
+                aria-expanded="false"
+              >Profiles &amp; shortcuts</button>
+              <p class="tab-panel" data-tab-panel="2">Switch between English and Turkish or Dark and Light themes, set a 0–60 sec start delay or 0–86,400 sec time limit, click F9 to bind a custom global shortcut (with optional Ctrl, Alt, or Shift), and export portable .ritavo profiles.</p>
+            </div>
+          </div>
         </div>
         <div class="screen">
-          <img width="496" height="666" id="shot" src="en-0.png" alt="Ritavo" />
+          <picture id="shot-picture"><source id="shot-webp" type="image/webp" srcset="/en-0.webp?v=1.4.1" /><img id="shot" src="/en-0.png?v=1.4.1" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Clicker tab showing 100 ms interval, Left single click, Repeat count, Follow cursor, Add point, and F9 Start button" /></picture>
         </div>
       </section>
+
+      <section id="guides" class="wrap guides-band">
+        <div class="band-head">
+          <span class="kicker">GUIDES</span>
+          <h2>Clear setup, verified against the source.</h2>
+          <p>Every shortcut, range, and limit below matches Ritavo 1.4.0’s C++ source code directly—no guesswork, no installer steps, and no hidden settings.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="card-tag">AUTO CLICKER</span>
+            <h3><a href="/guides/auto-clicker/">Portable setup, click intervals &amp; 256 fixed points</a></h3>
+            <p>Run Ritavo.exe without installation, test safely with Repeat = 1, configure 1–60,000 ms intervals, and capture multi-point sequences with F8.</p>
+            <a class="card-more" href="/guides/auto-clicker/">Read guide →</a>
+          </article>
+          <article class="guide-card">
+            <span class="card-tag">MACRO RECORDER</span>
+            <h3><a href="/guides/mouse-macro-recorder/">Record with F7, replay with F9, stop with Esc</a></h3>
+            <p>Capture mouse movement, drags, and scrolls without recording keystrokes, adjust 0.25–4× speed and loop delay, and save portable .ritavo profiles.</p>
+            <a class="card-more" href="/guides/mouse-macro-recorder/">Read guide →</a>
+          </article>
+          <article class="guide-card">
+            <span class="card-tag">SECURITY &amp; PRIVACY</span>
+            <h3><a href="/guides/security-and-verification/">SHA-256 verification, GitHub provenance &amp; SmartScreen</a></h3>
+            <p>Verify Ritavo.exe with PowerShell or GitHub CLI, understand why unsigned portable EXEs trigger SmartScreen, and inspect what data stays local.</p>
+            <a class="card-more" href="/guides/security-and-verification/">Read guide →</a>
+          </article>
+        </div>
+      </section>
+
       <section class="wrap info" id="about">
         <div>
-          <label data-t="about"></label>
-          <h2 data-t="aboutHead"></h2>
+          <span class="kicker">ABOUT</span>
+          <h2>Built for the tasks you repeat.</h2>
         </div>
         <div>
-          <p data-t="aboutBody"></p>
-          <p data-t="aboutMore"></p>
-          <a href="https://github.com/HaKING06/ritavo" data-t="source"></a>
+          <p>Ritavo is a free Windows utility by HaKING06, written in C++20 with Win32 and GDI+. Set up a timed clicking sequence, replay a canvas drag, or repeat UI test steps across a desktop window without scripts or subscriptions.</p>
+          <p>The entire app ships as a single 473 KB portable x64 executable that runs offline with no installer, background service, or account. Its source code is public under the MIT license so you can audit every line, compile it yourself with Visual Studio, or open an issue on GitHub.</p>
+          <div class="inline-links">
+            <a href="https://github.com/HaKING06/ritavo" target="_blank" rel="noopener noreferrer">Explore the source code ↗</a>
+            <a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Version history ↗</a>
+            <a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license ↗</a>
+            <a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Support &amp; issues ↗</a>
+          </div>
         </div>
       </section>
+
       <section class="wrap info" id="security">
         <div>
-          <label data-t="security"></label>
-          <h2 data-t="trust"></h2>
-          <p data-t="advice"></p>
+          <span class="kicker">SECURITY</span>
+          <h2>Verify before you run.</h2>
+          <p>Open PowerShell in your download folder, compute the SHA-256 hash, and compare every character with the v1.4.0 GitHub release record. If the digest does not match, delete the file and do not run it.</p>
+          <a href="/guides/security-and-verification/">Read guide →</a>
         </div>
         <div>
-          <h3 data-t="policy"></h3>
-          <p data-t="sig"></p>
+          <h3>Code signing &amp; SmartScreen policy</h3>
+          <p>GitHub Actions builds Ritavo.exe from public source and publishes a signed GitHub build provenance attestation plus SHA256SUMS.txt. The portable EXE is NOT signed with a Windows Authenticode publisher certificate, so Windows Defender SmartScreen may display an unknown publisher warning. Never disable SmartScreen or antivirus protections, and never import untrusted root certificates—verify the hash and provenance instead, or compile from source.</p>
           <div class="verify">
-            <small data-t="command"></small
-            ><code id="cmd"
-              >Get-FileHash .&#92;Ritavo.exe -Algorithm SHA256</code
-            ><button id="copy" data-t="copy"></button><br />
-            <a
-              href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-t="hash"
-            ></a>
+            <small>PowerShell · Windows</small>
+            <code id="cmd-sha">Get-FileHash .\Ritavo.exe -Algorithm SHA256</code>
+            <div class="verify-actions">
+              <button type="button" class="copy-btn" data-copy-target="cmd-sha" data-copy-label="Copy command" data-copied-label="Copied ✓">Copy command</button>
+              <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
+              <a href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt ↗</a>
+            </div>
+            <p class="hash-readout"><span>SHA-256 (v1.4.0):</span> <code>3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b</code></p>
           </div>
-          <h3 id="privacy" data-t="privacy"></h3>
-          <p data-t="privateApp"></p>
-          <p data-t="privateSite"></p>
-          <a href="https://www.cloudflare.com/privacypolicy/" data-t="cf"></a>
+          <h3 id="privacy">Privacy policy</h3>
+          <p>Desktop app: Ritavo runs offline and stores preferences (prefs.txt) and your last profile (last.ritavo) locally in %LOCALAPPDATA%\Ritavo. Mouse recordings capture cursor coordinates, mouse buttons, scroll deltas, and timing—never keyboard input—and are never uploaded. Only replay .ritavo files you created or trust.</p>
+          <p>Website: Theme and language choices stay in your browser’s localStorage. Cloudflare provides hosting, security, and aggregate traffic analytics. The download counter records only anonymous aggregate counts plus short-lived random event IDs and rotating 10-minute hashed rate-limit buckets in Cloudflare D1—no raw IP addresses, browser fingerprints, or persistent visitor IDs are saved. Downloads link directly to GitHub Releases.</p>
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy policy ↗</a>
         </div>
       </section>
+
       <section class="wrap faq" id="faq">
         <div>
-          <label>FAQ</label>
-          <h2 data-t="faq"></h2>
+          <span class="kicker">FAQ</span>
+          <h2>Good to know.</h2>
         </div>
-        <div id="questions"></div>
+        <div id="questions">
+          <details><summary>How do I run Ritavo for the first time without installing?</summary><p>Download Ritavo.exe from GitHub Releases, verify its SHA-256 checksum, and double-click the executable—there is no installer or startup service. For a safe first check, keep the Clicker tab selected, set Repeat to 1, point at a harmless area, and press F9. Press Esc at any time to stop.</p></details>
+          <details><summary>Is Ritavo completely free and open source?</summary><p>Yes. Both the Windows desktop app and its full C++20 source code are free under the MIT license, with no accounts, ads, telemetry, or paid tiers.</p></details>
+          <details><summary>How do fixed click points and F7 mouse recording work?</summary><p>In Clicker, click + Add point, hover over a target, and press F8 to store up to 256 fixed coordinates. In Macro, press F7 to start recording mouse movement, clicks, drags, and scroll events, press F7 again to stop, and press F9 to replay. Keyboard input is never captured.</p></details>
+          <details><summary>Why does Windows SmartScreen warn about Ritavo.exe?</summary><p>Ritavo.exe does not carry a paid Windows Authenticode certificate. GitHub Actions signs a separate build provenance attestation and publishes SHA256SUMS.txt so you can verify the exact binary built from source. Do not turn off Windows security settings; verify the SHA-256 hash or build the binary yourself.</p></details>
+          <details><summary>Why won’t clicks work inside an Administrator window?</summary><p>Windows User Interface Privilege Isolation (UIPI) blocks standard desktop apps from sending synthetic mouse input into elevated windows. Keep targets non-elevated and minimize Ritavo if its window covers a click target.</p></details>
+        </div>
       </section>
+
       <section class="wrap end" id="download">
-        <img src="icon.svg" width="78" alt="" />
-        <h2 data-t="end"></h2>
-        <a
-          class="primary download"
-          href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"
-          ><span data-t="dl"></span> ↓</a
-        ><a
-          href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0"
-          class="checksum"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-t="hash"
-        ></a>
+        <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
+        <h2>Take the shortcut.</h2>
+        <a class="primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span>Download for Windows</span> ↓</a>
+        <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
       </section>
     </main>
     <footer class="base">
       <div class="wrap links">
         <div class="identity">
-          <a href="#top" class="brand"
-            ><img src="icon.svg" alt="" width="36" />Ritavo</a
-          >
-          <p data-t="tag"></p>
-          <small>Windows x64 · v1.4.0</small>
+          <a href="/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+          <p>Open-source mouse automation for Windows. One portable download, no account required.</p>
+          <small>Windows x64 · App v1.4.0 · Site v1.4.1</small>
         </div>
-        <div>
-          <h3 data-t="product"></h3>
-          <a href="#inside" data-t="features"></a
-          ><a href="#demo" data-t="demo"></a
-          ><a href="#download" data-t="download"></a
-          ><a href="#about" data-t="about"></a>
-        </div>
-        <div>
-          <h3 data-t="support"></h3>
-          <a href="#faq" data-t="faqLabel"></a
-          ><a
-            href="https://github.com/HaKING06/ritavo#first-run"
-            data-t="guide"
-          ></a
-          ><a
-            href="https://github.com/HaKING06/ritavo/releases"
-            data-t="releases"
-          ></a
-          ><a
-            href="https://github.com/HaKING06/ritavo/issues"
-            data-t="issues"
-          ></a>
-        </div>
-        <div>
-          <h3 data-t="project"></h3>
-          <a href="#security" data-t="security"></a
-          ><a href="#privacy" data-t="privacy"></a
-          ><a href="https://github.com/HaKING06/ritavo">GitHub ↗</a
-          ><a
-            href="https://github.com/HaKING06/ritavo/blob/main/LICENSE"
-            data-t="mit"
-          ></a>
-        </div>
+        <div><h3>Product</h3><a href="/#inside">Features</a><a href="/#demo">Try it</a><a href="/#download">Download</a><a href="/#about">About</a></div><div><h3>Guides</h3><a href="/guides/auto-clicker/">Auto Clicker Guide</a><a href="/guides/mouse-macro-recorder/">Mouse Macro Guide</a><a href="/guides/security-and-verification/">Security &amp; SHA-256</a><a href="/#faq">FAQ</a></div><div><h3>Project</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Releases &amp; SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Version history ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Support &amp; issues ↗</a><a href="/#privacy">Privacy policy</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license ↗</a></div>
       </div>
       <div class="wrap fine">
-        <span>© 2026 Ritavo · HaKING06</span><a href="#top" data-t="top"></a>
+        <span>© 2026–2027 Ritavo · HaKING06</span>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
   </body>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr" data-route-key="mouseMacro" data-home-tr="/tr/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Windows Fare Makro Kaydedici Rehberi — F7 Kayıt, F9 Oynatma, Esc Durdurma | Ritavo</title>
+    <meta name="description" content="Ritavo 1.4.0 ile fare hareketlerini, tıklamaları, sürüklemeleri ve kaydırmayı kaydet ve oynat. F7 kayıt, 0,25–4× oynatma hızı, döngü arası, Esc durdurma ve .ritavo profil rehberi." />
+    <meta name="ritavo-app-version" content="1.4.0" />
+    <meta name="ritavo-site-version" content="1.4.1" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/" />
+    <link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
+    <link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/" />
+    <link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/mouse-macro-recorder/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ritavo" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Windows Fare Makro Kaydedici Rehberi — F7 Kayıt, F9 Oynatma, Esc Durdurma | Ritavo" />
+    <meta property="og:description" content="Ritavo 1.4.0 ile fare hareketlerini, tıklamaları, sürüklemeleri ve kaydırmayı kaydet ve oynat. F7 kayıt, 0,25–4× oynatma hızı, döngü arası, Esc durdurma ve .ritavo profil rehberi." />
+    <meta property="og:url" content="https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/" />
+    <meta property="og:image" content="https://ritavo.haking.tr/og-tr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ritavo 1.4.0 Windows için açık kaynaklı taşınabilir otomatik tıklayıcı ve fare makro kaydedici" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Windows Fare Makro Kaydedici Rehberi — F7 Kayıt, F9 Oynatma, Esc Durdurma | Ritavo" />
+    <meta name="twitter:description" content="Ritavo 1.4.0 ile fare hareketlerini, tıklamaları, sürüklemeleri ve kaydırmayı kaydet ve oynat. F7 kayıt, 0,25–4× oynatma hızı, döngü arası, Esc durdurma ve .ritavo profil rehberi." />
+    <meta name="twitter:image" content="https://ritavo.haking.tr/og-tr.png" />
+    <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=1.4.1" />
+    <script defer src="/app.js?v=1.4.1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ritavo","item":"https://ritavo.haking.tr/tr/"},{"@type":"ListItem","position":2,"name":"Fare Makro Kaydedici Rehberi","item":"https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"F7 ile fare kaydı, F9 ile oynatma ve Esc ile durdurma","description":"Ritavo 1.4.0 ile fare hareketlerini, tıklamaları, sürüklemeleri ve kaydırmayı kaydet ve oynat. F7 kayıt, 0,25–4× oynatma hızı, döngü arası, Esc durdurma ve .ritavo profil rehberi.","inLanguage":"tr","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://ritavo.haking.tr/tr/rehber/fare-makro-kaydedici/","image":"https://ritavo.haking.tr/tr-1.png","author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"about":{"@type":"SoftwareApplication","name":"Ritavo","softwareVersion":"1.4.0","operatingSystem":"Windows 10, Windows 11","url":"https://ritavo.haking.tr/tr/"}}</script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Ana içeriğe geç</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/tr/" class="brand" aria-label="Ritavo ana sayfa"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <nav class="primary-nav" aria-label="Ana gezinme"><a href="/tr/#inside">Özellikler</a><a href="/tr/#guides">Rehberler</a><a href="/tr/#about">Hakkında</a><a href="/tr/#security">Güvenlik</a><a href="/tr/#faq">SSS</a></nav>
+        <div class="tools">
+          <a class="git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
+          <details class="lang-menu" data-menu>
+            <summary aria-label="Dil"><span>Türkçe</span><span class="chev" aria-hidden="true">▾</span></summary>
+            <ul class="menu-panel" aria-label="Dil"><li><a href="/guides/mouse-macro-recorder/" hreflang="en" lang="en" data-lang-choice="en">English</a></li><li><a href="/tr/rehber/fare-makro-kaydedici/" hreflang="tr" lang="tr" data-lang-choice="tr" aria-current="page">Türkçe</a></li></ul>
+          </details>
+          <button type="button" id="theme" aria-label="Temayı değiştir" title="Temayı değiştir">◐</button>
+          <details class="nav-menu" data-menu>
+            <summary aria-label="Menü"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+            <ul class="menu-panel" aria-label="Menü"><li><a href="/tr/#inside">Özellikler</a></li><li><a href="/tr/#guides">Rehberler</a></li><li><a href="/tr/#about">Hakkında</a></li><li><a href="/tr/#security">Güvenlik</a></li><li><a href="/tr/#faq">SSS</a></li></ul>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap guide-shell">
+        <nav class="breadcrumbs" aria-label="Konum">
+          <ol>
+            <li><a href="/tr/">Ritavo</a></li>
+            <li aria-current="page">Fare Makro Kaydedici Rehberi</li>
+          </ol>
+        </nav>
+
+        <header class="guide-hero">
+          <div class="guide-hero-copy">
+            <span class="kicker">REHBER · FARE MAKRO KAYDEDİCİ</span>
+            <h1>F7 ile fare kaydı, F9 ile oynatma ve Esc ile durdurma</h1>
+            <p>Klavye tuşlarını kaydetmeden fare hareketini, tıklamaları, sürüklemeleri ve tekerlek kaydırmalarını yakala; 0,25×–4× hızda oynat ve taşınabilir .ritavo dosyası olarak sakla.</p>
+            <div class="actions">
+              <a class="primary download" data-download-source="guide" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Windows için indir</span></a>
+              <a class="more" href="/tr/">← Ritavo ana sayfasına dön</a>
+            </div>
+            <small class="hero-meta">Windows 10 / 11 · x64 · 473 KB · Taşınabilir EXE · Kurulum gerektirmez</small>
+          </div>
+          <div class="screen compact">
+            <picture><source type="image/webp" srcset="/tr-1.webp?v=1.4.1" /><img src="/tr-1.png?v=1.4.1" width="496" height="666" fetchpriority="high" decoding="async" alt="Ritavo 1.4.0 Makro sekmesi: kayıt süresi, dalga önizlemesi, Kayıt başlat, 1x hız, Tekrar, 500 ms döngü arası ve F9 Oynat" /></picture>
+          </div>
+        </header>
+
+        <article class="guide-body">
+          <section class="guide-section" id="step-1">
+            <h2>1. F7 ile fare hareketlerini kaydetme</h2>
+            <p>Herhangi bir penceredeyken F7 tuşuna bas (veya Makro sekmesinde Kayıt başlat düğmesine tıkla). Fare hareketlerini, tıklamaları, sürüklemeleri ve dikey/yatay kaydırmaları yap; bitirmek için yeniden F7’ye bas (veya Kaydı bitir / Esc kullan).</p>
+            <p>Ritavo yalnızca düşük seviye fare olaylarını dinler (hareketler en az 8 ms aralıkla örneklenir) ve klavyede yazdıklarını asla kaydetmez. İlk fare hareketinden önceki boş bekleme süresi otomatik olarak kırpılır.</p>
+            
+            
+            <ul class="guide-list"><li>Kaydedilenler: imleç hareketi, Sol/Sağ/Orta/X1/X2 tıklama ve sürükleme, dikey ve yatay kaydırma.</li><li>Kaydedilmeyenler: klavye tuşları ve metin girdileri.</li><li>Kayıt sınırı: en fazla 15 dakika (900.000 ms) veya 150.000 fare olayı.</li></ul>
+            
+          </section>
+          <section class="guide-section" id="step-2">
+            <h2>2. F9 ile oynatma ve Esc ile güvenli durdurma</h2>
+            <p>Makro sekmesindeyken F9’a bas (veya Oynat düğmesine tıkla) ve kaydı oynat. Ayarlar sekmesindeyken F9’a basarsan Ritavo en son etkin olan araç sekmesine döner.</p>
+            <p>İstediğin anda Esc tuşuna basarak oynatmayı anında durdurabilirsin. Durdurma sırasında basılı kalmış fare tuşları otomatik olarak serbest bırakılır; böylece sürükleme takılı kalmaz.</p>
+            
+            
+            <ul class="guide-list"><li>Oynatma hızları: 0,25×, 0,5×, 1×, 1,5×, 2×, 3× ve 4×.</li><li>Döngü arası: tekrarlar arasında 0–60.000 ms bekleme (varsayılan 500 ms).</li><li>Tekrar: tek seferlik önizleme için 1, sürekli döngü için 0 seç.</li></ul>
+            
+          </section>
+          <section class="guide-section" id="step-3">
+            <h2>3. Taşınabilir .ritavo profilleri ve ekran düzeni</h2>
+            <p>Normal kapanışta Ritavo tercihlerini ve son kaydını yerel olarak %LOCALAPPDATA%\Ritavo\last.ritavo dosyasına yazar. Birden fazla rutin saklamak veya başka bir bilgisayara aktarmak için Ayarlar sekmesindeki Profil · Kaydet ve Profil · Aç düğmelerini kullan.</p>
+            <p>Dışa aktarılan .ritavo dosyaları yalnızca sayısal ayarları, sabit koordinatları ve fare zamanlamalarını içerir (eski .vellune dosyaları da açılabilir). Yükleme sırasında başlık, değer aralıkları, dosya boyutu (en fazla 12 MB) ve bozuk ek veriler doğrulanır.</p>
+            
+            
+            <ul class="guide-list"><li>Kaydedilen koordinatlar sanal ekrana sabittir; pencereleri ve monitör ölçeğini aynı düzende tut.</li><li>Ritavo hedef tıklama noktasını örtüyorsa oynatmadan önce küçült.</li><li>Yalnızca kendi oluşturduğun veya güvendiğin .ritavo profillerini oynat.</li></ul>
+            <figure class="guide-figure"><div class="screen compact"><picture><source type="image/webp" srcset="/tr-2.webp?v=1.4.1" /><img src="/tr-2.png?v=1.4.1" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Ayarlar sekmesi: Profil Aç, Profil Kaydet ve kısayol ayarları" /></picture></div><figcaption>Ritavo Ayarlar sekmesi: Profil Aç, Profil Kaydet ve kısayol ayarları</figcaption></figure>
+          </section>
+        </article>
+
+        <section class="guide-related">
+          <h2>Diğer Ritavo rehberleri</h2>
+          <div class="guide-grid two-col">
+            <article class="guide-card">
+            <span class="card-tag">OTOMATİK TIKLAYICI</span>
+            <h3><a href="/tr/rehber/otomatik-tiklayici/">Kurulumsuz başlangıç, tıklama aralığı ve 256 sabit nokta</a></h3>
+            <p>Ritavo.exe’yi kurulumsuz çalıştır, Tekrar = 1 ile güvenle dene, 1–60.000 ms aralığını ayarla ve F8 ile çoklu sabit nokta listesi oluştur.</p>
+            <a class="card-more" href="/tr/rehber/otomatik-tiklayici/">Rehberi oku →</a>
+          </article>
+          <article class="guide-card">
+            <span class="card-tag">GÜVENLİK VE DOĞRULAMA</span>
+            <h3><a href="/tr/rehber/guvenlik-ve-dogrulama/">SHA-256 doğrulama, GitHub kanıtı ve SmartScreen açıklaması</a></h3>
+            <p>Ritavo.exe dosyasını PowerShell veya GitHub CLI ile doğrula, imzasız taşınabilir EXE’lerde SmartScreen uyarısının nedenini ve gizlilik ilkelerini incele.</p>
+            <a class="card-more" href="/tr/rehber/guvenlik-ve-dogrulama/">Rehberi oku →</a>
+          </article>
+          </div>
+        </section>
+
+        <section class="end" id="download">
+          <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
+          <h2>Kısayolunu seç.</h2>
+          <a class="primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span>Windows için indir</span> ↓</a>
+          <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum" target="_blank" rel="noopener noreferrer">Sürüm notları ve SHA-256 ↗</a>
+        </section>
+      </div>
+    </main>
+    <footer class="base">
+      <div class="wrap links">
+        <div class="identity">
+          <a href="/tr/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+          <p>Windows için açık kaynaklı fare otomasyonu. Tek taşınabilir dosya, hesap gerekmez.</p>
+          <small>Windows x64 · Uygulama v1.4.0 · Site v1.4.1</small>
+        </div>
+        <div><h3>Ürün</h3><a href="/tr/#inside">Özellikler</a><a href="/tr/#demo">Dene</a><a href="/tr/#download">İndir</a><a href="/tr/#about">Hakkında</a></div><div><h3>Rehberler</h3><a href="/tr/rehber/otomatik-tiklayici/">Otomatik Tıklayıcı</a><a href="/tr/rehber/fare-makro-kaydedici/">Fare Makro Kaydedici</a><a href="/tr/rehber/guvenlik-ve-dogrulama/">Güvenlik ve SHA-256</a><a href="/tr/#faq">SSS</a></div><div><h3>Proje</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Sürümler ve SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm geçmişi ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Destek ve sorun bildir ↗</a><a href="/tr/#privacy">Gizlilik politikası</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT lisansı ↗</a></div>
+      </div>
+      <div class="wrap fine">
+        <span>© 2026–2027 Ritavo · HaKING06</span>
+        <a href="#top">Başa dön ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

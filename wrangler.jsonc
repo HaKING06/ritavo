@@ -5,6 +5,26 @@
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html"]
-  }
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/*",
+      "!/style.css",
+      "!/app.js",
+      "!/icon.svg",
+      "!/robots.txt",
+      "!/sitemap.xml",
+      "!/*.woff2",
+      "!/*.png",
+      "!/*.webp"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ritavo-stats",
+      "database_id": "a19c719b-7dce-4919-81d6-16d0d6d07b98",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

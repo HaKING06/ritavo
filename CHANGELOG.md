@@ -1,3 +1,11 @@
+# 1.4.1 (Website)
+
+Website-only patch release (Windows desktop binary remains **v1.4.0**, SHA-256 unchanged).
+
+- Pre-rendered bilingual English (`/`) and Turkish (`/tr/`) pages plus 6 dedicated bilingual guides (portable auto clicker, mouse macro recorder, and security/SHA-256 verification), all readable with JavaScript disabled.
+- Added automated `/robots.txt`, `/sitemap.xml` with reciprocal `hreflang` (`en`/`tr`/`x-default`), self-referential canonicals, Open Graph previews (`og-en.png`, `og-tr.png`), lossless WebP screenshots, and CSP-nonce-compatible JSON-LD (`WebSite`, `SoftwareApplication`, `BreadcrumbList`, `TechArticle`).
+- Updated Cloudflare Worker with permanent `301` canonical redirects, real `404` HTML responses, optimized asset caching, and an atomic, privacy-preserving Cloudflare D1 live download request counter (`/api/stats`, `/api/download`) showing the owner-reported `692` baseline separately from new download requests.
+
 # 1.4.0
 
 Bilingual project, security and privacy sections, local Manrope fonts and expanded navigation. Release checksum links now open in a separate tab.

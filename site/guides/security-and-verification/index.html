@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-route-key="security" data-home-tr="/tr/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Security, SHA-256 Verification &amp; SmartScreen Policy | Ritavo</title>
+    <meta name="description" content="How to verify Ritavo 1.4.0 with SHA-256 and GitHub build provenance, why unsigned portable Windows EXEs show SmartScreen warnings, and Ritavo’s offline &amp; website privacy policy." />
+    <meta name="ritavo-app-version" content="1.4.0" />
+    <meta name="ritavo-site-version" content="1.4.1" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/rehber/guvenlik-ve-dogrulama/" />
+    <link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ritavo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:title" content="Security, SHA-256 Verification &amp; SmartScreen Policy | Ritavo" />
+    <meta property="og:description" content="How to verify Ritavo 1.4.0 with SHA-256 and GitHub build provenance, why unsigned portable Windows EXEs show SmartScreen warnings, and Ritavo’s offline &amp; website privacy policy." />
+    <meta property="og:url" content="https://ritavo.haking.tr/guides/security-and-verification/" />
+    <meta property="og:image" content="https://ritavo.haking.tr/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ritavo 1.4.0 open-source portable auto clicker and mouse macro recorder for Windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Security, SHA-256 Verification &amp; SmartScreen Policy | Ritavo" />
+    <meta name="twitter:description" content="How to verify Ritavo 1.4.0 with SHA-256 and GitHub build provenance, why unsigned portable Windows EXEs show SmartScreen warnings, and Ritavo’s offline &amp; website privacy policy." />
+    <meta name="twitter:image" content="https://ritavo.haking.tr/og-en.png" />
+    <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=1.4.1" />
+    <script defer src="/app.js?v=1.4.1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ritavo","item":"https://ritavo.haking.tr/"},{"@type":"ListItem","position":2,"name":"Security & Verification","item":"https://ritavo.haking.tr/guides/security-and-verification/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SHA-256 verification, build provenance & honest SmartScreen guidance","description":"How to verify Ritavo 1.4.0 with SHA-256 and GitHub build provenance, why unsigned portable Windows EXEs show SmartScreen warnings, and Ritavo’s offline & website privacy policy.","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://ritavo.haking.tr/guides/security-and-verification/","image":"https://ritavo.haking.tr/en-2.png","author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"about":{"@type":"SoftwareApplication","name":"Ritavo","softwareVersion":"1.4.0","operatingSystem":"Windows 10, Windows 11","url":"https://ritavo.haking.tr/"}}</script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="Ritavo home"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+        <nav class="primary-nav" aria-label="Primary navigation"><a href="/#inside">Features</a><a href="/#guides">Guides</a><a href="/#about">About</a><a href="/#security">Security</a><a href="/#faq">FAQ</a></nav>
+        <div class="tools">
+          <a class="git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
+          <details class="lang-menu" data-menu>
+            <summary aria-label="Language"><span>English</span><span class="chev" aria-hidden="true">▾</span></summary>
+            <ul class="menu-panel" aria-label="Language"><li><a href="/guides/security-and-verification/" hreflang="en" lang="en" data-lang-choice="en" aria-current="page">English</a></li><li><a href="/tr/rehber/guvenlik-ve-dogrulama/" hreflang="tr" lang="tr" data-lang-choice="tr">Türkçe</a></li></ul>
+          </details>
+          <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">◐</button>
+          <details class="nav-menu" data-menu>
+            <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+            <ul class="menu-panel" aria-label="Menu"><li><a href="/#inside">Features</a></li><li><a href="/#guides">Guides</a></li><li><a href="/#about">About</a></li><li><a href="/#security">Security</a></li><li><a href="/#faq">FAQ</a></li></ul>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap guide-shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Ritavo</a></li>
+            <li aria-current="page">Security &amp; Verification</li>
+          </ol>
+        </nav>
+
+        <header class="guide-hero">
+          <div class="guide-hero-copy">
+            <span class="kicker">GUIDE · SECURITY &amp; PRIVACY</span>
+            <h1>SHA-256 verification, build provenance &amp; honest SmartScreen guidance</h1>
+            <p>Ritavo is transparent about how binaries are built, how to verify every download byte-for-byte, and what Windows SmartScreen means for an unsigned open-source EXE.</p>
+            <div class="actions">
+              <a class="primary download" data-download-source="guide" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
+              <a class="more" href="/">← Back to Ritavo home</a>
+            </div>
+            <small class="hero-meta">Windows 10 / 11 · x64 · 473 KB · Portable EXE · No installation</small>
+          </div>
+          <div class="screen compact">
+            <picture><source type="image/webp" srcset="/en-2.webp?v=1.4.1" /><img src="/en-2.png?v=1.4.1" width="496" height="666" fetchpriority="high" decoding="async" alt="Ritavo 1.4.0 Settings screen showing version 1.4.0 and local profile controls" /></picture>
+          </div>
+        </header>
+
+        <article class="guide-body">
+          <section class="guide-section" id="step-1">
+            <h2>1. Verify Ritavo.exe with SHA-256</h2>
+            <p>Every official desktop binary is published on GitHub Releases alongside SHA256SUMS.txt. For Ritavo v1.4.0 (483,840 bytes), the published SHA-256 digest is:</p>
+            <div class="verify">
+            <small>SHA-256 · Ritavo.exe v1.4.0 (473 KB)</small>
+            <code class="hash-code">3350e5c2672f8215c9d3e81a4b6b709d8cb7697660520d37108b71b1fe4cb29b</code>
+            <small class="verify-gap">PowerShell · Windows</small>
+            <code id="cmd-guide-sha">Get-FileHash .\Ritavo.exe -Algorithm SHA256</code>
+            <div class="verify-actions">
+              <button type="button" class="copy-btn" data-copy-target="cmd-guide-sha" data-copy-label="Copy command" data-copied-label="Copied ✓">Copy command</button>
+              <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
+              <a href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt ↗</a>
+            </div>
+          </div>
+            
+            <ul class="guide-list"><li>Open PowerShell in the folder containing Ritavo.exe and run the Get-FileHash command below.</li><li>Compare the entire 64-character hex digest with the value on GitHub Releases.</li><li>If even one character differs, delete the file immediately and do not run it.</li></ul>
+            
+          </section>
+          <section class="guide-section" id="step-2">
+            <h2>2. Verify GitHub Actions build provenance</h2>
+            <p>Version tags trigger .github/workflows/release.yml on GitHub-hosted Windows runners. The workflow builds the test binary, executes self-tests, compiles the release executable, checks that the embedded version matches the git tag, and creates a signed GitHub artifact attestation.</p>
+            <p>If you have GitHub CLI (gh) installed, you can cryptographically confirm that your local Ritavo.exe was produced by the repository’s official release workflow:</p>
+            
+            <div class="verify">
+            <small>GitHub CLI · Build provenance</small>
+            <code id="cmd-guide-gh">gh attestation verify Ritavo.exe --repo HaKING06/ritavo --signer-workflow HaKING06/ritavo/.github/workflows/release.yml</code>
+            <div class="verify-actions">
+              <button type="button" class="copy-btn" data-copy-target="cmd-guide-gh" data-copy-label="Copy command" data-copied-label="Copied ✓">Copy command</button>
+              <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
+            </div>
+          </div>
+            <ul class="guide-list"><li>Release workflow: .github/workflows/release.yml in HaKING06/ritavo.</li><li>You can also audit main.cpp and compile your own binary locally using Visual Studio 2022 and build.cmd.</li></ul>
+            
+          </section>
+          <section class="guide-section" id="step-3">
+            <h2>3. SmartScreen &amp; Windows Authenticode status</h2>
+            <p>Ritavo.exe is NOT signed with a Windows Authenticode code-signing certificate. Because of that, Windows Defender SmartScreen may display an “Unknown publisher” prompt on first launch.</p>
+            <p>We never recommend turning off SmartScreen, disabling Microsoft Defender, or importing third-party root certificates. Instead, inspect the open-source code, verify the SHA-256 checksum and GitHub provenance attestation, or build the executable yourself from source.</p>
+            
+            
+            <ul class="guide-list"><li>Portable EXE status: unsigned (no Windows Authenticode certificate).</li><li>Microsoft Store status: Ritavo is distributed via GitHub Releases; no public Store download button is enabled unless a listing is publicly live and downloadable.</li><li>Desktop privilege boundary: Ritavo runs as a normal user process and cannot control elevated Administrator windows.</li></ul>
+            
+          </section>
+          <section class="guide-section" id="step-4">
+            <h2>4. Local app storage &amp; website privacy</h2>
+            <p>The Windows app makes zero network requests. Preferences and your last recording are saved only on your PC in %LOCALAPPDATA%\Ritavo, and keyboard input is never recorded.</p>
+            <p>On ritavo.haking.tr, your language and light/dark theme choices remain in your browser’s localStorage. Cloudflare handles hosting, security, and aggregate traffic analytics. The download counter stores only the aggregate count, short-lived random event IDs (pruned after 24 hours) for atomic retry deduplication, and rotating 10-minute hashed rate-limit buckets—never raw IP addresses, browser fingerprints, or persistent visitor IDs.</p>
+            
+            
+            <ul class="guide-list"><li>Download buttons link directly to GitHub Releases and still work with JavaScript disabled.</li><li>Counter baseline 692 reflects the owner’s pre-tracking baseline and is never combined with click requests into an inflated user total.</li></ul>
+            
+          </section>
+        </article>
+
+        <section class="guide-related">
+          <h2>More Ritavo guides</h2>
+          <div class="guide-grid two-col">
+            <article class="guide-card">
+            <span class="card-tag">AUTO CLICKER</span>
+            <h3><a href="/guides/auto-clicker/">Portable setup, click intervals &amp; 256 fixed points</a></h3>
+            <p>Run Ritavo.exe without installation, test safely with Repeat = 1, configure 1–60,000 ms intervals, and capture multi-point sequences with F8.</p>
+            <a class="card-more" href="/guides/auto-clicker/">Read guide →</a>
+          </article>
+          <article class="guide-card">
+            <span class="card-tag">MACRO RECORDER</span>
+            <h3><a href="/guides/mouse-macro-recorder/">Record with F7, replay with F9, stop with Esc</a></h3>
+            <p>Capture mouse movement, drags, and scrolls without recording keystrokes, adjust 0.25–4× speed and loop delay, and save portable .ritavo profiles.</p>
+            <a class="card-more" href="/guides/mouse-macro-recorder/">Read guide →</a>
+          </article>
+          </div>
+        </section>
+
+        <section class="end" id="download">
+          <img src="/icon.svg" width="78" height="78" loading="lazy" decoding="async" alt="" />
+          <h2>Take the shortcut.</h2>
+          <a class="primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span>Download for Windows</span> ↓</a>
+          <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
+        </section>
+      </div>
+    </main>
+    <footer class="base">
+      <div class="wrap links">
+        <div class="identity">
+          <a href="/" class="brand"><img src="/icon.svg" width="36" height="36" alt="" />Ritavo</a>
+          <p>Open-source mouse automation for Windows. One portable download, no account required.</p>
+          <small>Windows x64 · App v1.4.0 · Site v1.4.1</small>
+        </div>
+        <div><h3>Product</h3><a href="/#inside">Features</a><a href="/#demo">Try it</a><a href="/#download">Download</a><a href="/#about">About</a></div><div><h3>Guides</h3><a href="/guides/auto-clicker/">Auto Clicker Guide</a><a href="/guides/mouse-macro-recorder/">Mouse Macro Guide</a><a href="/guides/security-and-verification/">Security &amp; SHA-256</a><a href="/#faq">FAQ</a></div><div><h3>Project</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Releases &amp; SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Version history ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Support &amp; issues ↗</a><a href="/#privacy">Privacy policy</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license ↗</a></div>
+      </div>
+      <div class="wrap fine">
+        <span>© 2026–2027 Ritavo · HaKING06</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
