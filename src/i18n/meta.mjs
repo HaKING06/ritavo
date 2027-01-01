@@ -10,7 +10,7 @@ export const SITE = {
   changelogUrl: "https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md",
   cloudflarePrivacyUrl: "https://www.cloudflare.com/privacypolicy/",
   appVersion: "1.4.0",
-  siteVersion: "1.5.0",
+  siteVersion: "1.6.0",
   releaseDate: "2026-12-31",
   siteLastMod: "2027-01-01",
   downloadUrl: "https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe",

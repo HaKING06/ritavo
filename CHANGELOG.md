@@ -1,3 +1,12 @@
+# 1.6.0 (Website)
+
+Comprehensive UI/UX, 3D tactile hero, motion design, and copy-simplification update (Windows desktop binary remains **v1.4.0**, SHA-256 unchanged; Cloudflare D1 counter data untouched).
+
+- Replaced the hero screenshot with an interactive 3D mechanical 4-key shortcut deck (`ESC`, `F7`, `F8`, `F9`) featuring gentle levitation, pointer-reactive perspective and specular highlights, mechanical press physics, concentric Ritavo ripple reactions, an autonomous visual demo, live hardware readout strip, and a thumb-friendly mobile 2×2 touch pad. Real Light/Dark app screenshots now anchor the scroll-scrubbed Features showcase below.
+- Added a locally hosted motion stack (**GSAP + ScrollTrigger** in `site/vendor/`, **View Transitions API** radial theme switch, **CSS 3D Transforms**, **Web Animations API** smooth FAQ accordions, sliding active nav indicator, animated inline SVG Ritavo rings, metallic CTA sheen, and rolling counter digits) governed by viewport, tab-visibility, low-power device, and `prefers-reduced-motion` guards.
+- Simplified the homepage counter UI to a clean single metric (`703 etkileşim` / `703 interactions` + SVG icon), removing explanatory formula copy, info button, and tooltip from the user interface while keeping the live D1 backend and maintainer documentation intact.
+- Streamlined Turkish and English homepage copy for natural scannability and added locally hosted **JetBrains Mono** (SIL OFL 1.1, with full Turkish `latin-ext` glyph support) alongside local **Manrope** Variable.
+
 # 1.5.0 (Website)
 
 Website redesign and counter upgrade (Windows desktop binary remains **v1.4.0**, SHA-256 unchanged).

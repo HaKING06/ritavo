@@ -7,9 +7,9 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/" />
     <image:image><image:loc>https://ritavo.haking.tr/og-en.png</image:loc><image:title>Ritavo 1.4.0 free open-source Windows auto clicker and mouse macro recorder</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/en-0.png</image:loc><image:title>Ritavo Clicker screen showing 100 ms click interval, Left button, Single click, Repeat, and Add point controls</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/en-1.png</image:loc><image:title>Ritavo Macro screen showing recording duration, waveform timeline, Record button, 1x speed, and 500 ms loop delay</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/en-2.png</image:loc><image:title>Ritavo Settings screen showing English/Turkish language, Dark/Light appearance, F9 start/stop shortcut, start delay, time limit, and Profile Open/Save</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-0.png</image:loc><image:title>Ritavo Clicker interface showing 100 ms interval, Left single click, Repeat, and Add point</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-1.png</image:loc><image:title>Ritavo Macro interface showing recording timer, waveform, Record button, and 1x playback speed</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/en-2.png</image:loc><image:title>Ritavo Settings interface showing English/Turkish language, Dark/Light appearance, F9 shortcut, and Profile Open/Save</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/tr/</loc>
@@ -18,9 +18,9 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://ritavo.haking.tr/tr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritavo.haking.tr/" />
     <image:image><image:loc>https://ritavo.haking.tr/og-tr.png</image:loc><image:title>Ritavo 1.4.0 Windows için ücretsiz açık kaynaklı otomatik tıklayıcı ve fare makro kaydedici</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/tr-0.png</image:loc><image:title>Ritavo Tıklayıcı ekranı: 100 ms tıklama aralığı, Sol tuş, Tek tıklama, Tekrar ve Nokta ekle kontrolleri</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/tr-1.png</image:loc><image:title>Ritavo Makro ekranı: kayıt süresi, dalga zaman çizelgesi, Kayıt başlat düğmesi, 1x hız ve 500 ms döngü arası</image:title></image:image>
-    <image:image><image:loc>https://ritavo.haking.tr/tr-2.png</image:loc><image:title>Ritavo Ayarlar ekranı: Türkçe/İngilizce dil, Koyu/Açık görünüm, F9 başlat/durdur kısayolu, gecikme, süre sınırı ve Profil Aç/Kaydet</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-0.png</image:loc><image:title>Ritavo Tıklayıcı arayüzü: 100 ms aralık, Sol tek tıklama, Tekrar ve Nokta ekle</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-1.png</image:loc><image:title>Ritavo Makro arayüzü: kayıt süresi, dalga çizelgesi, Kayıt başlat ve 1x oynatma hızı</image:title></image:image>
+    <image:image><image:loc>https://ritavo.haking.tr/tr-2.png</image:loc><image:title>Ritavo Ayarlar arayüzü: Türkçe/İngilizce dil, Koyu/Açık görünüm, F9 kısayolu ve Profil Aç/Kaydet</image:title></image:image>
   </url>
   <url>
     <loc>https://ritavo.haking.tr/guides/auto-clicker/</loc>

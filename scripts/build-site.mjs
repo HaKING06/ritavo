@@ -45,9 +45,8 @@ function resolveExternal(key) {
   return map[key] || SITE.repoUrl;
 }
 
-// Adaptive real app screenshot: defaults to Light-mode native capture in HTML
-// (light theme is default before JS/dark toggle), and app.js seamlessly swaps
-// data-shot-base between `${base}-light` and `${base}` whenever Dark theme is active.
+// Adaptive real app screenshot: defaults to Light capture in pre-rendered HTML
+// and swaps seamlessly between `${base}-light` and `${base}` when Dark theme is active.
 function renderAppPicture(imgBase, alt, { eager = false, idPrefix = "", defaultDark = false } = {}) {
   const initialBase = defaultDark ? imgBase : `${imgBase}-light`;
   const picId = idPrefix ? ` id="${idPrefix}-picture"` : "";
@@ -59,33 +58,59 @@ function renderAppPicture(imgBase, alt, { eager = false, idPrefix = "", defaultD
   return `<picture${picId} data-theme-picture data-shot-base="${esc(imgBase)}" data-asset-ver="${ASSET_VER}"><source${srcId} type="image/webp" srcset="/${esc(initialBase)}.webp?v=${ASSET_VER}" /><img${imgId} src="/${esc(initialBase)}.png?v=${ASSET_VER}" width="496" height="666"${loadAttr} alt="${esc(alt)}" /></picture>`;
 }
 
+// Inline Ritavo ripple emblem (exact geometry from site/icon.svg) enabling smooth ring micro-animations.
+function renderBrandMark(size = 30, cls = "brand-svg") {
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="b-frame" x=".5" y=".5" width="99" height="99" rx="25.5" />
+          <circle class="b-core" cx="50" cy="50" r="7.6" />
+          <g class="b-ring b-r1" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M62.123 40.183A15.6 15.6 0 0 1 62.123 59.817" />
+            <path d="M54.038 65.068A15.6 15.6 0 0 1 45.962 65.068" />
+            <path d="M37.877 59.817A15.6 15.6 0 0 1 37.877 40.183" />
+            <path d="M45.962 34.932A15.6 15.6 0 0 1 54.038 34.932" />
+          </g>
+          <g class="b-ring b-r2" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M69.273 34.393A24.8 24.8 0 0 1 69.273 65.607" />
+            <path d="M59.690 72.829A24.8 24.8 0 0 1 40.310 72.829" />
+            <path d="M30.727 65.607A24.8 24.8 0 0 1 30.727 34.393" />
+            <path d="M40.310 27.171A24.8 24.8 0 0 1 59.690 27.171" />
+          </g>
+          <g class="b-ring b-r3" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M76.423 28.603A34 34 0 0 1 76.423 71.397" />
+            <path d="M66.484 79.737A34 34 0 0 1 33.516 79.737" />
+            <path d="M23.577 71.397A34 34 0 0 1 23.577 28.603" />
+            <path d="M33.516 20.263A34 34 0 0 1 66.484 20.263" />
+          </g>
+        </svg>`;
+}
+
 function renderWinIcon() {
-  return `<svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg>`;
+  return `<svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg>`;
 }
 
 function renderGitHubIcon() {
-  return `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg>`;
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg>`;
 }
 
-function renderActivityIcon() {
-  return `<svg class="counter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21" /></svg>`;
+function renderCounterIcon() {
+  return `<svg class="counter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" /><path d="M16.2 7.8a6 6 0 0 1 0 8.4" /><path d="M7.8 16.2a6 6 0 0 1 0-8.4" /><path d="M19.4 4.6a10.5 10.5 0 0 1 0 14.8" /><path d="M4.6 19.4a10.5 10.5 0 0 1 0-14.8" /></svg>`;
 }
 
 function renderRippleMotif(cls = "ripple-rings") {
   return `<svg class="${cls}" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.3">
                 <path d="M236 135A72 72 0 0 1 236 225" />
                 <path d="M198 250A72 72 0 0 1 162 250" />
                 <path d="M124 225A72 72 0 0 1 124 135" />
                 <path d="M162 110A72 72 0 0 1 198 110" />
               </g>
-              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.2">
+              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.15">
                 <path d="M268 109A114 114 0 0 1 268 251" />
                 <path d="M224 285A114 114 0 0 1 136 285" />
                 <path d="M92 251A114 114 0 0 1 92 109" />
                 <path d="M136 75A114 114 0 0 1 224 75" />
               </g>
-              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.05">
+              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.0">
                 <path d="M300 83A156 156 0 0 1 300 277" />
                 <path d="M255 317A156 156 0 0 1 105 317" />
                 <path d="M60 277A156 156 0 0 1 60 83" />
@@ -109,10 +134,12 @@ function renderHreflangTags(routeKey) {
 function renderFontPreloads(langCode) {
   const list = [
     `    <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />`,
+    `    <link rel="preload" href="/jetbrains-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin />`,
   ];
   if (langCode !== "en") {
     list.push(
-      `    <link rel="preload" href="/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />`
+      `    <link rel="preload" href="/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />`,
+      `    <link rel="preload" href="/jetbrains-mono-latin-ext-500.woff2" as="font" type="font/woff2" crossorigin />`
     );
   }
   return list.join("\n");
@@ -123,15 +150,16 @@ function renderHeader(loc, routeKey) {
   const isHome = routeKey === "home";
   const prefix = isHome ? "" : homeHref;
   const navLinks = [
-    { href: `${prefix}#workflow`, label: loc.nav.workflow },
-    { href: `${prefix}#guides`, label: loc.nav.guides },
-    { href: `${prefix}#about`, label: loc.nav.about },
-    { href: `${prefix}#security`, label: loc.nav.security },
-    { href: `${prefix}#faq`, label: loc.nav.faq },
+    { href: `${prefix}#workflow`, section: "workflow", label: loc.nav.workflow },
+    { href: `${prefix}#guides`, section: "guides", label: loc.nav.guides },
+    { href: `${prefix}#security`, section: "security", label: loc.nav.security },
+    { href: `${prefix}#faq`, section: "faq", label: loc.nav.faq },
   ];
 
   const desktopNav = navLinks
-    .map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`)
+    .map(
+      (n) => `<a href="${esc(n.href)}" data-nav-section="${esc(n.section)}">${esc(n.label)}</a>`
+    )
     .join("");
   const mobileNavItems = navLinks
     .map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`)
@@ -146,8 +174,11 @@ function renderHeader(loc, routeKey) {
   return `<a class="skip-link" href="#main">${esc(loc.skipToContent)}</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a href="${esc(homeHref)}" class="brand" aria-label="${esc(loc.homeLinkLabel)}"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
-        <nav class="primary-nav" aria-label="${esc(loc.primaryNavLabel)}">${desktopNav}</nav>
+        <a href="${esc(homeHref)}" class="brand" aria-label="${esc(loc.homeLinkLabel)}">${renderBrandMark(30, "brand-svg")}<span>Ritavo</span></a>
+        <nav class="primary-nav" aria-label="${esc(loc.primaryNavLabel)}" data-primary-nav>
+          ${desktopNav}
+          <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
+        </nav>
         <div class="tools">
           <a class="tool-link git" href="${esc(SITE.repoUrl)}" aria-label="GitHub" rel="noopener">${renderGitHubIcon()}<span>GitHub</span></a>
           <details class="menu-dd lang-menu" data-menu>
@@ -186,7 +217,7 @@ function renderFooter(loc) {
   return `<footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-identity">
-          <a href="${esc(homeHref)}" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
+          <a href="${esc(homeHref)}" class="brand">${renderBrandMark(30, "brand-svg")}<span>Ritavo</span></a>
           <p>${esc(loc.footer.tag)}</p>
           <small class="footer-meta">${esc(loc.footer.meta)}</small>
         </div>
@@ -199,29 +230,142 @@ function renderFooter(loc) {
     </footer>`;
 }
 
-// Single-number 703 counter directly beneath primary Download CTA.
-// Tooltip opens via hover/focus, tap/click, and keyboard (Enter/Space/Esc) on a 44x44 target.
+// Minimalist v1.6.0 counter: crisp icon + single tabular number + unit only.
+// No formula prose, no info button, no tooltip.
 function renderCounter(loc) {
   const c = loc.counter;
   return `<div
-            class="counter-wrap"
+            class="counter-inline"
             data-counter-root
             data-reference-base="${SITE.referenceBase}"
             data-unit="${esc(c.unit)}"
           >
-            <div class="counter-pill">
-              ${renderActivityIcon()}
-              <span class="counter-value" aria-live="polite" aria-atomic="true">
-                <span class="sr-only">${esc(c.ariaPrefix)} </span>
-                <span class="counter-num" data-counter-total>${SITE.referenceBase}</span>
-                <span class="counter-unit">${esc(c.unit)}</span>
-              </span>
-              <details class="counter-info" data-menu data-hover-tip>
-                <summary class="counter-info-btn" aria-label="${esc(c.infoLabel)}" title="${esc(c.infoLabel)}"><span class="info-glyph" aria-hidden="true">i</span></summary>
-                <div class="counter-tooltip" role="tooltip">
-                  <p>${esc(c.tooltip)}</p>
+            ${renderCounterIcon()}
+            <span class="counter-readout" aria-live="polite" aria-atomic="true">
+              <span class="counter-num-wrap"><span class="counter-num" data-counter-total>${SITE.referenceBase}</span></span>
+              <span class="counter-unit">${esc(c.unit)}</span>
+            </span>
+          </div>`;
+}
+
+// Hero 3D mechanical 4-key deck (ESC, F7, F8, F9) — purely visual in-page interactive demo.
+function renderHeroDeck(loc) {
+  const h = loc.home;
+  const k = h.deckKeys;
+  const s = h.deckStates;
+
+  return `<div class="deck-stage"
+            data-hero-deck
+            role="region"
+            aria-label="${esc(h.deckLabel)}"
+            data-state-idle="${esc(s.idle)}"
+            data-state-f7="${esc(s.f7)}"
+            data-state-f8="${esc(s.f8)}"
+            data-state-f9="${esc(s.f9)}"
+            data-state-esc="${esc(s.esc)}"
+          >
+            <div class="deck-backdrop" aria-hidden="true">
+              <div class="deck-halo"></div>
+              ${renderRippleMotif("deck-rings")}
+              <svg class="deck-burst-svg" viewBox="0 0 360 360" fill="none" data-deck-burst>
+                <circle class="burst-ring br-1" cx="180" cy="180" r="56" />
+                <circle class="burst-ring br-2" cx="180" cy="180" r="98" />
+                <circle class="burst-ring br-3" cx="180" cy="180" r="142" />
+                <g class="burst-crosshair">
+                  <line x1="180" y1="156" x2="180" y2="170" />
+                  <line x1="180" y1="190" x2="180" y2="204" />
+                  <line x1="156" y1="180" x2="170" y2="180" />
+                  <line x1="190" y1="180" x2="204" y2="180" />
+                  <circle cx="180" cy="180" r="16" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="deck-perspective">
+              <div class="deck-rig" data-deck-rig>
+                <div class="deck-plate" aria-hidden="true"></div>
+                <div class="deck-hub" aria-hidden="true">
+                  ${renderBrandMark(34, "hub-svg")}
                 </div>
-              </details>
+
+                <div class="deck-cluster">
+                  <button type="button" class="deck-key key-esc" data-deck-key="esc" aria-pressed="false">
+                    <span class="key-body">
+                      <span class="key-shadow" aria-hidden="true"></span>
+                      <span class="key-skirt" aria-hidden="true"></span>
+                      <span class="key-cap">
+                        <span class="key-glint" aria-hidden="true"></span>
+                        <span class="key-top">
+                          <span class="key-code">${esc(k.esc.code)}</span>
+                          <span class="key-glyph" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6" /></svg>
+                          </span>
+                        </span>
+                        <span class="key-label">${esc(k.esc.label)}</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="deck-key key-f7" data-deck-key="f7" aria-pressed="false">
+                    <span class="key-body">
+                      <span class="key-shadow" aria-hidden="true"></span>
+                      <span class="key-skirt" aria-hidden="true"></span>
+                      <span class="key-cap">
+                        <span class="key-glint" aria-hidden="true"></span>
+                        <span class="key-top">
+                          <span class="key-code">${esc(k.f7.code)}</span>
+                          <span class="key-led" aria-hidden="true"></span>
+                        </span>
+                        <span class="key-label">${esc(k.f7.label)}</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="deck-key key-f8" data-deck-key="f8" aria-pressed="false">
+                    <span class="key-body">
+                      <span class="key-shadow" aria-hidden="true"></span>
+                      <span class="key-skirt" aria-hidden="true"></span>
+                      <span class="key-cap">
+                        <span class="key-glint" aria-hidden="true"></span>
+                        <span class="key-top">
+                          <span class="key-code">${esc(k.f8.code)}</span>
+                          <span class="key-glyph" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="4.2" /><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2" /></svg>
+                          </span>
+                        </span>
+                        <span class="key-label">${esc(k.f8.label)}</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="deck-key key-f9 is-featured" data-deck-key="f9" aria-pressed="false">
+                    <span class="key-body">
+                      <span class="key-shadow" aria-hidden="true"></span>
+                      <span class="key-skirt" aria-hidden="true"></span>
+                      <span class="key-cap">
+                        <span class="key-glint" aria-hidden="true"></span>
+                        <span class="key-top">
+                          <span class="key-code">${esc(k.f9.code)}</span>
+                          <span class="key-glyph" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.6 3.2L13 8l-8.4 4.8V3.2z" /></svg>
+                          </span>
+                        </span>
+                        <span class="key-label">${esc(k.f9.label)}</span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-hud" data-deck-hud>
+              <span class="hud-dot" aria-hidden="true"></span>
+              <span class="hud-status" data-deck-status aria-live="polite">${esc(s.idle)}</span>
+              <svg class="hud-wave" viewBox="0 0 72 18" fill="none" aria-hidden="true">
+                <path class="hud-wave-base" d="M2 9h68" stroke="currentColor" stroke-width="1" opacity="0.2" />
+                <path class="hud-wave-line" data-deck-wave d="M2 9 Q10 9 16 9 T32 9 T48 9 T64 9 L70 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="hud-metric" data-deck-metric>100 ms</span>
             </div>
           </div>`;
 }
@@ -267,8 +411,8 @@ ${keywordsMeta}
     <meta name="ritavo-site-version" content="${esc(SITE.siteVersion)}" />
 ${robotsMeta}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 ${canonicalTag}
 ${hreflangs}
@@ -289,6 +433,8 @@ ${ogAlternate}
     <meta name="twitter:image" content="${esc(ogImageUrl)}" />
 ${renderFontPreloads(loc.code)}
     <link rel="stylesheet" href="/style.css?v=${ASSET_VER}" />
+    <script defer src="/vendor/gsap.min.js?v=${ASSET_VER}"></script>
+    <script defer src="/vendor/ScrollTrigger.min.js?v=${ASSET_VER}"></script>
     <script defer src="/app.js?v=${ASSET_VER}"></script>
 ${ldBlocks}
   </head>`;
@@ -297,6 +443,8 @@ ${ldBlocks}
 function buildHomePage(loc) {
   const h = loc.home;
   const canonical = absUrl(ROUTES.home[loc.code]);
+  const primaryShot = h.chapters[0].imgBase;
+
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -341,7 +489,7 @@ function buildHomePage(loc) {
     releaseNotes: SITE.releaseTagUrl,
     license: SITE.licenseUrl,
     isAccessibleForFree: true,
-    image: absUrl(`/${h.heroImgBase}.png`),
+    image: absUrl(`/${primaryShot}.png`),
     screenshot: h.chapters.map((ch) => absUrl(`/${ch.imgBase}.png`)),
     featureList: h.softwareFeatures,
     author: {
@@ -367,12 +515,6 @@ function buildHomePage(loc) {
       },
     })),
   };
-
-  const heroPillsHtml = h.heroPills
-    .map(
-      (p) => `<div class="kbd-chip"><kbd>${esc(p.key)}</kbd><span>${esc(p.label)}</span></div>`
-    )
-    .join("");
 
   const ledgerHtml = h.ledger
     .map(
@@ -413,15 +555,9 @@ function buildHomePage(loc) {
     )
     .join("\n          ");
 
-  const specsTableHtml = h.specsTable
-    .map(
-      (row) => `<div class="spec-row"><dt>${esc(row.k)}</dt><dd>${esc(row.v)}</dd></div>`
-    )
-    .join("");
-
   const faqHtml = h.qa
     .map(
-      (item) => `<details class="faq-item"><summary><span>${esc(item.q)}</span><span class="faq-plus" aria-hidden="true"></span></summary><p>${esc(item.a)}</p></details>`
+      (item) => `<details class="faq-item" data-faq><summary><span>${esc(item.q)}</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-body"><p>${esc(item.a)}</p></div></details>`
     )
     .join("\n          ");
 
@@ -441,37 +577,27 @@ function buildHomePage(loc) {
       <section class="hero-band">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <a class="release-pill" href="${esc(SITE.releaseTagUrl)}" target="_blank" rel="noopener noreferrer"><span class="pill-dot" aria-hidden="true"></span><span>${esc(loc.common.eyebrow)}</span><span aria-hidden="true">↗</span></a>
-            <h1><span>${esc(h.h1Main)}</span><br /><em>${esc(h.h1Sub)}</em></h1>
+            <h1 class="hero-title"><span class="h1-line"><span class="h1-inner">${esc(h.h1Main)}</span></span><span class="h1-line"><em class="h1-inner">${esc(h.h1Sub)}</em></span></h1>
             <p class="hero-lead">${esc(h.lead)}</p>
             <div class="hero-actions">
-              <a class="btn-primary download" data-download-source="hero" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
-              <a class="btn-ghost" href="#demo"><span>${esc(loc.common.tryDemo)}</span><span aria-hidden="true">↓</span></a>
+              <a class="btn-primary download" data-download-source="hero" href="${esc(SITE.downloadUrl)}"><span class="btn-sheen" aria-hidden="true"></span>${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-ghost" href="#workflow"><span>${esc(loc.common.howItWorks)}</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
             </div>
             ${renderCounter(loc)}
             <p class="hero-meta">${esc(loc.common.metaLine)}</p>
           </div>
 
-          <div class="hero-stage" aria-label="${esc(h.heroStageLabel)}">
-            <div class="stage-ambient" aria-hidden="true"></div>
-            ${renderRippleMotif("hero-rings")}
-            <div class="app-chassis">
-              ${renderAppPicture(h.heroImgBase, h.heroImgAlt, { eager: true, idPrefix: "hero-shot" })}
-            </div>
-            <div class="hero-kbd-strip" aria-hidden="true">
-              ${heroPillsHtml}
-            </div>
-          </div>
+          ${renderHeroDeck(loc)}
         </div>
       </section>
 
-      <section class="ledger-band" aria-label="${esc(loc.specsLabel)}">
+      <section class="ledger-band" aria-label="${esc(loc.specsLabel)}" data-anim-ledger>
         <div class="wrap ledger-grid">
           ${ledgerHtml}
         </div>
       </section>
 
-      <section id="workflow" class="workflow-band">
+      <section id="workflow" class="workflow-band" data-nav-target="workflow">
         <span id="inside" class="anchor-alias" aria-hidden="true"></span>
         <div class="wrap">
           <div class="section-head">
@@ -497,11 +623,10 @@ function buildHomePage(loc) {
                 <div class="stage-tabs" role="group" aria-label="${esc(h.workflowLabel)}">
                   ${stepTabsHtml}
                 </div>
-                <span class="stage-badge">${esc(h.sandbox.badge)}</span>
               </div>
 
               <div class="stage-split">
-                <div class="stage-screen">
+                <div class="stage-screen" data-product-frame>
                   ${renderAppPicture(h.chapters[0].imgBase, h.chapters[0].imgAlt, { eager: false, idPrefix: "stage-shot" })}
                 </div>
 
@@ -514,10 +639,8 @@ function buildHomePage(loc) {
                         </pattern>
                       </defs>
                       <rect width="320" height="210" fill="url(#sb-grid)" />
-                      <!-- Recorded path polyline -->
                       <path class="sb-path-bg" d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.24" />
                       <path class="sb-path-active" data-sb-path d="M46 156 C92 146, 108 66, 162 72 C214 78, 224 148, 272 108" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                      <!-- Three fixed click targets -->
                       <g class="sb-target" data-sb-pt="0" transform="translate(46,156)">
                         <circle class="sb-ring" r="14" stroke="currentColor" stroke-width="1.3" />
                         <circle class="sb-dot" r="4" fill="currentColor" />
@@ -533,7 +656,6 @@ function buildHomePage(loc) {
                         <circle class="sb-dot" r="4" fill="currentColor" />
                         <text x="-28" y="-10" class="sb-lbl">P3</text>
                       </g>
-                      <!-- Contained geometric ripple marker (distinct from OS cursor) -->
                       <g class="sb-marker" data-sb-marker transform="translate(46,156)">
                         <circle class="sb-pulse" r="16" stroke="currentColor" stroke-width="1.4" />
                         <circle r="6" stroke="currentColor" stroke-width="1.8" fill="var(--bg)" />
@@ -563,47 +685,33 @@ function buildHomePage(loc) {
         </div>
       </section>
 
-      <section id="guides" class="guides-band">
+      <section id="guides" class="guides-band" data-nav-target="guides">
         <div class="wrap">
           <div class="section-head">
             <span class="kicker">${esc(h.guidesLabel)}</span>
             <h2>${esc(h.guidesHeading)}</h2>
-            <p>${esc(h.guidesIntro)}</p>
           </div>
-          <div class="guide-ledger">
+          <div class="guide-ledger" data-anim-guides>
             ${guideRowsHtml}
           </div>
         </div>
       </section>
 
-      <section id="about" class="about-band">
-        <div class="wrap about-grid">
-          <div class="about-prose">
-            <span class="kicker">${esc(h.aboutLabel)}</span>
-            <h2>${esc(h.aboutHeading)}</h2>
-            <p>${esc(h.aboutBody)}</p>
-            <p>${esc(h.aboutMore)}</p>
-            <div class="link-row">
-              <a href="${esc(SITE.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.source)}</a>
-              <a href="${esc(SITE.changelogUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.changelog)}</a>
-              <a href="${esc(SITE.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.license)}</a>
-              <a href="${esc(SITE.issuesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.issues)}</a>
-            </div>
-          </div>
-          <dl class="spec-sheet">
-            ${specsTableHtml}
-          </dl>
-        </div>
-      </section>
-
-      <section id="security" class="security-band">
+      <section id="security" class="vault-band" data-nav-target="security">
+        <span id="about" class="anchor-alias" aria-hidden="true"></span>
         <div class="wrap">
-          <div class="vault">
+          <div class="vault" data-anim-vault>
             <div class="vault-intro">
-              <span class="kicker">${esc(h.securityLabel)}</span>
-              <h2>${esc(h.securityHeading)}</h2>
-              <p>${esc(h.securityAdvice)}</p>
-              <a class="vault-guide-link" href="${esc(ROUTES.security[loc.code])}">${esc(loc.common.readGuide)} →</a>
+              <span class="kicker">${esc(h.aboutLabel)}</span>
+              <h2>${esc(h.aboutHeading)}</h2>
+              <p>${esc(h.aboutBody)}</p>
+              <div class="link-row">
+                <a href="${esc(SITE.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.source)}</a>
+                <a href="${esc(SITE.changelogUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.changelog)}</a>
+                <a href="${esc(SITE.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.license)}</a>
+                <a href="${esc(SITE.issuesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.aboutLinks.issues)}</a>
+              </div>
+              <a class="vault-guide-link" href="${esc(ROUTES.security[loc.code])}">${esc(h.aboutLinks.guide)}</a>
             </div>
 
             <div class="vault-content">
@@ -626,8 +734,7 @@ function buildHomePage(loc) {
 
               <div class="vault-block" id="privacy">
                 <h3>${esc(h.privacyHeading)}</h3>
-                <p>${esc(h.privacyApp)}</p>
-                <p>${esc(h.privacySite)}</p>
+                <p>${esc(h.privacyBody)}</p>
                 <a class="vault-link" href="${esc(SITE.cloudflarePrivacyUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.cfLink)}</a>
               </div>
             </div>
@@ -635,7 +742,7 @@ function buildHomePage(loc) {
         </div>
       </section>
 
-      <section id="faq" class="faq-band">
+      <section id="faq" class="faq-band" data-nav-target="faq">
         <div class="wrap faq-grid">
           <div class="faq-head">
             <span class="kicker">${esc(h.faqLabel)}</span>
@@ -649,13 +756,13 @@ function buildHomePage(loc) {
 
       <section id="download" class="cta-band">
         <div class="wrap">
-          <div class="cta-monument">
+          <div class="cta-monument" data-anim-cta>
             ${renderRippleMotif("cta-rings")}
-            <img class="cta-logo" src="/icon.svg" width="68" height="68" loading="lazy" decoding="async" alt="" />
+            <div class="cta-logo">${renderBrandMark(58, "cta-svg")}</div>
             <h2>${esc(h.endHeading)}</h2>
             <p>${esc(h.endSub)}</p>
             <div class="cta-actions">
-              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}"><span class="btn-sheen" aria-hidden="true"></span>${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
               <a href="${esc(SITE.releaseTagUrl)}" class="checksum-link" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
             </div>
           </div>
@@ -793,7 +900,7 @@ function buildGuidePage(loc, routeKey) {
             <h1>${esc(guide.h1)}</h1>
             <p class="hero-lead">${esc(guide.lead)}</p>
             <div class="hero-actions guide-actions">
-              <a class="btn-primary download" data-download-source="guide" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-primary download" data-download-source="guide" href="${esc(SITE.downloadUrl)}"><span class="btn-sheen" aria-hidden="true"></span>${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
               <a class="btn-ghost" href="${esc(ROUTES.home[loc.code])}">← ${esc(loc.common.backToHome)}</a>
             </div>
             <p class="hero-meta">${esc(loc.common.metaLine)}</p>
@@ -817,13 +924,13 @@ function buildGuidePage(loc, routeKey) {
         </section>
 
         <section class="cta-band compact-cta" id="download">
-          <div class="cta-monument">
+          <div class="cta-monument" data-anim-cta>
             ${renderRippleMotif("cta-rings")}
-            <img class="cta-logo" src="/icon.svg" width="64" height="64" loading="lazy" decoding="async" alt="" />
+            <div class="cta-logo">${renderBrandMark(54, "cta-svg")}</div>
             <h2>${esc(loc.home.endHeading)}</h2>
             <p>${esc(loc.home.endSub)}</p>
             <div class="cta-actions">
-              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}">${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
+              <a class="btn-primary download" data-download-source="footer" href="${esc(SITE.downloadUrl)}"><span class="btn-sheen" aria-hidden="true"></span>${renderWinIcon()}<span>${esc(loc.common.downloadWindows)}</span></a>
               <a href="${esc(SITE.releaseTagUrl)}" class="checksum-link" target="_blank" rel="noopener noreferrer">${esc(loc.common.hashLink)}</a>
             </div>
           </div>
@@ -852,7 +959,7 @@ function buildNotFoundPage() {
   <body id="top">
     <header class="site-header">
       <div class="wrap bar">
-        <a href="/" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
+        <a href="/" class="brand">${renderBrandMark(30, "brand-svg")}<span>Ritavo</span></a>
         <div class="tools">
           <a class="tool-link" href="/">English</a>
           <a class="tool-link" href="/tr/" lang="tr">Türkçe</a>
@@ -865,7 +972,7 @@ function buildNotFoundPage() {
       <h1>Page not found.</h1>
       <p>The address you entered does not exist on ritavo.haking.tr. Aradığınız sayfa bulunamadı.</p>
       <div class="hero-actions guide-actions">
-        <a class="btn-primary" href="/">Ritavo (English)</a>
+        <a class="btn-primary" href="/"><span class="btn-sheen" aria-hidden="true"></span><span>Ritavo (English)</span></a>
         <a class="btn-ghost" href="/tr/" lang="tr">Ritavo (Türkçe) →</a>
       </div>
     </main>

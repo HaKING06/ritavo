@@ -12,6 +12,39 @@ function assert(cond, msg) {
   if (!cond) errors.push(msg);
 }
 
+// Verify vendored libraries & local fonts exist
+const requiredAssets = [
+  "vendor/gsap.min.js",
+  "vendor/ScrollTrigger.min.js",
+  "manrope-latin-wght-normal.woff2",
+  "manrope-latin-ext-wght-normal.woff2",
+  "jetbrains-mono-latin-500.woff2",
+  "jetbrains-mono-latin-ext-500.woff2",
+  "JetBrainsMono-OFL.txt",
+];
+for (const rel of requiredAssets) {
+  assert(fs.existsSync(path.join(SITE_DIR, rel)), `Missing required local asset: site/${rel}`);
+}
+
+const forbiddenUiPhrases = [
+  "692 users",
+  "692 kullanıcı",
+  "692 reported users",
+  "692 bildirilen kullanıcı",
+  "11 past GitHub",
+  "11 geçmiş GitHub",
+  "0 new download requests",
+  "0 yeni indirme isteği",
+  "new download requests",
+  "yeni indirme istekleri",
+  "Birleşik etkileşim toplamı",
+  "Combined interaction count",
+  "Nasıl hesaplanır",
+  "How 703 is calculated",
+  "counter-info-btn",
+  "counter-tooltip",
+];
+
 const canonicalRoutes = [];
 for (const [routeKey, locs] of Object.entries(ROUTES)) {
   for (const [lang, routePath] of Object.entries(locs)) {
@@ -38,11 +71,23 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
     `${routePath}: missing app version ${SITE.appVersion}`
   );
 
-  // Ensure legacy counter strings are completely removed everywhere.
-  assert(!html.includes("692 users ·"), `${routePath}: legacy EN 692 counter string still present`);
-  assert(!html.includes("692 kullanıcı ·"), `${routePath}: legacy TR 692 counter string still present`);
-  assert(!html.includes("0 new download requests"), `${routePath}: legacy EN 0 new string still present`);
-  assert(!html.includes("0 yeni indirme isteği"), `${routePath}: legacy TR 0 yeni string still present`);
+  // Local GSAP & ScrollTrigger loaded with defer
+  assert(
+    html.includes(`/vendor/gsap.min.js?v=${SITE.siteVersion}`),
+    `${routePath}: missing local gsap.min.js`
+  );
+  assert(
+    html.includes(`/vendor/ScrollTrigger.min.js?v=${SITE.siteVersion}`),
+    `${routePath}: missing local ScrollTrigger.min.js`
+  );
+
+  // Ensure verbose / legacy counter prose & tooltips are completely absent from UI
+  for (const phrase of forbiddenUiPhrases) {
+    assert(
+      !html.includes(phrase),
+      `${routePath}: forbidden counter UI text/markup still present: "${phrase}"`
+    );
+  }
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   assert(titleMatch && titleMatch[1].trim().length > 10, `${routePath}: missing/short <title>`);
@@ -101,15 +146,35 @@ for (const { routeKey, lang, routePath } of canonicalRoutes) {
     assert(types.has("WebSite"), `${routePath}: missing WebSite JSON-LD`);
     assert(types.has("SoftwareApplication"), `${routePath}: missing SoftwareApplication JSON-LD`);
     assert(types.has("FAQPage"), `${routePath}: missing FAQPage JSON-LD`);
-    // Verify single counter root with exact initial 703
+
+    // Verify simplified single counter root starting at 703
     const counterRoots = html.match(/data-counter-root/g) || [];
     assert(counterRoots.length === 1, `${routePath}: expected exactly 1 counter on home page, found ${counterRoots.length}`);
     assert(html.includes(`data-counter-total>${SITE.referenceBase}<`), `${routePath}: counter must start at ${SITE.referenceBase}`);
     assert(!html.includes("703+"), `${routePath}: must not render 703+`);
+
+    // Verify 4 physical 3D hero shortcut keys (ESC, F7, F8, F9) and NO app screenshot inside hero-band
+    for (const k of ["esc", "f7", "f8", "f9"]) {
+      assert(html.includes(`data-deck-key="${k}"`), `${routePath}: missing hero keycap "${k}"`);
+    }
+    const heroMatch = html.match(/<section class="hero-band">([\s\S]*?)<\/section>/);
+    assert(heroMatch && !heroMatch[1].includes("<picture"), `${routePath}: hero-band must not contain app screenshot`);
+
     // Verify preserved anchor IDs
-    for (const anchor of ['id="inside"', 'id="demo"', 'id="guides"', 'id="about"', 'id="security"', 'id="privacy"', 'id="faq"', 'id="download"']) {
+    for (const anchor of [
+      'id="workflow"',
+      'id="inside"',
+      'id="demo"',
+      'id="guides"',
+      'id="about"',
+      'id="security"',
+      'id="privacy"',
+      'id="faq"',
+      'id="download"',
+    ]) {
       assert(html.includes(anchor), `${routePath}: missing required anchor ${anchor}`);
     }
+
     const shaLinks = [
       ...html.matchAll(
         /<a\b[^>]*href="https:\/\/github\.com\/HaKING06\/ritavo\/releases\/tag\/v1\.4\.0"[^>]*>/g

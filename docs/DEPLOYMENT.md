@@ -5,7 +5,7 @@ This guide covers building the static bilingual website, managing the Cloudflare
 ## Architecture Overview
 
 - **Static site generator**: `scripts/build-site.mjs` compiles shared templates and locale dictionaries (`src/i18n/meta.mjs`, `src/i18n/en.mjs`, `src/i18n/tr.mjs`, `src/i18n/index.mjs`) into `site/` (8 canonical HTML pages, `404.html`, `robots.txt`, and `sitemap.xml` with reciprocal `hreflang` and `<image:image>` entries).
-- **Assets**: `scripts/optimize-assets.py` generates lossless WebP screenshots for both native Dark and Light app captures (`en-0..2`, `tr-0..2`, `en-0..2-light`, `tr-0..2-light`) and `1200×630` Open Graph banners (`og-en.png`, `og-tr.png`).
+- **Assets**: `scripts/optimize-assets.py` generates lossless WebP screenshots for both native Dark and Light app captures (`en-0..2`, `tr-0..2`, `en-0..2-light`, `tr-0..2-light`) and `1200×630` Open Graph banners (`og-en.png`, `og-tr.png`). Local fonts (`Manrope` Variable and `JetBrains Mono`, SIL OFL 1.1) and vendored motion libraries (`site/vendor/gsap.min.js`, `site/vendor/ScrollTrigger.min.js`) are self-hosted under `site/` with immutable cache headers (`site/_headers`) so strict same-origin CSP remains intact.
 - **Cloudflare Worker (`worker.js` & `wrangler.jsonc`)**:
   - Issues fresh per-response CSP nonces for HTML documents and JSON-LD `<script type="application/ld+json">` tags (preserving Cloudflare JavaScript Detections).
   - Enforces permanent `301` canonical redirects (`/index.html` → `/`, `/tr` → `/tr/`, missing trailing slashes, repeated slashes) and serves real `404` HTML pages with `X-Robots-Tag: noindex, nofollow`.

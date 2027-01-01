@@ -7,11 +7,11 @@
     <meta name="description" content="Complete guide to Ritavo 1.4.0 portable auto clicker on Windows: zero-install first run, 1–60,000 ms intervals, Left/Right/Middle clicks, 256 fixed points via F8, F9 start/stop, and Esc emergency stop." />
     <meta name="keywords" content="auto clicker guide, portable autoclicker Windows, click interval ms, multi point auto clicker, F8 fixed points, F9 auto clicker shortcut" />
     <meta name="ritavo-app-version" content="1.4.0" />
-    <meta name="ritavo-site-version" content="1.5.0" />
+    <meta name="ritavo-site-version" content="1.6.0" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://ritavo.haking.tr/guides/auto-clicker/" />
     <link rel="alternate" hreflang="en" href="https://ritavo.haking.tr/guides/auto-clicker/" />
@@ -33,8 +33,11 @@
     <meta name="twitter:description" content="Complete guide to Ritavo 1.4.0 portable auto clicker on Windows: zero-install first run, 1–60,000 ms intervals, Left/Right/Middle clicks, 256 fixed points via F8, F9 start/stop, and Esc emergency stop." />
     <meta name="twitter:image" content="https://ritavo.haking.tr/og-en.png" />
     <link rel="preload" href="/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=1.5.0" />
-    <script defer src="/app.js?v=1.5.0"></script>
+    <link rel="preload" href="/jetbrains-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=1.6.0" />
+    <script defer src="/vendor/gsap.min.js?v=1.6.0"></script>
+    <script defer src="/vendor/ScrollTrigger.min.js?v=1.6.0"></script>
+    <script defer src="/app.js?v=1.6.0"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ritavo","item":"https://ritavo.haking.tr/"},{"@type":"ListItem","position":2,"name":"Auto Clicker Guide","item":"https://ritavo.haking.tr/guides/auto-clicker/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Portable auto clicker setup, click intervals & fixed points","description":"Complete guide to Ritavo 1.4.0 portable auto clicker on Windows: zero-install first run, 1–60,000 ms intervals, Left/Right/Middle clicks, 256 fixed points via F8, F9 start/stop, and Esc emergency stop.","keywords":"auto clicker guide, portable autoclicker Windows, click interval ms, multi point auto clicker, F8 fixed points, F9 auto clicker shortcut","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://ritavo.haking.tr/guides/auto-clicker/","image":"https://ritavo.haking.tr/en-0.png","author":{"@type":"Person","name":"HaKING06","url":"https://github.com/HaKING06"},"about":{"@type":"SoftwareApplication","name":"Ritavo","softwareVersion":"1.4.0","operatingSystem":"Windows 10, Windows 11","url":"https://ritavo.haking.tr/"}}</script>
   </head>
@@ -42,10 +45,34 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a href="/" class="brand" aria-label="Ritavo home"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
-        <nav class="primary-nav" aria-label="Primary navigation"><a href="/#workflow">Workflow</a><a href="/#guides">Guides</a><a href="/#about">Architecture</a><a href="/#security">Security</a><a href="/#faq">FAQ</a></nav>
+        <a href="/" class="brand" aria-label="Ritavo home"><svg class="brand-svg" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="b-frame" x=".5" y=".5" width="99" height="99" rx="25.5" />
+          <circle class="b-core" cx="50" cy="50" r="7.6" />
+          <g class="b-ring b-r1" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M62.123 40.183A15.6 15.6 0 0 1 62.123 59.817" />
+            <path d="M54.038 65.068A15.6 15.6 0 0 1 45.962 65.068" />
+            <path d="M37.877 59.817A15.6 15.6 0 0 1 37.877 40.183" />
+            <path d="M45.962 34.932A15.6 15.6 0 0 1 54.038 34.932" />
+          </g>
+          <g class="b-ring b-r2" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M69.273 34.393A24.8 24.8 0 0 1 69.273 65.607" />
+            <path d="M59.690 72.829A24.8 24.8 0 0 1 40.310 72.829" />
+            <path d="M30.727 65.607A24.8 24.8 0 0 1 30.727 34.393" />
+            <path d="M40.310 27.171A24.8 24.8 0 0 1 59.690 27.171" />
+          </g>
+          <g class="b-ring b-r3" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M76.423 28.603A34 34 0 0 1 76.423 71.397" />
+            <path d="M66.484 79.737A34 34 0 0 1 33.516 79.737" />
+            <path d="M23.577 71.397A34 34 0 0 1 23.577 28.603" />
+            <path d="M33.516 20.263A34 34 0 0 1 66.484 20.263" />
+          </g>
+        </svg><span>Ritavo</span></a>
+        <nav class="primary-nav" aria-label="Primary navigation" data-primary-nav>
+          <a href="/#workflow" data-nav-section="workflow">Features</a><a href="/#guides" data-nav-section="guides">Guides</a><a href="/#security" data-nav-section="security">Security</a><a href="/#faq" data-nav-section="faq">FAQ</a>
+          <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
+        </nav>
         <div class="tools">
-          <a class="tool-link git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
+          <a class="tool-link git" href="https://github.com/HaKING06/ritavo" aria-label="GitHub" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.7 23c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z" /></svg><span>GitHub</span></a>
           <details class="menu-dd lang-menu" data-menu>
             <summary aria-label="Language"><span>EN</span><span class="chev" aria-hidden="true">▾</span></summary>
             <ul class="menu-panel" aria-label="Language"><li><a href="/guides/auto-clicker/" hreflang="en" lang="en" data-lang-choice="en" aria-current="page">English</a></li><li><a href="/tr/rehber/otomatik-tiklayici/" hreflang="tr" lang="tr" data-lang-choice="tr">Türkçe</a></li></ul>
@@ -53,7 +80,7 @@
           <button type="button" id="theme" class="tool-btn" aria-label="Switch color theme" title="Switch color theme"><span class="theme-glyph" aria-hidden="true">◐</span></button>
           <details class="menu-dd nav-menu" data-menu>
             <summary aria-label="Menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
-            <ul class="menu-panel" aria-label="Menu"><li><a href="/#workflow">Workflow</a></li><li><a href="/#guides">Guides</a></li><li><a href="/#about">Architecture</a></li><li><a href="/#security">Security</a></li><li><a href="/#faq">FAQ</a></li></ul>
+            <ul class="menu-panel" aria-label="Menu"><li><a href="/#workflow">Features</a></li><li><a href="/#guides">Guides</a></li><li><a href="/#security">Security</a></li><li><a href="/#faq">FAQ</a></li></ul>
           </details>
         </div>
       </div>
@@ -71,16 +98,16 @@
           <div class="guide-hero-copy">
             <span class="kicker">GUIDE 01 · AUTO CLICKER</span>
             <h1>Portable auto clicker setup, click intervals &amp; fixed points</h1>
-            <p class="hero-lead">Run Ritavo.exe from any folder without installation, tune exact millisecond intervals, and switch cleanly between following your cursor or cycling up to 256 fixed points.</p>
+            <p class="hero-lead">Run Ritavo.exe from any folder without installation, tune exact millisecond intervals, and switch between cursor follow or up to 256 fixed points.</p>
             <div class="hero-actions guide-actions">
-              <a class="btn-primary download" data-download-source="guide" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
+              <a class="btn-primary download" data-download-source="guide" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span class="btn-sheen" aria-hidden="true"></span><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
               <a class="btn-ghost" href="/">← Back to Ritavo</a>
             </div>
-            <p class="hero-meta">v1.4.0 · 473 KB portable EXE · Windows 10 / 11 · No installation</p>
+            <p class="hero-meta">v1.4.0 · 473 KB · No installation</p>
           </div>
           <div class="guide-stage">
             <div class="app-chassis compact">
-              <picture data-theme-picture data-shot-base="en-0" data-asset-ver="1.5.0"><source type="image/webp" srcset="/en-0-light.webp?v=1.5.0" /><img src="/en-0-light.png?v=1.5.0" width="496" height="666" fetchpriority="high" decoding="async" alt="Ritavo 1.4.0 Clicker tab showing 100 ms interval, Left single click, Repeat count, Follow cursor, Add point, and F9 Start" /></picture>
+              <picture data-theme-picture data-shot-base="en-0" data-asset-ver="1.6.0"><source type="image/webp" srcset="/en-0-light.webp?v=1.6.0" /><img src="/en-0-light.png?v=1.6.0" width="496" height="666" fetchpriority="high" decoding="async" alt="Ritavo 1.4.0 Clicker tab showing 100 ms interval, Left single click, Repeat count, Follow cursor, Add point, and F9 Start" /></picture>
             </div>
           </div>
         </header>
@@ -98,7 +125,7 @@
           <section class="guide-section" id="step-2">
             <h2>2. Click interval, mouse buttons &amp; click types</h2>
             <p>Set Click interval anywhere between 1 ms and 60,000 ms (60 seconds) by clicking the millisecond readout or using the − and + buttons. Below the interval, Ritavo shows the target CPS (clicks per second).</p>
-            <p>Target CPS is a pacing target—actual throughput depends on Windows timer precision and how quickly the target app handles mouse input. Select Left, Right, or Middle button and Single, Double, or Triple click mode.</p>
+            <p>Target CPS is a pacing goal—actual speed depends on Windows timer precision and how quickly the target app handles input. Choose Left, Right, or Middle button and Single, Double, or Triple click mode.</p>
             
             
             <ul class="guide-list"><li>Interval range: 1 ms – 60,000 ms (default 100 ms = 10 CPS target).</li><li>Mouse buttons: Left, Right, or Middle.</li><li>Click types: Single (1), Double (2), or Triple (3) clicks per cycle.</li></ul>
@@ -107,10 +134,10 @@
           <section class="guide-section" id="step-3">
             <h2>3. Follow cursor vs. 256 fixed screen points (F8)</h2>
             <p>By default, Position uses Follow cursor: Ritavo clicks wherever your mouse points and automatically pauses if the cursor moves over Ritavo’s own window.</p>
-            <p>To target fixed coordinates, click + Add point, position your cursor on the desired spot, and press F8 to capture it (Esc cancels). You can queue up to 256 points; Ritavo cycles through them sequentially and increments Repeat once per point. Use the trash icon to undo the last point or clear all.</p>
+            <p>To target fixed coordinates, click + Add point, aim at your target spot, and press F8 to capture it (Esc cancels). You can store up to 256 points; Ritavo cycles through them in order and counts one repeat per point. Use the trash button to undo the last point or clear all.</p>
             
             
-            <ul class="guide-list"><li>Before fixed-point playback starts, Ritavo checks that every point is on an active monitor.</li><li>If Ritavo covers a fixed point during playback, the run stops and asks you to minimize Ritavo.</li><li>Keep monitor scaling and window layout consistent since fixed points use virtual-screen coordinates.</li></ul>
+            <ul class="guide-list"><li>Before starting fixed-point playback, Ritavo checks that every point falls on an active monitor.</li><li>If Ritavo covers a fixed point during a run, playback stops and asks you to minimize Ritavo.</li><li>Keep monitor scaling and window layout consistent since fixed points use virtual-screen coordinates.</li></ul>
             
           </section>
           <section class="guide-section" id="step-4">
@@ -120,28 +147,28 @@
             
             
             <ul class="guide-list"><li>Default Start / Stop: F9 (click to rebind; F7, F8, F12, Esc, Win, Alt+Tab, Alt+F4 are reserved).</li><li>Emergency stop: Esc (always active during a run or point capture).</li><li>All global hotkeys are released cleanly when Ritavo closes.</li></ul>
-            <figure class="guide-figure"><div class="app-chassis compact"><picture data-theme-picture data-shot-base="en-2" data-asset-ver="1.5.0"><source type="image/webp" srcset="/en-2-light.webp?v=1.5.0" /><img src="/en-2-light.png?v=1.5.0" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Settings tab showing F9 start/stop shortcut, F7 record hotkey, start delay, time limit, and Profile Open/Save" /></picture></div><figcaption>Ritavo Settings tab showing F9 start/stop shortcut, F7 record hotkey, start delay, time limit, and Profile Open/Save</figcaption></figure>
+            <figure class="guide-figure"><div class="app-chassis compact"><picture data-theme-picture data-shot-base="en-2" data-asset-ver="1.6.0"><source type="image/webp" srcset="/en-2-light.webp?v=1.6.0" /><img src="/en-2-light.png?v=1.6.0" width="496" height="666" loading="lazy" decoding="async" alt="Ritavo Settings tab showing F9 start/stop shortcut, F7 record hotkey, start delay, time limit, and Profile Open/Save" /></picture></div><figcaption>Ritavo Settings tab showing F9 start/stop shortcut, F7 record hotkey, start delay, time limit, and Profile Open/Save</figcaption></figure>
           </section>
         </article>
 
         <section class="guide-related">
-          <h2>Continue reading</h2>
+          <h2>More guides</h2>
           <div class="guide-ledger">
             <a class="guide-row" href="/guides/mouse-macro-recorder/">
             <span class="guide-num">02</span>
             <div class="guide-row-main">
-              <span class="guide-row-tag">Macro Recorder</span>
-              <h3>Mouse recording with F7, 0.25–4× replay with F9 &amp; Esc stop</h3>
-              <p>Record movement, drags, and scrolling without keystrokes, tune loop delays, and carry portable .ritavo profiles.</p>
+              <span class="guide-row-tag">Mouse Macro</span>
+              <h3>Record with F7, replay with F9, stop with Esc</h3>
+              <p>Mouse-only recording, playback speed, loop delay, and .ritavo profiles.</p>
             </div>
             <span class="guide-arrow" aria-hidden="true">→</span>
           </a>
           <a class="guide-row" href="/guides/security-and-verification/">
             <span class="guide-num">03</span>
             <div class="guide-row-main">
-              <span class="guide-row-tag">Security &amp; SHA-256</span>
-              <h3>SHA-256 verification, GitHub provenance &amp; honest SmartScreen guide</h3>
-              <p>Check Ritavo.exe byte-for-byte with PowerShell or GitHub CLI, understand unsigned EXEs, and review privacy boundaries.</p>
+              <span class="guide-row-tag">Security</span>
+              <h3>SHA-256 verification, provenance &amp; SmartScreen</h3>
+              <p>Check your download in PowerShell and review how Ritavo handles privacy.</p>
             </div>
             <span class="guide-arrow" aria-hidden="true">→</span>
           </a>
@@ -149,32 +176,53 @@
         </section>
 
         <section class="cta-band compact-cta" id="download">
-          <div class="cta-monument">
+          <div class="cta-monument" data-anim-cta>
             <svg class="cta-rings" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.35">
+              <g class="ring-g ring-1" stroke="currentColor" stroke-linecap="round" stroke-width="1.3">
                 <path d="M236 135A72 72 0 0 1 236 225" />
                 <path d="M198 250A72 72 0 0 1 162 250" />
                 <path d="M124 225A72 72 0 0 1 124 135" />
                 <path d="M162 110A72 72 0 0 1 198 110" />
               </g>
-              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.2">
+              <g class="ring-g ring-2" stroke="currentColor" stroke-linecap="round" stroke-width="1.15">
                 <path d="M268 109A114 114 0 0 1 268 251" />
                 <path d="M224 285A114 114 0 0 1 136 285" />
                 <path d="M92 251A114 114 0 0 1 92 109" />
                 <path d="M136 75A114 114 0 0 1 224 75" />
               </g>
-              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.05">
+              <g class="ring-g ring-3" stroke="currentColor" stroke-linecap="round" stroke-width="1.0">
                 <path d="M300 83A156 156 0 0 1 300 277" />
                 <path d="M255 317A156 156 0 0 1 105 317" />
                 <path d="M60 277A156 156 0 0 1 60 83" />
                 <path d="M105 43A156 156 0 0 1 255 43" />
               </g>
             </svg>
-            <img class="cta-logo" src="/icon.svg" width="64" height="64" loading="lazy" decoding="async" alt="" />
-            <h2>Ready when your workflow repeats.</h2>
-            <p>One 473 KB portable Windows executable. MIT licensed.</p>
+            <div class="cta-logo"><svg class="cta-svg" width="54" height="54" viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="b-frame" x=".5" y=".5" width="99" height="99" rx="25.5" />
+          <circle class="b-core" cx="50" cy="50" r="7.6" />
+          <g class="b-ring b-r1" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M62.123 40.183A15.6 15.6 0 0 1 62.123 59.817" />
+            <path d="M54.038 65.068A15.6 15.6 0 0 1 45.962 65.068" />
+            <path d="M37.877 59.817A15.6 15.6 0 0 1 37.877 40.183" />
+            <path d="M45.962 34.932A15.6 15.6 0 0 1 54.038 34.932" />
+          </g>
+          <g class="b-ring b-r2" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M69.273 34.393A24.8 24.8 0 0 1 69.273 65.607" />
+            <path d="M59.690 72.829A24.8 24.8 0 0 1 40.310 72.829" />
+            <path d="M30.727 65.607A24.8 24.8 0 0 1 30.727 34.393" />
+            <path d="M40.310 27.171A24.8 24.8 0 0 1 59.690 27.171" />
+          </g>
+          <g class="b-ring b-r3" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M76.423 28.603A34 34 0 0 1 76.423 71.397" />
+            <path d="M66.484 79.737A34 34 0 0 1 33.516 79.737" />
+            <path d="M23.577 71.397A34 34 0 0 1 23.577 28.603" />
+            <path d="M33.516 20.263A34 34 0 0 1 66.484 20.263" />
+          </g>
+        </svg></div>
+            <h2>Take the shortcut.</h2>
+            <p>Windows 10 / 11 · x64 · 473 KB · MIT</p>
             <div class="cta-actions">
-              <a class="btn-primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
+              <a class="btn-primary download" data-download-source="footer" href="https://github.com/HaKING06/ritavo/releases/download/v1.4.0/Ritavo.exe"><span class="btn-sheen" aria-hidden="true"></span><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z" /></svg><span>Download for Windows</span></a>
               <a href="https://github.com/HaKING06/ritavo/releases/tag/v1.4.0" class="checksum-link" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 ↗</a>
             </div>
           </div>
@@ -184,11 +232,32 @@
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div class="footer-identity">
-          <a href="/" class="brand"><img src="/icon.svg" width="32" height="32" alt="" /><span>Ritavo</span></a>
-          <p>Open-source Windows auto clicker &amp; mouse macro recorder. One 473 KB portable file, zero accounts.</p>
-          <small class="footer-meta">Windows x64 · App v1.4.0 · Site v1.5.0</small>
+          <a href="/" class="brand"><svg class="brand-svg" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="b-frame" x=".5" y=".5" width="99" height="99" rx="25.5" />
+          <circle class="b-core" cx="50" cy="50" r="7.6" />
+          <g class="b-ring b-r1" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M62.123 40.183A15.6 15.6 0 0 1 62.123 59.817" />
+            <path d="M54.038 65.068A15.6 15.6 0 0 1 45.962 65.068" />
+            <path d="M37.877 59.817A15.6 15.6 0 0 1 37.877 40.183" />
+            <path d="M45.962 34.932A15.6 15.6 0 0 1 54.038 34.932" />
+          </g>
+          <g class="b-ring b-r2" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M69.273 34.393A24.8 24.8 0 0 1 69.273 65.607" />
+            <path d="M59.690 72.829A24.8 24.8 0 0 1 40.310 72.829" />
+            <path d="M30.727 65.607A24.8 24.8 0 0 1 30.727 34.393" />
+            <path d="M40.310 27.171A24.8 24.8 0 0 1 59.690 27.171" />
+          </g>
+          <g class="b-ring b-r3" fill="none" stroke-linecap="round" stroke-width="3.9">
+            <path d="M76.423 28.603A34 34 0 0 1 76.423 71.397" />
+            <path d="M66.484 79.737A34 34 0 0 1 33.516 79.737" />
+            <path d="M23.577 71.397A34 34 0 0 1 23.577 28.603" />
+            <path d="M33.516 20.263A34 34 0 0 1 66.484 20.263" />
+          </g>
+        </svg><span>Ritavo</span></a>
+          <p>Open-source auto clicker &amp; mouse macro recorder for Windows.</p>
+          <small class="footer-meta">Windows x64 · App v1.4.0 · Site v1.6.0</small>
         </div>
-        <div class="footer-col"><h3>Product</h3><a href="/#workflow">Workflow</a><a href="/#demo">Demo</a><a href="/#download">Download</a><a href="/#about">Architecture</a></div><div class="footer-col"><h3>Guides</h3><a href="/guides/auto-clicker/">Auto Clicker</a><a href="/guides/mouse-macro-recorder/">Mouse Macro</a><a href="/guides/security-and-verification/">Security &amp; SHA-256</a><a href="/#faq">FAQ</a></div><div class="footer-col"><h3>Project</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Releases &amp; SHA-256 ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Version history ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Support &amp; issues ↗</a><a href="/#privacy">Privacy</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license ↗</a></div>
+        <div class="footer-col"><h3>Product</h3><a href="/#workflow">Features</a><a href="/#demo">Demo</a><a href="/#download">Download</a><a href="/#security">Security</a></div><div class="footer-col"><h3>Guides</h3><a href="/guides/auto-clicker/">Auto Clicker</a><a href="/guides/mouse-macro-recorder/">Mouse Macro</a><a href="/guides/security-and-verification/">Verification</a><a href="/#faq">FAQ</a></div><div class="footer-col"><h3>Project</h3><a href="https://github.com/HaKING06/ritavo/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a><a href="https://github.com/HaKING06/ritavo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog ↗</a><a href="https://github.com/HaKING06/ritavo/issues" target="_blank" rel="noopener noreferrer">Issues ↗</a><a href="/#privacy">Privacy</a><a href="https://github.com/HaKING06/ritavo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license ↗</a></div>
       </div>
       <div class="wrap footer-fine">
         <span>© 2026–2027 Ritavo · HaKING06</span>

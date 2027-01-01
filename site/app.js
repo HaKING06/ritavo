@@ -3,6 +3,11 @@
   const all = (s, ctx = document) => [...ctx.querySelectorAll(s)];
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const isLowPower =
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+    Boolean(navigator.connection && navigator.connection.saveData);
 
   function pref(k, v) {
     try {
@@ -45,7 +50,14 @@
     });
   });
 
-  // Sync adaptive native Light / Dark Ritavo screenshots with active site theme.
+  // Pause CSS animations cleanly whenever tab is backgrounded.
+  function syncVisibilityClass() {
+    root.classList.toggle("is-hidden-tab", document.visibilityState !== "visible");
+  }
+  syncVisibilityClass();
+  document.addEventListener("visibilitychange", syncVisibilityClass);
+
+  // Adaptive native Light / Dark Ritavo screenshots synced with active theme.
   function syncPictureForTheme(pic, isDark) {
     const base = pic.dataset.shotBase;
     if (!base) return;
@@ -70,16 +82,38 @@
     (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   applyTheme(initialTheme);
 
+  // Smooth theme switching with View Transitions API (radial clip-path reveal from toggle).
   const themeBtn = $("#theme");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const next = root.classList.contains("dark") ? "light" : "dark";
       pref("theme", next);
+
+      if (
+        !reduced.matches &&
+        !isLowPower &&
+        typeof document.startViewTransition === "function"
+      ) {
+        const rect = themeBtn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const maxR = Math.hypot(
+          Math.max(x, innerWidth - x),
+          Math.max(y, innerHeight - y)
+        );
+        root.style.setProperty("--vt-x", `${x.toFixed(0)}px`);
+        root.style.setProperty("--vt-y", `${y.toFixed(0)}px`);
+        root.style.setProperty("--vt-r", `${Math.ceil(maxR)}px`);
+        try {
+          document.startViewTransition(() => applyTheme(next));
+          return;
+        } catch {}
+      }
       applyTheme(next);
     });
   }
 
-  // Accessible dropdown menus & hover/focus/tap/keyboard tooltip.
+  // Accessible dropdown menus (Language & Mobile Navigation).
   const menus = all("details[data-menu]");
   document.addEventListener("click", (e) => {
     menus.forEach((m) => {
@@ -97,66 +131,450 @@
       });
     }
   });
-
-  // Hover & keyboard-focus enhancement for the 703 counter tooltip.
-  // Clicking after hover pins the tooltip open instead of immediately toggling <details> shut.
-  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
-  all("details[data-hover-tip]").forEach((tip) => {
-    const summary = $("summary", tip);
-    let closeTimer = null;
-    let openedByHover = false;
-    tip.addEventListener("mouseenter", () => {
-      if (!canHover.matches) return;
-      clearTimeout(closeTimer);
-      if (!tip.open) {
-        tip.open = true;
-        openedByHover = true;
-      }
-    });
-    tip.addEventListener("mouseleave", () => {
-      if (!canHover.matches) return;
-      if (!openedByHover) return;
-      closeTimer = setTimeout(() => {
-        if (openedByHover && !tip.matches(":focus-within")) {
-          tip.open = false;
-          openedByHover = false;
-        }
-      }, 150);
-    });
-    if (summary) {
-      summary.addEventListener("click", (e) => {
-        if (openedByHover) {
-          e.preventDefault();
-          openedByHover = false;
-        }
-      });
-    }
-    tip.addEventListener("toggle", () => {
-      if (!tip.open) openedByHover = false;
-    });
-    tip.addEventListener("focusout", (e) => {
-      if (!tip.contains(e.relatedTarget)) {
-        tip.open = false;
-        openedByHover = false;
-      }
+  all(".nav-menu a").forEach((a) => {
+    a.addEventListener("click", () => {
+      const dd = a.closest("details[data-menu]");
+      if (dd) dd.open = false;
     });
   });
 
-  // Pause hero ripple breathing animation when hero leaves viewport.
-  const heroStage = $(".hero-stage");
-  if (heroStage && "IntersectionObserver" in window && !reduced.matches) {
-    const heroIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          heroStage.classList.toggle("in-view", entry.isIntersecting);
+  // =========================================================================
+  // 1. HERO 3D MECHANICAL 4-KEY DECK (ESC · F7 · F8 · F9)
+  // Purely visual in-page interactive demo — never intercepts OS shortcuts.
+  // =========================================================================
+  const deck = $("[data-hero-deck]");
+  if (deck) {
+    const rig = $("[data-deck-rig]", deck);
+    const keys = all("[data-deck-key]", deck);
+    const statusEl = $("[data-deck-status]", deck);
+    const metricEl = $("[data-deck-metric]", deck);
+    const burstEl = $("[data-deck-burst]", deck);
+    const waveEl = $("[data-deck-wave]", deck);
+
+    const states = {
+      idle: deck.dataset.stateIdle || "",
+      f7: deck.dataset.stateF7 || "",
+      f8: deck.dataset.stateF8 || "",
+      f9: deck.dataset.stateF9 || "",
+      esc: deck.dataset.stateEsc || "",
+    };
+
+    const DEMO_SEQ = ["f7", "f8", "f9", "esc"];
+    const BASE_RX = 11;
+    const BASE_RY = -8;
+    let curRx = BASE_RX;
+    let curRy = BASE_RY;
+    let tgtRx = BASE_RX;
+    let tgtRy = BASE_RY;
+    let tiltRaf = null;
+    let deckVisible = true;
+    let demoStep = 0;
+    let demoTimer = null;
+    let metricTimer = null;
+    let resumeTimer = null;
+    let lockedCount = 0;
+
+    function stopMetricTicker() {
+      if (metricTimer !== null) {
+        clearInterval(metricTimer);
+        metricTimer = null;
+      }
+    }
+
+    function setWave(kind) {
+      if (!waveEl) return;
+      if (kind === "f7") {
+        waveEl.setAttribute("d", "M2 9 Q10 2 16 9 T32 9 T48 9 T64 9 L70 9");
+      } else if (kind === "f8") {
+        waveEl.setAttribute("d", "M2 9 L20 9 L24 3 L28 15 L32 9 L50 9 L54 4 L58 14 L62 9 L70 9");
+      } else if (kind === "f9") {
+        waveEl.setAttribute("d", "M2 9 L12 9 L15 2 L18 16 L21 9 L33 9 L36 2 L39 16 L42 9 L54 9 L57 2 L60 16 L63 9 L70 9");
+      } else {
+        waveEl.setAttribute("d", "M2 9 Q10 9 16 9 T32 9 T48 9 T64 9 L70 9");
+      }
+    }
+
+    function triggerBurst(cls) {
+      if (!burstEl || reduced.matches) return;
+      burstEl.classList.remove("is-ripple", "is-lock");
+      void burstEl.getBoundingClientRect();
+      burstEl.classList.add(cls);
+    }
+
+    function activateKey(code, { userInitiated = false } = {}) {
+      const btn = keys.find((k) => k.dataset.deckKey === code);
+      if (!btn) return;
+
+      stopMetricTicker();
+      deck.dataset.mode = code;
+
+      keys.forEach((k) => {
+        const match = k === btn;
+        k.classList.toggle("is-active", match);
+        k.setAttribute("aria-pressed", String(match));
+      });
+
+      // Physical press + mechanical spring rebound
+      btn.classList.add("is-pressed");
+      setTimeout(() => btn.classList.remove("is-pressed"), 190);
+
+      if (statusEl && states[code]) statusEl.textContent = states[code];
+      setWave(code);
+
+      if (code === "f7") {
+        let elapsed = 0;
+        if (metricEl) metricEl.textContent = "REC 0.0 s";
+        if (!reduced.matches) {
+          metricTimer = setInterval(() => {
+            if (!deckVisible || document.visibilityState !== "visible") {
+              stopMetricTicker();
+              return;
+            }
+            elapsed += 0.2;
+            if (metricEl) metricEl.textContent = `REC ${elapsed.toFixed(1)} s`;
+            if (elapsed >= 2.2) stopMetricTicker();
+          }, 200);
+        }
+      } else if (code === "f8") {
+        lockedCount = (lockedCount % 256) + 1;
+        const x = 420 + ((lockedCount * 137) % 980);
+        const y = 260 + ((lockedCount * 89) % 520);
+        if (metricEl) {
+          metricEl.textContent = `PT ${String(lockedCount).padStart(2, "0")} · ${x},${y}`;
+        }
+        triggerBurst("is-lock");
+      } else if (code === "f9") {
+        let pulses = 1;
+        if (metricEl) metricEl.textContent = "100 ms · ×1";
+        triggerBurst("is-ripple");
+        if (!reduced.matches) {
+          metricTimer = setInterval(() => {
+            if (!deckVisible || document.visibilityState !== "visible") {
+              stopMetricTicker();
+              return;
+            }
+            pulses++;
+            if (metricEl) metricEl.textContent = `100 ms · ×${pulses}`;
+            if (pulses <= 3) triggerBurst("is-ripple");
+            if (pulses >= 5) stopMetricTicker();
+          }, 420);
+        }
+      } else if (code === "esc") {
+        if (burstEl) burstEl.classList.remove("is-ripple", "is-lock");
+        if (metricEl) metricEl.textContent = "IDLE · 0 ms";
+      }
+
+      if (userInitiated) {
+        pauseAutoDemo();
+        clearTimeout(resumeTimer);
+        if (!reduced.matches) {
+          resumeTimer = setTimeout(() => {
+            if (deckVisible && document.visibilityState === "visible") {
+              startAutoDemo();
+            }
+          }, 12000);
+        }
+      }
+    }
+
+    function pauseAutoDemo() {
+      if (demoTimer !== null) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+      }
+      stopMetricTicker();
+    }
+
+    function startAutoDemo() {
+      if (reduced.matches || isLowPower || demoTimer !== null) return;
+      demoTimer = setInterval(() => {
+        if (!deckVisible || document.visibilityState !== "visible") return;
+        const nextCode = DEMO_SEQ[demoStep % DEMO_SEQ.length];
+        demoStep++;
+        activateKey(nextCode, { userInitiated: false });
+      }, 2700);
+    }
+
+    keys.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateKey(btn.dataset.deckKey, { userInitiated: true });
+      });
+    });
+
+    // Pointer-reactive damped 3D perspective & per-key specular glint (desktop fine pointer only).
+    function stepTilt() {
+      const dx = tgtRx - curRx;
+      const dy = tgtRy - curRy;
+      curRx += dx * 0.14;
+      curRy += dy * 0.14;
+      if (rig) {
+        rig.style.setProperty("--rx", `${curRx.toFixed(2)}deg`);
+        rig.style.setProperty("--ry", `${curRy.toFixed(2)}deg`);
+      }
+      if (Math.abs(dx) > 0.04 || Math.abs(dy) > 0.04) {
+        tiltRaf = requestAnimationFrame(stepTilt);
+      } else {
+        tiltRaf = null;
+      }
+    }
+
+    function requestTilt() {
+      if (tiltRaf === null && deckVisible && document.visibilityState === "visible") {
+        tiltRaf = requestAnimationFrame(stepTilt);
+      }
+    }
+
+    if (canHover.matches && !reduced.matches && !isLowPower) {
+      deck.addEventListener("pointermove", (e) => {
+        if (!deckVisible || e.pointerType !== "mouse") return;
+        const rect = deck.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        tgtRx = BASE_RX - ny * 15;
+        tgtRy = BASE_RY + nx * 16;
+        requestTilt();
+
+        // Update specular reflection highlight on each keycap
+        const gx = Math.max(8, Math.min(92, (nx + 0.5) * 100));
+        const gy = Math.max(8, Math.min(92, (ny + 0.5) * 100));
+        keys.forEach((k) => {
+          k.style.setProperty("--lx", `${gx.toFixed(0)}%`);
+          k.style.setProperty("--ly", `${gy.toFixed(0)}%`);
         });
-      },
-      { threshold: 0.1 }
-    );
-    heroIo.observe(heroStage);
+      });
+
+      deck.addEventListener("pointerleave", () => {
+        tgtRx = BASE_RX;
+        tgtRy = BASE_RY;
+        requestTilt();
+      });
+    }
+
+    // Viewport & tab visibility pause governor
+    if ("IntersectionObserver" in window) {
+      const deckIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            deckVisible = entry.isIntersecting;
+            deck.classList.toggle("in-view", deckVisible && !reduced.matches);
+            if (!deckVisible) {
+              pauseAutoDemo();
+              if (tiltRaf !== null) {
+                cancelAnimationFrame(tiltRaf);
+                tiltRaf = null;
+              }
+            } else if (!reduced.matches && !isLowPower) {
+              startAutoDemo();
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      deckIo.observe(deck);
+    } else if (!reduced.matches) {
+      deck.classList.add("in-view");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") {
+        pauseAutoDemo();
+      } else if (deckVisible && !reduced.matches && !isLowPower) {
+        startAutoDemo();
+      }
+    });
+
+    // Kick off first gentle auto-demo cue shortly after load
+    if (!reduced.matches && !isLowPower) {
+      setTimeout(() => {
+        if (deckVisible && document.visibilityState === "visible" && !deck.dataset.mode) {
+          activateKey("f9", { userInitiated: false });
+          demoStep = 0;
+          startAutoDemo();
+        }
+      }, 1600);
+    }
   }
 
-  // Scrollytelling Workflow + Contained Interactive Sandbox Demo
+  // =========================================================================
+  // 2. GSAP + SCROLLTRIGGER CHOREOGRAPHY & SLIDING NAV INDICATOR
+  // Non-blocking entrance: never traps LCP headline at opacity 0.
+  // =========================================================================
+  const navBar = $("[data-primary-nav]");
+  const navIndicator = $("[data-nav-indicator]");
+  const navLinks = navBar ? all("a[data-nav-section]", navBar) : [];
+
+  function moveNavIndicator(sectionId) {
+    if (!navBar || !navIndicator) return;
+    const target = navLinks.find((a) => a.dataset.navSection === sectionId);
+    navLinks.forEach((a) => a.classList.toggle("is-current", a === target));
+    if (!target || navBar.offsetParent === null) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
+    const navRect = navBar.getBoundingClientRect();
+    const linkRect = target.getBoundingClientRect();
+    const inset = 14;
+    const x = linkRect.left - navRect.left + inset;
+    const w = Math.max(18, linkRect.width - inset * 2);
+    navIndicator.style.width = `${w.toFixed(0)}px`;
+    navIndicator.style.transform = `translate3d(${x.toFixed(0)}px, 0, 0) scaleX(1)`;
+    navIndicator.classList.add("is-visible");
+  }
+
+  if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Track active section for sliding nav indicator across all devices
+    const trackedSections = all("[data-nav-target]");
+    trackedSections.forEach((sec) => {
+      const id = sec.dataset.navTarget;
+      ScrollTrigger.create({
+        trigger: sec,
+        start: "top 44%",
+        end: "bottom 44%",
+        onEnter: () => moveNavIndicator(id),
+        onEnterBack: () => moveNavIndicator(id),
+      });
+    });
+
+    if (trackedSections.length) {
+      ScrollTrigger.create({
+        trigger: trackedSections[0],
+        start: "top 50%",
+        onLeaveBack: () => moveNavIndicator(null),
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      const current = navLinks.find((a) => a.classList.contains("is-current"));
+      if (current) moveNavIndicator(current.dataset.navSection);
+    });
+
+    if (!reduced.matches) {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Masked kinetic hero entrance (keeps opacity: 1 on H1 for zero LCP penalty)
+        const h1Lines = all(".h1-inner");
+        if (h1Lines.length) {
+          gsap.from(h1Lines, {
+            yPercent: 52,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+          });
+        }
+
+        const heroKeys = all(".key-body");
+        if (heroKeys.length) {
+          gsap.from(heroKeys, {
+            y: 18,
+            scale: 0.96,
+            duration: 0.56,
+            stagger: 0.06,
+            delay: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+          });
+        }
+
+        // Spec ledger crisp upward rhythm
+        const ledgerCells = all("[data-anim-ledger] .ledger-cell");
+        if (ledgerCells.length) {
+          gsap.from(ledgerCells, {
+            y: 16,
+            opacity: 0,
+            duration: 0.48,
+            stagger: 0.05,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: "[data-anim-ledger]",
+              start: "top 88%",
+              once: true,
+            },
+          });
+        }
+
+        // Product screenshot scroll-linked subtle depth scrub (desktop & non-low-power)
+        const productFrame = $("[data-product-frame]");
+        if (productFrame && !isLowPower) {
+          gsap.fromTo(
+            productFrame,
+            { y: 18 },
+            {
+              y: -12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#workflow",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.55,
+              },
+            }
+          );
+        }
+
+        // Guides ledger architectural slide
+        const guideRows = all("[data-anim-guides] .guide-row");
+        if (guideRows.length) {
+          gsap.from(guideRows, {
+            x: -14,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: "[data-anim-guides]",
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+
+        // Security vault gentle architectural elevation
+        const vault = $("[data-anim-vault]");
+        if (vault) {
+          gsap.from(vault, {
+            y: 22,
+            opacity: 0,
+            duration: 0.58,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: vault,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+
+        // Closing monument concentric rings scrub rotation
+        const ctaRings = $(".cta-rings");
+        if (ctaRings && !isLowPower) {
+          gsap.to(ctaRings, {
+            rotation: 42,
+            transformOrigin: "50% 50%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: "[data-anim-cta]",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          });
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // 3. FEATURES WORKFLOW & CONTAINED MACRO SANDBOX
+  // =========================================================================
   const sandbox = $("[data-sandbox]");
   if (sandbox) {
     const steps = all(".story-step");
@@ -188,17 +606,22 @@
     let activeStep = 0;
     let rafId = null;
     let clickTimer = null;
-    let mode = "idle"; // idle | click | record | replay
+    let mode = "idle";
     let inViewport = true;
     let simClicks = 0;
-    const pathLen = pathEl && typeof pathEl.getTotalLength === "function" ? pathEl.getTotalLength() : 320;
+    const pathLen =
+      pathEl && typeof pathEl.getTotalLength === "function"
+        ? pathEl.getTotalLength()
+        : 320;
     if (pathEl) {
       pathEl.style.strokeDasharray = String(pathLen);
       pathEl.style.strokeDashoffset = String(pathLen);
     }
 
     function setMarker(x, y) {
-      if (markerEl) markerEl.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      if (markerEl) {
+        markerEl.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      }
     }
 
     function setProgress(pct, metricText) {
@@ -248,7 +671,7 @@
       if (statusEl) statusEl.textContent = labels.clicking;
 
       const tick = () => {
-        if (!inViewport) return;
+        if (!inViewport || document.visibilityState !== "visible") return;
         const ptIdx = simClicks % PT_COORDS.length;
         const pt = PT_COORDS[ptIdx];
         setMarker(pt.x, pt.y);
@@ -294,11 +717,11 @@
       }
 
       if (canvasEl) canvasEl.classList.add("is-running");
-      const duration = kind === "record" ? 2400 : 1800;
+      const duration = kind === "record" ? 2300 : 1750;
       const start = performance.now();
 
       const frame = (now) => {
-        if (!inViewport) {
+        if (!inViewport || document.visibilityState !== "visible") {
           clearPlayback();
           mode = "idle";
           return;
@@ -308,11 +731,8 @@
         const dist = eased * pathLen;
         const pt = pathEl.getPointAtLength(dist);
         setMarker(pt.x, pt.y);
-        if (kind === "record") {
-          pathEl.style.strokeDashoffset = String(pathLen * (1 - eased));
-        } else {
-          pathEl.style.strokeDashoffset = "0";
-        }
+        pathEl.style.strokeDashoffset =
+          kind === "record" ? String(pathLen * (1 - eased)) : "0";
         setProgress(eased * 100, `${((duration * eased) / 1000).toFixed(1)} s`);
         if (t < 1) {
           rafId = requestAnimationFrame(frame);
@@ -368,12 +788,9 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && mode !== "idle") {
-        stopDemo();
-      }
+      if (e.key === "Escape" && mode !== "idle") stopDemo();
     });
 
-    // Sync active chapter gently on desktop scroll without hijacking scroll.
     if ("IntersectionObserver" in window) {
       const visIo = new IntersectionObserver(
         (entries) => {
@@ -407,7 +824,53 @@
     }
   }
 
-  // Copy buttons for PowerShell & GitHub CLI commands.
+  // =========================================================================
+  // 4. SMOOTH WAAPI FAQ ACCORDION
+  // =========================================================================
+  all("details[data-faq]").forEach((det) => {
+    const summary = $("summary", det);
+    const body = $(".faq-body", det);
+    if (!summary || !body || typeof body.animate !== "function") return;
+    let anim = null;
+
+    summary.addEventListener("click", (e) => {
+      if (reduced.matches) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+
+      if (det.open) {
+        const h = body.offsetHeight;
+        anim = body.animate(
+          [
+            { height: `${h}px`, opacity: 1 },
+            { height: "0px", opacity: 0 },
+          ],
+          { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        anim.onfinish = () => {
+          det.open = false;
+          anim = null;
+        };
+      } else {
+        det.open = true;
+        const h = body.offsetHeight;
+        anim = body.animate(
+          [
+            { height: "0px", opacity: 0 },
+            { height: `${h}px`, opacity: 1 },
+          ],
+          { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        anim.onfinish = () => {
+          anim = null;
+        };
+      }
+    });
+  });
+
+  // =========================================================================
+  // 5. COPY COMMANDS
+  // =========================================================================
   all("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.dataset.copyTarget);
@@ -428,9 +891,11 @@
     });
   });
 
-  // Centralized v2 single-number counter (baseline 703 + new requests since cutover).
-  // Versioned cache key ignores legacy v1 (692) format; never flashes 692 or 0;
-  // monotonic guard prevents stale responses from rolling the number backward.
+  // =========================================================================
+  // 6. SIMPLIFIED LIVE INTERACTION COUNTER (v2 D1 backend untouched)
+  // Displays single live total (703+), smooth vertical digit roll on increment,
+  // monotonic guard, visible-tab sync, non-blocking download tracking.
+  // =========================================================================
   const counterRoot = $("[data-counter-root]");
   const STATS_CACHE_KEY = "ritavo_counter_v2";
   const SYNC_INTERVAL_MS = 60000;
@@ -463,17 +928,21 @@
     const totalEl = $("[data-counter-total]", counterRoot);
     if (!totalEl) return;
     const clean = Math.max(REFERENCE_BASE, Math.floor(nextTotal));
-    // Never allow a stale response to roll the displayed total backward.
     if (clean < displayedTotal) return;
     const changed = clean > displayedTotal;
     displayedTotal = clean;
 
     if (changed && animate && !reduced.matches) {
-      totalEl.classList.add("tick");
-      requestAnimationFrame(() => {
+      totalEl.classList.add("is-rolling-out");
+      setTimeout(() => {
         totalEl.textContent = String(clean);
-        setTimeout(() => totalEl.classList.remove("tick"), 190);
-      });
+        totalEl.classList.remove("is-rolling-out");
+        totalEl.classList.add("is-rolling-in");
+        void totalEl.offsetWidth;
+        requestAnimationFrame(() => {
+          totalEl.classList.remove("is-rolling-in");
+        });
+      }, 140);
     } else {
       totalEl.textContent = String(clean);
     }
@@ -511,7 +980,6 @@
         commitVerifiedTotal(data.total, false);
       }
     } catch {
-      // Preserve last verified total (or 703 reference) silently on error.
       if (lastVerifiedTotal !== null) {
         renderTotal(lastVerifiedTotal, false);
       }
